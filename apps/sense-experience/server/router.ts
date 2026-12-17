@@ -20,6 +20,11 @@ const reviewerRoleAssignmentInput = z.object({
   reason: z.string().trim().min(8).max(1200)
 });
 
+const reviewerRoleRevocationInput = z.object({
+  reviewerIdentityId: z.string().trim().min(1).max(64),
+  reason: z.string().trim().min(8).max(1200)
+});
+
 const providerClaimInput = providerInterestStatusLookupSchema.extend({
   type: z.enum(["accessibility", "safety", "availability", "sustainability", "certification", "membership"]),
   statement: z.string().trim().min(12).max(1800)
@@ -92,6 +97,9 @@ export const appRouter = router({
   reviewerAdministration: router({
     assignRole: administratorProcedure.input(reviewerRoleAssignmentInput).mutation(async ({ ctx, input }) =>
       ctx.reviewerStore.assignActiveRole({ ...input, assignedByIdentityId: ctx.reviewer!.id, assignedAt: new Date().toISOString() })
+    ),
+    revokeRole: administratorProcedure.input(reviewerRoleRevocationInput).mutation(async ({ ctx, input }) =>
+      ctx.reviewerStore.revokeActiveRole(ctx.reviewerIdentityId ?? input.reviewerIdentityId, ctx.reviewer!.id, input.reason, new Date().toISOString())
     )
   })
 });
