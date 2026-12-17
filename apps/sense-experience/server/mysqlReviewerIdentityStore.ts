@@ -1,7 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import { sxAuditEvent, sxReviewerIdentity, sxReviewerRoleAssignment } from "../drizzle/schema.js";
-import type { ReviewerIdentityStore, ReviewerRoleAssignmentInput, ReviewerRoleAssignmentResult, StoredReviewerIdentity, StoredReviewerRoleAssignment, ValidatedReviewerSubject } from "./reviewerIdentityService.js";
+import type { ReviewerIdentityStore, ReviewerRoleAssignmentInput, ReviewerRoleAssignmentResult, ReviewerRoleRevocationResult, StoredReviewerIdentity, StoredReviewerRoleAssignment, ValidatedReviewerSubject } from "./reviewerIdentityService.js";
 import { getSenseExperienceDb } from "./db.js";
 
 export function createMysqlReviewerIdentityStore(): ReviewerIdentityStore {
@@ -82,6 +82,31 @@ export function createMysqlReviewerIdentityStore(): ReviewerIdentityStore {
           occurredAt: assignedAt
         });
         return { reviewerIdentityId: identityId, role: input.role, eventType: "reviewer_role_assigned", occurredAt: assignedAt.toISOString() };
+      });
+    },
+    async revokeActiveRole(identityId: string, actorId: string, reason: string, revokedAt: string): Promise<ReviewerRoleRevocationResult> {
+      if (reason.trim().length < 8) throw new Error("A clear role-revocation reason is required.");
+      const db = getSenseExperienceDb();
+      return db.transaction(async (transaction) => {
+        const [assignment] = await transaction.select().from(sxReviewerRoleAssignment)
+          .where(and(eq(sxReviewerRoleAssignment.reviewerIdentityId, identityId), eq(sxReviewerRoleAssignment.state, "active")))
+          .limit(1);
+        if (!assignment) throw new Error("No active reviewer role exists for this identity.");
+        const timestamp = new Date(revokedAt);
+        await transaction.update(sxReviewerRoleAssignment).set({
+          state: "revoked",
+          activeKey: null,
+          revokedAt: timestamp
+        }).where(and(eq(sxReviewerRoleAssignment.id, assignment.id), eq(sxReviewerRoleAssignment.state, "active")));
+        await transaction.insert(sxAuditEvent).values({
+          id: randomUUID(),
+          eventType: "reviewer_role_revoked",
+          interestId: null,
+          reviewerIdentityId: identityId,
+          actorId,
+          occurredAt: timestamp
+        });
+        return { reviewerIdentityId: identityId, role: assignment.role, eventType: "reviewer_role_revoked", occurredAt: timestamp.toISOString() };
       });
     }
   };
