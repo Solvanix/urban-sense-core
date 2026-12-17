@@ -99,7 +99,7 @@ export const appRouter = router({
       ctx.reviewerStore.assignActiveRole({ ...input, assignedByIdentityId: ctx.reviewer!.id, assignedAt: new Date().toISOString() })
     ),
     revokeRole: administratorProcedure.input(reviewerRoleRevocationInput).mutation(async ({ ctx, input }) =>
-      ctx.reviewerStore.revokeActiveRole(ctx.reviewerIdentityId ?? input.reviewerIdentityId, ctx.reviewer!.id, input.reason, new Date().toISOString())
+      ctx.reviewerStore.revokeActiveRole(input.reviewerIdentityId, ctx.reviewer!.id, input.reason, new Date().toISOString())
     )
   })
 });
