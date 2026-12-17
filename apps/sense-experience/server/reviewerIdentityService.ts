@@ -39,6 +39,7 @@ export type ReviewerRoleRevocationResult = {
   reviewerIdentityId: string;
   role: "reviewer" | "administrator";
   eventType: "reviewer_role_revoked";
+  reason: string;
   occurredAt: string;
 };
 
@@ -119,7 +120,7 @@ export function createMemoryReviewerIdentityStore(
       if (index < 0) throw new Error("No active reviewer role exists for this identity.");
       const assignment = roleAssignments[index];
       roleAssignments = roleAssignments.map((item, itemIndex) => itemIndex === index ? { ...item, state: "revoked" } : item);
-      const event: ReviewerRoleRevocationResult = { reviewerIdentityId: identityId, role: assignment.role, eventType: "reviewer_role_revoked", occurredAt: revokedAt };
+      const event: ReviewerRoleRevocationResult = { reviewerIdentityId: identityId, role: assignment.role, eventType: "reviewer_role_revoked", reason: reason.trim(), occurredAt: revokedAt };
       auditEvents = [...auditEvents, event];
       void actorId;
       return { ...event };
