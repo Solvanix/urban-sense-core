@@ -38,7 +38,11 @@ export type ClaimReviewDecision = {
 
 export function projectPublicVerifiedClaim(claim: ProviderClaimRecord, decisions: ClaimReviewDecision[], publicListingConsent: boolean) {
   if (!publicListingConsent) return undefined;
-  const latest = [...decisions].sort((a, b) => b.decidedAt.localeCompare(a.decidedAt))[0];
+  // Decisions are supplied as a registry collection; only this claim's review history
+  // may determine whether this claim is eligible for public projection.
+  const latest = decisions
+    .filter((decision) => decision.claimId === claim.id)
+    .sort((a, b) => b.decidedAt.localeCompare(a.decidedAt))[0];
   if (claim.state !== "verified" || latest?.outcome !== "verified") return undefined;
   return { type: claim.type, value: claim.statement, verificationStatus: "verified" as const };
 }
