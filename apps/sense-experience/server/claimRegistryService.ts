@@ -90,7 +90,7 @@ export async function decideProviderClaim(claimStore: ClaimRegistryStore, actor:
 
   const decision: ClaimReviewDecision = {
     id: randomUUID(),
-    claimId: claim.id,
+    claimId: input.claimId,
     reviewerId: actor.id,
     outcome: input.outcome,
     reason: input.reason.trim(),
