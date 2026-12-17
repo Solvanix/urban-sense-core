@@ -14,7 +14,7 @@ export type StoredReviewerIdentity = {
 
 export type StoredReviewerRoleAssignment = {
   reviewerIdentityId: string;
-  role: ReviewerActor["role"];
+  role: "reviewer" | "administrator";
   state: "active" | "revoked";
 };
 
