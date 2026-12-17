@@ -96,6 +96,7 @@ export function createMysqlReviewerIdentityStore(): ReviewerIdentityStore {
         await transaction.update(sxReviewerRoleAssignment).set({
           state: "revoked",
           activeKey: null,
+          reason: `${assignment.reason}\nRevocation: ${reason.trim()}`,
           revokedAt: timestamp
         }).where(and(eq(sxReviewerRoleAssignment.id, assignment.id), eq(sxReviewerRoleAssignment.state, "active")));
         await transaction.insert(sxAuditEvent).values({
@@ -106,7 +107,7 @@ export function createMysqlReviewerIdentityStore(): ReviewerIdentityStore {
           actorId,
           occurredAt: timestamp
         });
-        return { reviewerIdentityId: identityId, role: assignment.role, eventType: "reviewer_role_revoked", occurredAt: timestamp.toISOString() };
+        return { reviewerIdentityId: identityId, role: assignment.role, eventType: "reviewer_role_revoked", reason: reason.trim(), occurredAt: timestamp.toISOString() };
       });
     }
   };
