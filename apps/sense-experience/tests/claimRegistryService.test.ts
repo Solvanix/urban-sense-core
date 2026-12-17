@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { addClaimEvidence, createMemoryClaimRegistryStore, decideProviderClaim, submitProviderClaim } from "../server/claimRegistryService.js";
 import { createMemoryProviderInterestStore } from "../server/providerInterestService.js";
@@ -22,10 +23,13 @@ describe("claim registry", () => {
   });
 
   it("rejects evidence after a final decision without changing the evidence log", async () => {
+    const validAccessCode = "provider-secret-code";
+    const interests = createMemoryProviderInterestStore([{ ...interest, statusAccessHash: createHash("sha256").update(validAccessCode).digest("hex") }]);
     const claims = createMemoryClaimRegistryStore({ claims: [{ id: "claim-1", interestId: interest.id, type: "accessibility", statement: "Step-free entrance.", state: "verified", createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-01-01T00:00:00.000Z" }] });
-    const interests = createMemoryProviderInterestStore([interest]);
-    await expect(addClaimEvidence(interests, claims, { reference: interest.reference, accessCode: "wrong", claimId: "claim-1", kind: "provider_note", evidenceReference: "ref-1", summary: "Additional evidence details." }))
-      .rejects.toThrow("Provider access");
+    await expect(addClaimEvidence(interests, claims, { reference: interest.reference, accessCode: validAccessCode, claimId: "claim-1", kind: "provider_note", evidenceReference: "ref-1", summary: "Additional evidence details." }))
+      .rejects.toThrow("Evidence cannot be added after a final decision.");
+    expect(await claims.listEvidence("claim-1")).toHaveLength(0);
+    expect((await claims.findClaimById("claim-1"))?.state).toBe("verified");
   });
 
   it("keeps evidence private and only moves a claim to verified through a reviewer decision", async () => {
