@@ -26,4 +26,22 @@ describe("public claim projection", () => {
     expect(JSON.stringify(projection)).not.toContain(decision.reviewerId);
     expect(JSON.stringify(projection)).not.toContain(decision.reason);
   });
+
+  it("ignores newer decisions belonging to other claims", () => {
+    const unrelatedRejection: ClaimReviewDecision = {
+      id: "decision-2", claimId: "claim-2", reviewerId: "reviewer-2", outcome: "rejected",
+      reason: "An unrelated claim was rejected.", decidedAt: "2026-02-01T00:00:00.000Z"
+    };
+    expect(projectPublicVerifiedClaim(claim, [decision, unrelatedRejection], true)).toEqual({
+      type: "accessibility", value: claim.statement, verificationStatus: "verified"
+    });
+  });
+
+  it("does not let another claim's verified decision publish this claim", () => {
+    const unrelatedApproval: ClaimReviewDecision = {
+      id: "decision-3", claimId: "claim-3", reviewerId: "reviewer-3", outcome: "verified",
+      reason: "An unrelated claim was verified.", decidedAt: "2026-03-01T00:00:00.000Z"
+    };
+    expect(projectPublicVerifiedClaim(claim, [unrelatedApproval], true)).toBeUndefined();
+  });
 });
