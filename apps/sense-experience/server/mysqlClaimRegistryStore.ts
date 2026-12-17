@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import { sxAuditEvent, sxClaimEvidence, sxClaimReviewDecision, sxProviderClaim } from "../drizzle/schema.js";
 import type { ClaimRegistryStore } from "./claimRegistryService.js";
@@ -53,11 +53,16 @@ export function createMysqlClaimRegistryStore(): ClaimRegistryStore {
       const db = getSenseExperienceDb();
       await db.update(sxProviderClaim).set({ state, updatedAt: new Date(updatedAt) }).where(eq(sxProviderClaim.id, claimId));
     },
-    async insertEvidence(evidence) {
+    async recordEvidence(evidence, updatedAt) {
       const db = getSenseExperienceDb();
-      const claim = await this.findClaimById(evidence.claimId);
-      if (!claim) throw new Error("Claim not found for evidence audit.");
       await db.transaction(async (transaction) => {
+        const [claim] = await transaction.select().from(sxProviderClaim).where(eq(sxProviderClaim.id, evidence.claimId)).limit(1);
+        if (!claim) throw new Error("Claim not found for evidence.");
+        if (claim.state === "verified" || claim.state === "rejected") throw new Error("Evidence cannot be added after a final decision.");
+        const [updateResult] = await transaction.update(sxProviderClaim)
+          .set({ state: "needs_evidence", updatedAt: new Date(updatedAt) })
+          .where(and(eq(sxProviderClaim.id, evidence.claimId), inArray(sxProviderClaim.state, ["provider_stated", "needs_evidence"])));
+        if (!updateResult || updateResult.affectedRows !== 1) throw new Error("Evidence cannot be added after a final decision.");
         await transaction.insert(sxClaimEvidence).values({ id: evidence.id, claimId: evidence.claimId, kind: evidence.kind, reference: evidence.reference, summary: evidence.summary, createdAt: new Date(evidence.createdAt) });
         await transaction.insert(sxAuditEvent).values({ id: randomUUID(), eventType: "claim_evidence_added", interestId: claim.interestId, claimId: evidence.claimId, actorId: null, occurredAt: new Date(evidence.createdAt) });
       });
@@ -66,11 +71,18 @@ export function createMysqlClaimRegistryStore(): ClaimRegistryStore {
       const db = getSenseExperienceDb();
       return (await db.select().from(sxClaimEvidence).where(eq(sxClaimEvidence.claimId, claimId)).orderBy(desc(sxClaimEvidence.createdAt))).map(toEvidence);
     },
-    async insertDecision(decision) {
+    async recordDecision(decision, updatedAt) {
       const db = getSenseExperienceDb();
-      const claim = await this.findClaimById(decision.claimId);
-      if (!claim) throw new Error("Claim not found for decision audit.");
       await db.transaction(async (transaction) => {
+        const [claim] = await transaction.select().from(sxProviderClaim).where(eq(sxProviderClaim.id, decision.claimId)).limit(1);
+        if (!claim) throw new Error("Claim not found.");
+        if (claim.state === "verified" || claim.state === "rejected") throw new Error("Claim already has a final decision.");
+        const [updateResult] = await transaction.update(sxProviderClaim)
+          .set({ state: decision.outcome === "verified" ? "verified" : decision.outcome, updatedAt: new Date(updatedAt) })
+          .where(and(eq(sxProviderClaim.id, decision.claimId), inArray(sxProviderClaim.state, ["provider_stated", "needs_evidence"])));
+        if (!updateResult || updateResult.affectedRows !== 1) {
+          throw new Error("Claim already has a final decision.");
+        }
         await transaction.insert(sxClaimReviewDecision).values({ id: decision.id, claimId: decision.claimId, reviewerId: decision.reviewerId, outcome: decision.outcome, reason: decision.reason, decidedAt: new Date(decision.decidedAt) });
         await transaction.insert(sxAuditEvent).values({ id: randomUUID(), eventType: "claim_decided", interestId: claim.interestId, claimId: claim.id, actorId: decision.reviewerId, occurredAt: new Date(decision.decidedAt) });
       });

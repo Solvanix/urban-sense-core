@@ -29,6 +29,13 @@
       "when": 1787480837187,
       "tag": "0003_condemned_cerise",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1797523200000,
+      "tag": "0004_audit_event_details",
+      "breakpoints": true
     }
   ]
 }

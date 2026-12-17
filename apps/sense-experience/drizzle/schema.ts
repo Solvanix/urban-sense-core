@@ -75,6 +75,7 @@ export const sxAuditEvent = mysqlTable("sx_audit_event", {
   claimId: varchar("claim_id", { length: 64 }).references(() => sxProviderClaim.id, { onDelete: "restrict", onUpdate: "cascade" }),
   reviewerIdentityId: varchar("reviewer_identity_id", { length: 64 }),
   actorId: varchar("actor_id", { length: 128 }),
+  details: text("details"),
   occurredAt: timestamp("occurred_at").notNull()
 }, (table) => [index("sx_audit_event_interest_idx").on(table.interestId), index("sx_audit_event_claim_idx").on(table.claimId)]);
 

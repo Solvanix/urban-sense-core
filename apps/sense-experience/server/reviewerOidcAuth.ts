@@ -3,7 +3,7 @@ import type { Express, Request, Response } from "express";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { issueReviewerSession, reviewerSessionCookieName } from "./reviewerSession.js";
 
-const OIDC_STATE_COOKIE = "sense_experience_oidc_state";
+const OIDC_STATE_COOKIE = "__Host-sense_experience_oidc_state";
 const OIDC_SCOPE = "openid profile email";
 
 type OidcDiscovery = {
@@ -25,6 +25,7 @@ export type ReviewerOidcConfig = {
 type PendingAuthorization = {
   state: string;
   verifier: string;
+  nonce: string;
 };
 
 function required(name: string, value: string | undefined) {
@@ -52,6 +53,7 @@ export function readReviewerOidcConfig(env: Record<string, string | undefined> =
     reviewerSessionSecret: required("SENSE_EXPERIENCE_REVIEWER_SESSION_SECRET", env.SENSE_EXPERIENCE_REVIEWER_SESSION_SECRET)
   };
   for (const url of [config.issuer, config.redirectUri, config.webOrigin]) new URL(url);
+  if (config.reviewerSessionSecret.length < 32) throw new Error("SENSE_EXPERIENCE_REVIEWER_SESSION_SECRET must be at least 32 characters.");
   return config;
 }
 
@@ -69,7 +71,7 @@ function parsePendingAuthorization(value: string | null): PendingAuthorization |
   if (!value) return null;
   try {
     const parsed = JSON.parse(Buffer.from(value, "base64url").toString("utf8")) as Partial<PendingAuthorization>;
-    return typeof parsed.state === "string" && typeof parsed.verifier === "string" ? { state: parsed.state, verifier: parsed.verifier } : null;
+    return typeof parsed.state === "string" && typeof parsed.verifier === "string" && typeof parsed.nonce === "string" ? { state: parsed.state, verifier: parsed.verifier, nonce: parsed.nonce } : null;
   } catch {
     return null;
   }
@@ -89,7 +91,7 @@ async function discover(issuer: string): Promise<OidcDiscovery> {
   return body as OidcDiscovery;
 }
 
-async function exchangeCode(discovery: OidcDiscovery, config: ReviewerOidcConfig, code: string, verifier: string) {
+async function exchangeCode(discovery: OidcDiscovery, config: ReviewerOidcConfig, code: string, verifier: string, expectedNonce: string) {
   const credentials = Buffer.from(`${config.clientId}:${config.clientSecret}`, "utf8").toString("base64");
   const body = new URLSearchParams({ grant_type: "authorization_code", code, redirect_uri: config.redirectUri, code_verifier: verifier });
   const response = await fetch(discovery.token_endpoint, {
@@ -100,8 +102,10 @@ async function exchangeCode(discovery: OidcDiscovery, config: ReviewerOidcConfig
   if (!response.ok) throw new Error("The OIDC provider rejected the reviewer authorization code.");
   const tokenSet = await response.json() as { id_token?: string };
   if (!tokenSet.id_token) throw new Error("The OIDC provider did not return an ID token for the reviewer session.");
+  if (discovery.issuer.replace(/\/$/, "") !== config.issuer) throw new Error("OIDC discovery issuer does not match the configured issuer.");
   const keys = createRemoteJWKSet(new URL(discovery.jwks_uri));
   const { payload } = await jwtVerify(tokenSet.id_token, keys, { issuer: config.issuer, audience: config.clientId });
+  if (payload.nonce !== expectedNonce) throw new Error("The OIDC ID token nonce does not match the browser authorization request.");
   if (typeof payload.sub !== "string" || !payload.sub.trim() || payload.sub.length > 191) {
     throw new Error("The OIDC token does not contain a usable reviewer subject.");
   }
@@ -139,7 +143,7 @@ export function registerReviewerOidcRoutes(app: Express, config: ReviewerOidcCon
 
   app.get("/auth/reviewer/start", async (_request, response) => {
     try {
-      const pending = { state: randomUUID(), verifier: `${randomUUID()}${randomUUID()}` };
+      const pending = { state: randomUUID(), verifier: `${randomUUID()}${randomUUID()}`, nonce: randomUUID() };
       const discovery = await discover(config.issuer);
       const authorizationUrl = new URL(discovery.authorization_endpoint);
       authorizationUrl.search = new URLSearchParams({
@@ -148,6 +152,7 @@ export function registerReviewerOidcRoutes(app: Express, config: ReviewerOidcCon
         scope: OIDC_SCOPE,
         redirect_uri: config.redirectUri,
         state: pending.state,
+        nonce: pending.nonce,
         code_challenge: pkceChallenge(pending.verifier),
         code_challenge_method: "S256"
       }).toString();
@@ -168,7 +173,7 @@ export function registerReviewerOidcRoutes(app: Express, config: ReviewerOidcCon
       return;
     }
     try {
-      const identity = await exchangeCode(await discover(config.issuer), config, code, pending.verifier);
+      const identity = await exchangeCode(await discover(config.issuer), config, code, pending.verifier, pending.nonce);
       const session = await issueReviewerSession(identity, config.reviewerSessionSecret);
       response.cookie(reviewerSessionCookieName(), session.token, { ...secureCookieOptions(), expires: session.expiresAt });
       response.redirect(302, `${config.webOrigin}/مراجعة`);
