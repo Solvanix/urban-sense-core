@@ -24,6 +24,7 @@ describe("reviewer role lifecycle", () => {
       reviewerIdentityId: "reviewer-1",
       role: "reviewer",
       eventType: "reviewer_role_revoked",
+      reason: "Access no longer required.",
       occurredAt: "2026-12-17T15:00:00.000Z"
     });
   });
