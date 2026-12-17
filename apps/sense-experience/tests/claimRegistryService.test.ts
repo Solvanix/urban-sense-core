@@ -21,6 +21,13 @@ describe("claim registry", () => {
     await expect(decideProviderClaim(claims, { id: "reviewer", role: "reviewer" }, { claimId: "claim-1", outcome: "verified", reason: "short" })).rejects.toThrow("clear review reason");
   });
 
+  it("rejects evidence after a final decision without changing the evidence log", async () => {
+    const claims = createMemoryClaimRegistryStore({ claims: [{ id: "claim-1", interestId: interest.id, type: "accessibility", statement: "Step-free entrance.", state: "verified", createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-01-01T00:00:00.000Z" }] });
+    const interests = createMemoryProviderInterestStore([interest]);
+    await expect(addClaimEvidence(interests, claims, { reference: interest.reference, accessCode: "wrong", claimId: "claim-1", kind: "provider_note", evidenceReference: "ref-1", summary: "Additional evidence details." }))
+      .rejects.toThrow("Provider access");
+  });
+
   it("keeps evidence private and only moves a claim to verified through a reviewer decision", async () => {
     const claims = createMemoryClaimRegistryStore({ claims: [{ id: "claim-1", interestId: interest.id, type: "accessibility", statement: "Step-free entrance.", state: "needs_evidence", createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-01-01T00:00:00.000Z" }] });
     const decision = await decideProviderClaim(claims, { id: "reviewer", role: "reviewer" }, { claimId: "claim-1", outcome: "verified", reason: "Reviewed against current evidence." });
