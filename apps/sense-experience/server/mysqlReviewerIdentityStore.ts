@@ -94,12 +94,19 @@ export function createMysqlReviewerIdentityStore(): ReviewerIdentityStore {
           .limit(1);
         if (!assignment) throw new Error("No active reviewer role exists for this identity.");
         const timestamp = new Date(revokedAt);
-        await transaction.update(sxReviewerRoleAssignment).set({
+        if (assignment.role === "administrator") {
+          const activeAdministrators = await transaction.select({ id: sxReviewerRoleAssignment.id })
+            .from(sxReviewerRoleAssignment)
+            .where(and(eq(sxReviewerRoleAssignment.role, "administrator"), eq(sxReviewerRoleAssignment.state, "active")))
+            .for("update");
+          if (activeAdministrators.length <= 1) throw new Error("The last active administrator cannot be revoked.");
+        }
+        const [updateResult] = await transaction.update(sxReviewerRoleAssignment).set({
           state: "revoked",
           activeKey: null,
-          reason: `${assignment.reason}\nRevocation: ${reason.trim()}`,
           revokedAt: timestamp
         }).where(and(eq(sxReviewerRoleAssignment.id, assignment.id), eq(sxReviewerRoleAssignment.state, "active")));
+        if (!updateResult || updateResult.affectedRows !== 1) throw new Error("Reviewer role changed before revocation completed.");
         await transaction.insert(sxAuditEvent).values({
           id: randomUUID(),
           eventType: "reviewer_role_revoked",
