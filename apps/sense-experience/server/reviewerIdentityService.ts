@@ -119,6 +119,10 @@ export function createMemoryReviewerIdentityStore(
       const index = roleAssignments.findIndex((assignment) => assignment.reviewerIdentityId === identityId && assignment.state === "active");
       if (index < 0) throw new Error("No active reviewer role exists for this identity.");
       const assignment = roleAssignments[index];
+      if (assignment.role === "administrator") {
+        const activeAdministrators = roleAssignments.filter((item) => item.role === "administrator" && item.state === "active");
+        if (activeAdministrators.length <= 1) throw new Error("The last active administrator cannot be revoked.");
+      }
       roleAssignments = roleAssignments.map((item, itemIndex) => itemIndex === index ? { ...item, state: "revoked" } : item);
       const event: ReviewerRoleRevocationResult = { reviewerIdentityId: identityId, role: assignment.role, eventType: "reviewer_role_revoked", reason: reason.trim(), occurredAt: revokedAt };
       auditEvents = [...auditEvents, event];
