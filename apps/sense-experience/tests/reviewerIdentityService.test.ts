@@ -29,6 +29,16 @@ describe("reviewer role lifecycle", () => {
     });
   });
 
+  it("prevents revoking the last active administrator", async () => {
+    const store = createMemoryReviewerIdentityStore(
+      [{ id: "admin-1", provider: "external_oidc", subject: "oidc-admin-1", state: "active" }],
+      [{ reviewerIdentityId: "admin-1", role: "administrator", state: "active" }]
+    );
+    await expect(store.revokeActiveRole("admin-1", "admin-1", "Administrative access is no longer needed.", "2026-12-17T15:00:00.000Z"))
+      .rejects.toThrow("last active administrator");
+    expect(await store.findActiveRole("admin-1")).toMatchObject({ role: "administrator", state: "active" });
+  });
+
   it("rejects revocation without a clear reason or when no active role exists", async () => {
     const store = createMemoryReviewerIdentityStore(
       [{ id: "reviewer-1", provider: "external_oidc", subject: "oidc-subject-1", state: "active" }],
