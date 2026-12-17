@@ -16,7 +16,8 @@ const reviewerRoleAssignmentInput = z.object({
   provider: z.enum(["external_oidc", "manus_oauth"]),
   subject: z.string().trim().min(1).max(191),
   displayName: z.string().trim().min(1).max(160).optional(),
-  role: z.enum(["reviewer", "administrator"]),
+  // Administrator grants require controlled out-of-band provisioning and cannot be self-service.
+  role: z.literal("reviewer"),
   reason: z.string().trim().min(8).max(1200)
 });
 
