@@ -73,7 +73,7 @@ export async function addClaimEvidence(interestStore: ProviderInterestStore, cla
 
   const evidence: ClaimEvidence = {
     id: randomUUID(),
-    claimId: claim.id,
+    claimId: input.claimId,
     kind: input.kind,
     reference: input.evidenceReference.trim(),
     summary: input.summary.trim(),
