@@ -102,7 +102,7 @@ async function exchangeCode(discovery: OidcDiscovery, config: ReviewerOidcConfig
   if (!response.ok) throw new Error("The OIDC provider rejected the reviewer authorization code.");
   const tokenSet = await response.json() as { id_token?: string };
   if (!tokenSet.id_token) throw new Error("The OIDC provider did not return an ID token for the reviewer session.");
-  if (discovery.issuer.replace(/\\/$/, "") !== config.issuer) throw new Error("OIDC discovery issuer does not match the configured issuer.");
+  if (discovery.issuer.replace(/\/$/, "") !== config.issuer) throw new Error("OIDC discovery issuer does not match the configured issuer.");
   const keys = createRemoteJWKSet(new URL(discovery.jwks_uri));
   const { payload } = await jwtVerify(tokenSet.id_token, keys, { issuer: config.issuer, audience: config.clientId });
   if (payload.nonce !== expectedNonce) throw new Error("The OIDC ID token nonce does not match the browser authorization request.");
