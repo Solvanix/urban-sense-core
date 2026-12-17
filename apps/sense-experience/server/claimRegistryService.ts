@@ -36,7 +36,7 @@ export interface ClaimRegistryStore {
   listClaimsForInterest(interestId: string): Promise<ProviderClaimRecord[]>;
   listClaimsForReview(): Promise<ProviderClaimRecord[]>;
   updateClaimState(claimId: string, state: ProviderClaimRecord["state"], updatedAt: string): Promise<void>;
-  insertEvidence(evidence: ClaimEvidence): Promise<void>;
+  recordEvidence(evidence: ClaimEvidence, updatedAt: string): Promise<void>;
   listEvidence(claimId: string): Promise<ClaimEvidence[]>;
   recordDecision(decision: ClaimReviewDecision, updatedAt: string): Promise<void>;
   listDecisions(claimId: string): Promise<ClaimReviewDecision[]>;
@@ -69,8 +69,6 @@ export async function addClaimEvidence(interestStore: ProviderInterestStore, cla
   if (!interest) throw new Error("Provider access could not be verified.");
   const claim = await claimStore.findClaimById(input.claimId);
   if (!claim || claim.interestId !== interest.id) throw new Error("Claim was not found for this provider.");
-  if (claim.state === "verified" || claim.state === "rejected") throw new Error("Evidence cannot be added after a final decision.");
-
   const evidence: ClaimEvidence = {
     id: randomUUID(),
     claimId: input.claimId,
@@ -79,8 +77,7 @@ export async function addClaimEvidence(interestStore: ProviderInterestStore, cla
     summary: input.summary.trim(),
     createdAt: now.toISOString()
   };
-  await claimStore.insertEvidence(evidence);
-  await claimStore.updateClaimState(claim.id, "needs_evidence", now.toISOString());
+  await claimStore.recordEvidence(evidence, now.toISOString());
   return evidence;
 }
 
@@ -110,7 +107,13 @@ export function createMemoryClaimRegistryStore(initial?: { claims?: ProviderClai
     async listClaimsForInterest(interestId) { return claims.filter((item) => item.interestId === interestId).map((item) => ({ ...item })); },
     async listClaimsForReview() { return claims.map((item) => ({ ...item })); },
     async updateClaimState(claimId, state, updatedAt) { claims = claims.map((item) => item.id === claimId ? { ...item, state, updatedAt } : item); },
-    async insertEvidence(item) { evidence = [...evidence, { ...item }]; },
+    async recordEvidence(item, updatedAt) {
+      const claim = claims.find((entry) => entry.id === item.claimId);
+      if (!claim) throw new Error("Claim not found for evidence.");
+      if (claim.state === "verified" || claim.state === "rejected") throw new Error("Evidence cannot be added after a final decision.");
+      evidence = [...evidence, { ...item }];
+      claims = claims.map((entry) => entry.id === item.claimId ? { ...entry, state: "needs_evidence", updatedAt } : entry);
+    },
     async listEvidence(claimId) { return evidence.filter((item) => item.claimId === claimId).map((item) => ({ ...item })); },
     async recordDecision(decision, updatedAt) {
       const claim = claims.find((item) => item.id === decision.claimId);
