@@ -1,0 +1,56 @@
+name: SENSE Experience CI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/sense-experience/**"
+      - ".github/workflows/sense-experience-ci.yml"
+  pull_request:
+    paths:
+      - "apps/sense-experience/**"
+      - ".github/workflows/sense-experience-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sense-experience-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Typecheck, tests, and production build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/sense-experience
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.4.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: apps/sense-experience/pnpm-lock.yaml
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm check
+
+      - name: Run automated tests
+        run: pnpm test
+
+      - name: Build production frontend
+        run: pnpm build
