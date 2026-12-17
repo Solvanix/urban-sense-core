@@ -26,5 +26,8 @@ describe("claim registry", () => {
     const decision = await decideProviderClaim(claims, { id: "reviewer", role: "reviewer" }, { claimId: "claim-1", outcome: "verified", reason: "Reviewed against current evidence." });
     expect(decision.outcome).toBe("verified");
     expect((await claims.findClaimById("claim-1"))?.state).toBe("verified");
+    await expect(decideProviderClaim(claims, { id: "reviewer-2", role: "reviewer" }, { claimId: "claim-1", outcome: "rejected", reason: "A conflicting second decision." }))
+      .rejects.toThrow("Claim already has a final decision.");
+    expect(await claims.listDecisions("claim-1")).toHaveLength(1);
   });
 });
