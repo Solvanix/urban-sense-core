@@ -79,6 +79,7 @@ export function createMysqlReviewerIdentityStore(): ReviewerIdentityStore {
           interestId: null,
           reviewerIdentityId: identityId,
           actorId: input.assignedByIdentityId,
+          details: JSON.stringify({ role: input.role, reason: input.reason }),
           occurredAt: assignedAt
         });
         return { reviewerIdentityId: identityId, role: input.role, eventType: "reviewer_role_assigned", occurredAt: assignedAt.toISOString() };
@@ -105,6 +106,7 @@ export function createMysqlReviewerIdentityStore(): ReviewerIdentityStore {
           interestId: null,
           reviewerIdentityId: identityId,
           actorId,
+          details: JSON.stringify({ role: assignment.role, roleAssignmentId: assignment.id, reason: reason.trim() }),
           occurredAt: timestamp
         });
         return { reviewerIdentityId: identityId, role: assignment.role, eventType: "reviewer_role_revoked", reason: reason.trim(), occurredAt: timestamp.toISOString() };
