@@ -1,4 +1,4 @@
-import { index, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import { index, int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 export const providerInterestStatus = ["interest_submitted", "invited_to_onboard", "not_in_current_pilot"] as const;
 export const interestDecisionOutcome = ["invited_to_onboard", "not_in_current_pilot"] as const;
@@ -116,6 +116,6 @@ export const sxPassportAssessment = mysqlTable("sx_passport_assessment", {
   profileId: varchar("profile_id", { length: 64 }).notNull().references(() => sxProjectPassport.id, { onDelete: "restrict", onUpdate: "cascade" }),
   questionnaireVersion: varchar("questionnaire_version", { length: 80 }).notNull(),
   scoresJson: text("scores_json").notNull(),
-  score: varchar("score", { length: 3 }).notNull(),
+  score: int("score").notNull(),
   recordedAt: timestamp("recorded_at").notNull()
 }, (table) => [index("sx_passport_assessment_profile_recorded_idx").on(table.profileId, table.recordedAt)]);
