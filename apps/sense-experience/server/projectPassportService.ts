@@ -90,12 +90,13 @@ export async function recordMyPassportAssessment(
   if (!interest) throw new Error("Provider access could not be verified.");
   const profile = await passportStore.findByInterestId(interest.id);
   if (!profile) throw new Error("Save the Passport draft before recording an assessment.");
-  const score = Math.round(Object.values(scores).reduce((sum, value) => sum + value, 0) / 28 * 100);
+  const validatedScores = passportScoresSchema.parse(scores);
+  const score = Math.round(Object.values(validatedScores).reduce((sum, value) => sum + value, 0) / 28 * 100);
   const assessment: PassportAssessment = {
     id: randomUUID(),
     profileId: profile.id,
     questionnaireVersion: profile.questionnaireVersion,
-    scores,
+    scores: validatedScores,
     score,
     recordedAt: now.toISOString()
   };
