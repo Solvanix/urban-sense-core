@@ -45,7 +45,8 @@ function requirePassportStore(passportStore: ProjectPassportStore | undefined): 
   if (!passportStore) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "جواز المشروع غير مهيأ في هذه البيئة." });
   return passportStore;
 }
-\nfunction requireClaimStore(claimStore: ClaimRegistryStore | undefined): ClaimRegistryStore {
+
+function requireClaimStore(claimStore: ClaimRegistryStore | undefined): ClaimRegistryStore {
   if (!claimStore) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "سجل الادعاءات غير مهيأ في هذه البيئة." });
   return claimStore;
 }
