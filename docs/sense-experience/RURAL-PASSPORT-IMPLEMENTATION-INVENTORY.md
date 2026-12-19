@@ -94,3 +94,23 @@ The urban-sense-core portable entity contract defines product/merchant/artisan s
 ## 7. Verification boundary
 
 Inspected repository source and migration files only. No production credentials, database, provider records, external publishing, payment, booking, or deployment were accessed or changed. This audit does not assert that any migration has run in a deployed environment.
+
+
+## 8. First durable Passport backend slice (implemented on this branch)
+
+A first server-side persistence foundation has now been added on this feature branch:
+
+- `sx_project_passport`: one draft per existing provider-interest record, linked by FK, with questionnaire version, JSON answers and an explicit `consent_data_processing='granted'` value.
+- `sx_passport_assessment`: append-only assessment snapshots with the seven individual scores, questionnaire version, server-calculated integer score and timestamp.
+- Migration: `0004_durable_rural_passport.sql`, registered in Drizzle's migration journal. It is generated/committed as source only; it has **not** been applied to any database.
+- Owner access: API calls require the existing provider-interest reference plus its one-time secret access code. The server verifies the access code against the stored hash before reading or writing a Passport.
+- API: `projectPassport.getMine`, `saveDraft`, and `recordAssessment`. Score validation is server-side and requires seven integer scores from 0 through 4. The score is calculated server-side as `round(sum / 28 * 100)`.
+- Tests added for owner credential enforcement, private contact-field exclusion, seven-lens validation and append-only assessment history.
+
+## 9. Remaining integration and safety gates
+
+- The current browser page is **not yet connected** to these API procedures. It continues to use `localStorage`; no user profile has been uploaded.
+- The existing provider-interest receipt/access-code flow is the initial owner credential. A production rollout still needs a considered credential recovery/rotation policy and clear UI consent before transmitting draft data.
+- Gap actions, critical gates, reviewer-assigned assessments, publication consent, evidence uploads and Data Studio screens are not implemented by this backend slice.
+- The migration and tests have not been executed in this environment; CI results must be checked before treating the code as validated.
+- Do not enable real-data intake or apply migration `0004` until isolated MySQL migration/integration tests, backup/rollback review, OIDC reviewer readiness and explicit consent UX are verified.
