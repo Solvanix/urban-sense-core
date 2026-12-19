@@ -8,7 +8,7 @@ import type { ProjectPassportStore } from "./projectPassportService.js";
 export type SenseContext = {
   store: ProviderInterestStore;
   claimStore?: ClaimRegistryStore;
-  passportStore: ProjectPassportStore;
+  passportStore?: ProjectPassportStore;
   reviewerStore: ReviewerIdentityStore;
   reviewer: ReviewerActor | null;
 };
