@@ -1,4 +1,4 @@
-import { index, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import { index, int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 export const providerInterestStatus = ["interest_submitted", "invited_to_onboard", "not_in_current_pilot"] as const;
 export const interestDecisionOutcome = ["invited_to_onboard", "not_in_current_pilot"] as const;
@@ -99,3 +99,23 @@ export const sxReviewerRoleAssignment = mysqlTable("sx_reviewer_role_assignment"
   assignedAt: timestamp("assigned_at").notNull(),
   revokedAt: timestamp("revoked_at")
 }, (table) => [index("sx_reviewer_role_assignment_identity_state_idx").on(table.reviewerIdentityId, table.state)]);
+
+
+export const sxProjectPassport = mysqlTable("sx_project_passport", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  interestId: varchar("interest_id", { length: 64 }).notNull().references(() => sxProviderInterest.id, { onDelete: "restrict", onUpdate: "cascade" }),
+  questionnaireVersion: varchar("questionnaire_version", { length: 80 }).notNull(),
+  answersJson: text("answers_json").notNull(),
+  consentDataProcessing: mysqlEnum("consent_data_processing", ["granted"]).notNull(),
+  createdAt: timestamp("created_at").notNull(),
+  updatedAt: timestamp("updated_at").notNull()
+}, (table) => [uniqueIndex("sx_project_passport_interest_unique").on(table.interestId)]);
+
+export const sxPassportAssessment = mysqlTable("sx_passport_assessment", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  profileId: varchar("profile_id", { length: 64 }).notNull().references(() => sxProjectPassport.id, { onDelete: "restrict", onUpdate: "cascade" }),
+  questionnaireVersion: varchar("questionnaire_version", { length: 80 }).notNull(),
+  scoresJson: text("scores_json").notNull(),
+  score: int("score").notNull(),
+  recordedAt: timestamp("recorded_at").notNull()
+}, (table) => [index("sx_passport_assessment_profile_recorded_idx").on(table.profileId, table.recordedAt)]);

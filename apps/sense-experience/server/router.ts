@@ -5,6 +5,7 @@ import { addClaimEvidence, decideProviderClaim, submitProviderClaim } from "./cl
 import type { ClaimRegistryStore } from "./claimRegistryService.js";
 import { decideProviderInterest, findProviderInterestWithAccess, lookupProviderInterestStatus, submitProviderInterest } from "./providerInterestService.js";
 import { administratorProcedure, publicProcedure, reviewerProcedure, router } from "./trpc.js";
+import { getMyPassport, passportDraftSchema, passportOwnerInputSchema, passportScoresSchema, recordMyPassportAssessment, saveMyPassportDraft, type ProjectPassportStore } from "./projectPassportService.js";
 
 const interestDecisionInput = z.object({
   interestId: z.string().min(1).max(80),
@@ -39,6 +40,11 @@ const claimDecisionInput = z.object({
 });
 
 const claimIdInput = z.object({ claimId: z.string().uuid() });
+
+function requirePassportStore(passportStore: ProjectPassportStore | undefined): ProjectPassportStore {
+  if (!passportStore) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "جواز المشروع غير مهيأ في هذه البيئة." });
+  return passportStore;
+}
 
 function requireClaimStore(claimStore: ClaimRegistryStore | undefined): ClaimRegistryStore {
   if (!claimStore) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "سجل الادعاءات غير مهيأ في هذه البيئة." });
@@ -88,6 +94,38 @@ export const appRouter = router({
     decide: reviewerProcedure.input(claimDecisionInput).mutation(async ({ ctx, input }) =>
       decideProviderClaim(requireClaimStore(ctx.claimStore), ctx.reviewer!, input)
     )
+  }),
+  projectPassport: router({
+    getMine: publicProcedure.input(passportOwnerInputSchema).query(async ({ ctx, input }) => {
+      const result = await getMyPassport(ctx.store, requirePassportStore(ctx.passportStore), input);
+      if (!result) throw new TRPCError({ code: "NOT_FOUND", message: "لم نجد ملف جواز مرتبطًا ببيانات المتابعة." });
+      return result;
+    }),
+    saveDraft: publicProcedure.input(passportOwnerInputSchema.extend({ draft: passportDraftSchema })).mutation(async ({ ctx, input }) => {
+      const passportStore = requirePassportStore(ctx.passportStore);
+      try {
+        return await saveMyPassportDraft(ctx.store, passportStore, input, input.draft);
+      } catch (error) {
+        if (error instanceof Error && error.message === "Provider access could not be verified.") {
+          throw new TRPCError({ code: "NOT_FOUND", message: "تعذر التحقق من بيانات صاحب المشروع." });
+        }
+        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "تعذر حفظ مسودة جواز المشروع." });
+      }
+    }),
+    recordAssessment: publicProcedure.input(passportOwnerInputSchema.extend({ scores: passportScoresSchema })).mutation(async ({ ctx, input }) => {
+      const passportStore = requirePassportStore(ctx.passportStore);
+      try {
+        return await recordMyPassportAssessment(ctx.store, passportStore, input, input.scores);
+      } catch (error) {
+        if (error instanceof Error && error.message.includes("Save the Passport draft")) {
+          throw new TRPCError({ code: "PRECONDITION_FAILED", message: "احفظ مسودة الجواز أولًا قبل تسجيل التقييم." });
+        }
+        if (error instanceof Error && error.message === "Provider access could not be verified.") {
+          throw new TRPCError({ code: "NOT_FOUND", message: "تعذر التحقق من بيانات صاحب المشروع." });
+        }
+        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "تعذر تسجيل تقييم جواز المشروع." });
+      }
+    })
   }),
   reviewerAdministration: router({
     assignRole: administratorProcedure.input(reviewerRoleAssignmentInput).mutation(async ({ ctx, input }) =>
