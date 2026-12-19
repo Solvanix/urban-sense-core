@@ -5,7 +5,7 @@ import { addClaimEvidence, decideProviderClaim, submitProviderClaim } from "./cl
 import type { ClaimRegistryStore } from "./claimRegistryService.js";
 import { decideProviderInterest, findProviderInterestWithAccess, lookupProviderInterestStatus, submitProviderInterest } from "./providerInterestService.js";
 import { administratorProcedure, publicProcedure, reviewerProcedure, router } from "./trpc.js";
-import { getMyPassport, passportDraftSchema, passportOwnerInputSchema, passportScoresSchema, recordMyPassportAssessment, saveMyPassportDraft } from "./projectPassportService.js";
+import { getMyPassport, passportDraftSchema, passportOwnerInputSchema, passportScoresSchema, recordMyPassportAssessment, saveMyPassportDraft, type ProjectPassportStore } from "./projectPassportService.js";
 
 const interestDecisionInput = z.object({
   interestId: z.string().min(1).max(80),
@@ -41,7 +41,7 @@ const claimDecisionInput = z.object({
 
 const claimIdInput = z.object({ claimId: z.string().uuid() });
 
-function requireClaimStore(claimStore: ClaimRegistryStore | undefined): ClaimRegistryStore {
+function requirePassportStore(passportStore: ProjectPassportStore | undefined): ProjectPassportStore {\n  if (!passportStore) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "جواز المشروع غير مهيأ في هذه البيئة." });\n  return passportStore;\n}\n\nfunction requireClaimStore(claimStore: ClaimRegistryStore | undefined): ClaimRegistryStore {
   if (!claimStore) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "سجل الادعاءات غير مهيأ في هذه البيئة." });
   return claimStore;
 }
@@ -92,20 +92,20 @@ export const appRouter = router({
   }),
   projectPassport: router({
     getMine: publicProcedure.input(passportOwnerInputSchema).query(async ({ ctx, input }) => {
-      const result = await getMyPassport(ctx.store, ctx.passportStore, input);
+      const result = await getMyPassport(ctx.store, requirePassportStore(ctx.passportStore), input);
       if (!result) throw new TRPCError({ code: "NOT_FOUND", message: "لم نجد ملف جواز مرتبطًا ببيانات المتابعة." });
       return result;
     }),
     saveDraft: publicProcedure.input(passportOwnerInputSchema.extend({ draft: passportDraftSchema })).mutation(async ({ ctx, input }) => {
       try {
-        return await saveMyPassportDraft(ctx.store, ctx.passportStore, input, input.draft);
+        return await saveMyPassportDraft(ctx.store, requirePassportStore(ctx.passportStore), input, input.draft);
       } catch {
         throw new TRPCError({ code: "NOT_FOUND", message: "تعذر التحقق من بيانات صاحب المشروع." });
       }
     }),
     recordAssessment: publicProcedure.input(passportOwnerInputSchema.extend({ scores: passportScoresSchema })).mutation(async ({ ctx, input }) => {
       try {
-        return await recordMyPassportAssessment(ctx.store, ctx.passportStore, input, input.scores);
+        return await recordMyPassportAssessment(ctx.store, requirePassportStore(ctx.passportStore), input, input.scores);
       } catch (error) {
         if (error instanceof Error && error.message.includes("Save the Passport draft")) {
           throw new TRPCError({ code: "PRECONDITION_FAILED", message: "احفظ مسودة الجواز أولًا قبل تسجيل التقييم." });
