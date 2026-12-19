@@ -28,9 +28,23 @@ The current `/جواز-المشروع` / `/tourism-readiness` page is `apps/sens
 - It exports Markdown outputs and a JSON snapshot.
 - It does not call the SENSE Experience API, identify a provider owner, persist questionnaire versions, or retain assessment history.
 - Its current score formula uses five 0–4 inputs (quality, sustainability, innovation, digital, finance) plus two derived 0-or-3 proxies (evidence present; description and audience present), divided by 28. This is **not equivalent** to the documented seven equal-weight 0–4 readiness lenses.
-- The reference `TOURISM-PROJECT-PROFILE-REFERENCE.md` states seven equal-weight lenses, but does not define the exact seven lens identifiers and question-to-lens mapping in the code inspected here.
+- The reference `TOURISM-PROJECT-PROFILE-REFERENCE.md` and saved questionnaire `مرجع-الاستبيان-السياحي-للهاتف.txt` explicitly define the seven lens names and 0–4 scale. The source mapping is recoverable without inventing categories.
 
-**Blocker:** do not silently convert the existing five ratings and two binary proxies into seven scored lenses, or preserve the current percentage as if it were the documented method. First reconcile the questionnaire source, the seven lens definitions, and the existing UI fields with the product owner and field evidence. Until then, persist raw answers/version separately from any recalculated assessment.
+**Resolved methodology mapping:**
+
+| Canonical lens | Existing UI field / source mapping | Score |
+|---|---|---|
+| `visitor_quality` — الجودة ورضا الزوار | `quality`; operating quality and visitor feedback | 0–4 |
+| `sustainability` — الاستدامة وتقليل الأثر | `sustainability`; energy, water, waste, local sourcing and protection practices | 0–4 |
+| `innovation` — الابتكار | `innovation`; new experience/product, problem solved, feasibility evidence and expected impact | 0–4 |
+| `digital_marketing` — الوصول الرقمي والتسويق | `digital`; website, social channels, tourism portals and digital contact/booking information | 0–4 |
+| `financial_model` — النموذج المالي | `finance`; demand evidence, revenue sources, costs, sustainability/break-even and risks | 0–4 |
+| `reviewable_evidence` — الأدلة القابلة للمراجعة | `evidence`; evidence quality and inspectable sources, records, procedures and permissions | 0–4 |
+| `experience_audience_clarity` — وضوح التجربة والجمهور | description + audience + services + visitor journey; assessed as one 0–4 lens, not a binary completeness proxy | 0–4 |
+
+The questionnaire defines 0 = absent/unknown, 1 = idea or initial description, 2 = partial practice/limited evidence, 3 = clear explainable and demonstrable practice, 4 = documented, repeatable and improvable practice. The seven scores are equally weighted: `round(sum(scores) / 28 * 100)`. Source bands: 0–34%, 35–59%, 60–79%, and 80–100%; the highest band means strong readiness for review, not automatic publication.
+
+**Implementation correction:** replace five ratings plus two binary 0/3 proxies with seven explicit 0–4 fields. Preserve legacy fields during import; never translate the old percentage into the new score. `experience_audience_clarity` needs an assessor rubric and cannot be inferred only from two non-empty text fields. Safety, permissions, accessibility facts, privacy consent and media rights remain critical gates separate from the score.
 
 ## 3. Reusable backend capabilities
 
