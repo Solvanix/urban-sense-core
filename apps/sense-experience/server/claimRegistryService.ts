@@ -35,10 +35,9 @@ export interface ClaimRegistryStore {
   findClaimById(id: string): Promise<ProviderClaimRecord | undefined>;
   listClaimsForInterest(interestId: string): Promise<ProviderClaimRecord[]>;
   listClaimsForReview(): Promise<ProviderClaimRecord[]>;
-  updateClaimState(claimId: string, state: ProviderClaimRecord["state"], updatedAt: string): Promise<void>;
-  insertEvidence(evidence: ClaimEvidence): Promise<void>;
+  addEvidenceAtomically(evidence: ClaimEvidence, updatedAt: string): Promise<void>;
   listEvidence(claimId: string): Promise<ClaimEvidence[]>;
-  insertDecision(decision: ClaimReviewDecision): Promise<void>;
+  decideClaimAtomically(decision: ClaimReviewDecision, nextState: ProviderClaimRecord["state"]): Promise<void>;
   listDecisions(claimId: string): Promise<ClaimReviewDecision[]>;
 }
 
@@ -79,8 +78,7 @@ export async function addClaimEvidence(interestStore: ProviderInterestStore, cla
     summary: input.summary.trim(),
     createdAt: now.toISOString()
   };
-  await claimStore.insertEvidence(evidence);
-  await claimStore.updateClaimState(claim.id, "needs_evidence", now.toISOString());
+  await claimStore.addEvidenceAtomically(evidence, now.toISOString());
   return evidence;
 }
 
@@ -99,8 +97,7 @@ export async function decideProviderClaim(claimStore: ClaimRegistryStore, actor:
     reason: input.reason.trim(),
     decidedAt: now.toISOString()
   };
-  await claimStore.insertDecision(decision);
-  await claimStore.updateClaimState(claim.id, input.outcome === "verified" ? "verified" : input.outcome, now.toISOString());
+  await claimStore.decideClaimAtomically(decision, input.outcome === "verified" ? "verified" : input.outcome);
   return decision;
 }
 
@@ -113,10 +110,22 @@ export function createMemoryClaimRegistryStore(initial?: { claims?: ProviderClai
     async findClaimById(id) { const claim = claims.find((item) => item.id === id); return claim ? { ...claim } : undefined; },
     async listClaimsForInterest(interestId) { return claims.filter((item) => item.interestId === interestId).map((item) => ({ ...item })); },
     async listClaimsForReview() { return claims.map((item) => ({ ...item })); },
-    async updateClaimState(claimId, state, updatedAt) { claims = claims.map((item) => item.id === claimId ? { ...item, state, updatedAt } : item); },
-    async insertEvidence(item) { evidence = [...evidence, { ...item }]; },
+    async addEvidenceAtomically(item, updatedAt) {
+      const claim = claims.find((entry) => entry.id === item.claimId);
+      if (!claim) throw new Error("Claim not found.");
+      if (claim.state === "verified" || claim.state === "rejected") throw new Error("Claim already has a final decision.");
+      evidence = [...evidence, { ...item }];
+      claims = claims.map((entry) => entry.id === item.claimId ? { ...entry, state: "needs_evidence", updatedAt } : entry);
+    },
     async listEvidence(claimId) { return evidence.filter((item) => item.claimId === claimId).map((item) => ({ ...item })); },
-    async insertDecision(decision) { decisions = [...decisions, { ...decision }]; },
+    async decideClaimAtomically(decision, nextState) {
+      const claim = claims.find((entry) => entry.id === decision.claimId);
+      if (!claim) throw new Error("Claim not found.");
+      if (claim.state === "verified" || claim.state === "rejected") throw new Error("Claim already has a final decision.");
+      if (decisions.some((entry) => entry.claimId === decision.claimId && (entry.outcome === "verified" || entry.outcome === "rejected"))) throw new Error("Claim already has a final decision.");
+      decisions = [...decisions, { ...decision }];
+      claims = claims.map((entry) => entry.id === decision.claimId ? { ...entry, state: nextState, updatedAt: decision.decidedAt } : entry);
+    },
     async listDecisions(claimId) { return decisions.filter((item) => item.claimId === claimId).map((item) => ({ ...item })); }
   };
 }
