@@ -1,0 +1,42 @@
+name: SENSE Experience release candidate
+
+on:
+  push:
+    branches:
+      - hardening/sense-experience-release-candidate-2026-12
+    paths:
+      - "apps/sense-experience/**"
+      - ".github/workflows/sense-experience-release-candidate.yml"
+  pull_request:
+    paths:
+      - "apps/sense-experience/**"
+      - ".github/workflows/sense-experience-release-candidate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check-test-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/sense-experience
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.4.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: TypeScript check
+        run: pnpm check
+      - name: Unit tests
+        run: pnpm test
+      - name: Production build
+        run: pnpm build
