@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from "node:crypto";
+import { createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import type { Express, Request, Response } from "express";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { issueReviewerSession, reviewerSessionCookieName } from "./reviewerSession.js";
@@ -62,14 +62,24 @@ function cookieValue(request: Request, name: string) {
   return value ? decodeURIComponent(value.slice(prefix.length)) : null;
 }
 
-function serializePendingAuthorization(pending: PendingAuthorization) {
-  return Buffer.from(JSON.stringify(pending), "utf8").toString("base64url");
+function pendingSignature(payload: string, secret: string) {
+  return createHmac("sha256", secret).update(payload).digest("base64url");
 }
 
-function parsePendingAuthorization(value: string | null): PendingAuthorization | null {
+function serializePendingAuthorization(pending: PendingAuthorization, secret: string) {
+  const payload = Buffer.from(JSON.stringify(pending), "utf8").toString("base64url");
+  return `${payload}.${pendingSignature(payload, secret)}`;
+}
+
+function parsePendingAuthorization(value: string | null, secret: string): PendingAuthorization | null {
   if (!value) return null;
   try {
-    const parsed = JSON.parse(Buffer.from(value, "base64url").toString("utf8")) as Partial<PendingAuthorization>;
+    const [payload, signature, extra] = value.split(".");
+    if (!payload || !signature || extra !== undefined) return null;
+    const expected = Buffer.from(pendingSignature(payload, secret));
+    const received = Buffer.from(signature);
+    if (expected.length !== received.length || !timingSafeEqual(expected, received)) return null;
+    const parsed = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as Partial<PendingAuthorization>;
     return typeof parsed.state === "string" && typeof parsed.verifier === "string" && typeof parsed.nonce === "string" ? { state: parsed.state, verifier: parsed.verifier, nonce: parsed.nonce } : null;
   } catch {
     return null;
@@ -155,7 +165,7 @@ export function registerReviewerOidcRoutes(app: Express, config: ReviewerOidcCon
         code_challenge: pkceChallenge(pending.verifier),
         code_challenge_method: "S256"
       }).toString();
-      response.cookie(OIDC_STATE_COOKIE, serializePendingAuthorization(pending), { ...secureCookieOptions(), maxAge: 10 * 60 * 1000 });
+      response.cookie(OIDC_STATE_COOKIE, serializePendingAuthorization(pending, config.reviewerSessionSecret), { ...secureCookieOptions(), maxAge: 10 * 60 * 1000 });
       response.redirect(302, authorizationUrl.toString());
     } catch {
       response.status(503).json({ error: "Reviewer sign-in is unavailable until the independent OIDC provider is reachable." });
@@ -164,7 +174,7 @@ export function registerReviewerOidcRoutes(app: Express, config: ReviewerOidcCon
 
   app.get("/auth/reviewer/callback", async (request, response) => {
     response.clearCookie(OIDC_STATE_COOKIE, secureCookieOptions());
-    const pending = parsePendingAuthorization(cookieValue(request, OIDC_STATE_COOKIE));
+    const pending = parsePendingAuthorization(cookieValue(request, OIDC_STATE_COOKIE), config.reviewerSessionSecret);
     const state = typeof request.query.state === "string" ? request.query.state : "";
     const code = typeof request.query.code === "string" ? request.query.code : "";
     if (!pending || pending.state !== state || !code) {
