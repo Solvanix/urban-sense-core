@@ -42,3 +42,17 @@ A later authenticated write API for saved itineraries or booking requests requir
 - **Production-ready:** staging/production checks, authorization, privacy, monitoring, backups, restore, operational ownership, and external integration evidence all pass.
 
 Do not promote a product from prototype to production-ready based on screenshots, a successful static build, or a README statement alone.
+
+
+## AI implementation status
+
+- `apps/web/server/_core/llm.ts` contains a generic server-side LLM transport adapter with model selection, structured-output support, function-tool payload support, and bounded retry behavior.
+- `apps/web/client/src/components/AIChatBox.tsx` is a reusable chat presentation component; its example assumes a server mutation, but the current Urban-Sense root router does not register the example `ai.chat` procedure.
+- The current Urban-Sense server router registers system, auth, access, reports, and analytics domains. No production-facing AI agent route was confirmed in this source review.
+- `docs/sense-experience/PROVIDER-ONBOARDING-AI-BLUEPRINT.md` describes a proposed provider-assistance workflow, not an implemented agent.
+
+**Classification:** LLM transport utility and chat UI component exist; a permission-scoped, production AI agent workflow has not been evidenced in the reviewed Urban-Sense server.
+
+Before an AI feature is described as operational, it needs an actual server orchestration route, allow-listed typed tools, principal-scoped authorization, grounding against approved data, prompt-injection boundaries, cost/rate limits, audit, and adversarial/authorization tests.
+
+Tracking issue: [#31 — audit and implement a permission-scoped SENSE AI agent workflow](https://github.com/Solvanix/urban-sense-core/issues/31).
