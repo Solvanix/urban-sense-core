@@ -35,4 +35,25 @@ describe("reviewer administration API contract", () => {
     expect(reviewerStore.listAuditEvents()).toHaveLength(1);
     await expect(reviewerStore.findActiveRole(result.reviewerIdentityId)).resolves.toMatchObject({ role: "reviewer", state: "active" });
   });
+
+  it("lets an administrator revoke an active role and records the revocation", async () => {
+    const reviewerStore = createMemoryReviewerIdentityStore(
+      [
+        { id: "admin-1", provider: "external_oidc", subject: "admin-subject", state: "active" },
+        { id: "reviewer-2", provider: "external_oidc", subject: "reviewer-subject", state: "active" }
+      ],
+      [
+        { reviewerIdentityId: "admin-1", role: "administrator", state: "active" },
+        { reviewerIdentityId: "reviewer-2", role: "reviewer", state: "active" }
+      ]
+    );
+    const caller = appRouter.createCaller({ store: createMemoryProviderInterestStore(), reviewerStore, reviewer: { id: "admin-1", role: "administrator" } });
+    const result = await caller.reviewerAdministration.revokeRole({
+      reviewerIdentityId: "reviewer-2",
+      reason: "إنهاء صلاحية المراجع وفق مراجعة إدارية موثقة."
+    });
+    expect(result).toMatchObject({ reviewerIdentityId: "reviewer-2", eventType: "reviewer_role_revoked" });
+    await expect(reviewerStore.findActiveRole("reviewer-2")).resolves.toBeUndefined();
+    expect(reviewerStore.listAuditEvents()).toHaveLength(1);
+  });
 });
