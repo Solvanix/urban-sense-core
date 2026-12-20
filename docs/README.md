@@ -19,6 +19,7 @@
 | معرفة حالة تسليم مشروع Digital Marketing | [سجل حالة التسليم](delivery/DIGITAL-MARKETING-DELIVERY-STATUS-2026-09-16.md) |
 | تشغيل SENSE Experience بأمان | [بوابة جاهزية البيانات الحقيقية](sense-experience/REAL-DATA-READINESS.md) |
 | مراجعة حوكمة SENSE المرحلية | [إطار الحوكمة](SENSE-PHASED-GOVERNANCE-FRAMEWORK-2026-08-20.md) |
+| ربط تعلم Maharat بالتنفيذ داخل SENSE | [خريطة تحويل Maharat إلى تشغيل SENSE](strategy/MAHARAT-TO-SENSE-EXECUTION-MAP-AR.md) |
 | مراجعة اسم «عَنان | ANAN» المقترح | [حزمة الرسائل](ANAN-PROPOSED-BRAND-MESSAGING-2026-08-20.md) |
 | مراجعة فحص اسم نطاق قصير | [مسودة فحص الدومين](DOMAIN-SHORT-NAME-RESEARCH-2026-08-20.md) |
 
