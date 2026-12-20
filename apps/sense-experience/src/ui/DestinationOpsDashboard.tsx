@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 
 type PlaceStatus = "needs_review" | "verified" | "archived";
 type Place = {
@@ -62,7 +62,7 @@ export function DestinationOpsDashboard({ onNavigate }: { onNavigate: (href: str
     localStorage.setItem(storageKey, JSON.stringify(next));
   }
 
-  function addPlace(event: React.FormEvent<HTMLFormElement>) {
+  function addPlace(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!name.trim() || !summary.trim()) {
       setMessage("أدخل اسم المعلم ووصفًا أوليًا قبل الإضافة.");
