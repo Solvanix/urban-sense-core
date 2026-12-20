@@ -25,6 +25,7 @@ export type ReviewerOidcConfig = {
 type PendingAuthorization = {
   state: string;
   verifier: string;
+  nonce: string;
 };
 
 function required(name: string, value: string | undefined) {
@@ -69,7 +70,7 @@ function parsePendingAuthorization(value: string | null): PendingAuthorization |
   if (!value) return null;
   try {
     const parsed = JSON.parse(Buffer.from(value, "base64url").toString("utf8")) as Partial<PendingAuthorization>;
-    return typeof parsed.state === "string" && typeof parsed.verifier === "string" ? { state: parsed.state, verifier: parsed.verifier } : null;
+    return typeof parsed.state === "string" && typeof parsed.verifier === "string" && typeof parsed.nonce === "string" ? { state: parsed.state, verifier: parsed.verifier, nonce: parsed.nonce } : null;
   } catch {
     return null;
   }
@@ -86,10 +87,11 @@ async function discover(issuer: string): Promise<OidcDiscovery> {
   if (!body.authorization_endpoint || !body.token_endpoint || !body.jwks_uri || !body.issuer) {
     throw new Error("Configured OIDC discovery document is incomplete.");
   }
+  if (body.issuer.replace(/\\/$/, "") !== issuer.replace(/\\/$/, "")) throw new Error("OIDC discovery issuer does not match the configured issuer.");
   return body as OidcDiscovery;
 }
 
-async function exchangeCode(discovery: OidcDiscovery, config: ReviewerOidcConfig, code: string, verifier: string) {
+async function exchangeCode(discovery: OidcDiscovery, config: ReviewerOidcConfig, code: string, verifier: string, expectedNonce: string) {
   const credentials = Buffer.from(`${config.clientId}:${config.clientSecret}`, "utf8").toString("base64");
   const body = new URLSearchParams({ grant_type: "authorization_code", code, redirect_uri: config.redirectUri, code_verifier: verifier });
   const response = await fetch(discovery.token_endpoint, {
@@ -102,6 +104,7 @@ async function exchangeCode(discovery: OidcDiscovery, config: ReviewerOidcConfig
   if (!tokenSet.id_token) throw new Error("The OIDC provider did not return an ID token for the reviewer session.");
   const keys = createRemoteJWKSet(new URL(discovery.jwks_uri));
   const { payload } = await jwtVerify(tokenSet.id_token, keys, { issuer: config.issuer, audience: config.clientId });
+  if (typeof payload.nonce !== "string" || payload.nonce !== expectedNonce) throw new Error("The OIDC ID token nonce is missing or invalid.");
   if (typeof payload.sub !== "string" || !payload.sub.trim() || payload.sub.length > 191) {
     throw new Error("The OIDC token does not contain a usable reviewer subject.");
   }
@@ -139,7 +142,7 @@ export function registerReviewerOidcRoutes(app: Express, config: ReviewerOidcCon
 
   app.get("/auth/reviewer/start", async (_request, response) => {
     try {
-      const pending = { state: randomUUID(), verifier: `${randomUUID()}${randomUUID()}` };
+      const pending = { state: randomUUID(), verifier: `${randomUUID()}${randomUUID()}`, nonce: randomUUID() };
       const discovery = await discover(config.issuer);
       const authorizationUrl = new URL(discovery.authorization_endpoint);
       authorizationUrl.search = new URLSearchParams({
@@ -148,6 +151,7 @@ export function registerReviewerOidcRoutes(app: Express, config: ReviewerOidcCon
         scope: OIDC_SCOPE,
         redirect_uri: config.redirectUri,
         state: pending.state,
+        nonce: pending.nonce,
         code_challenge: pkceChallenge(pending.verifier),
         code_challenge_method: "S256"
       }).toString();
@@ -168,7 +172,7 @@ export function registerReviewerOidcRoutes(app: Express, config: ReviewerOidcCon
       return;
     }
     try {
-      const identity = await exchangeCode(await discover(config.issuer), config, code, pending.verifier);
+      const identity = await exchangeCode(await discover(config.issuer), config, code, pending.verifier, pending.nonce);
       const session = await issueReviewerSession(identity, config.reviewerSessionSecret);
       response.cookie(reviewerSessionCookieName(), session.token, { ...secureCookieOptions(), expires: session.expiresAt });
       response.redirect(302, `${config.webOrigin}/مراجعة`);
