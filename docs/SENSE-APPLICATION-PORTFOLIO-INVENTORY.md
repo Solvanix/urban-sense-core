@@ -1,7 +1,7 @@
 # SENSE Application Portfolio — Code and Readiness Inventory
 
-**Captured:** 2026-12-20  
-**Repository inspected:** `Solvanix/urban-sense-core` at baseline `fabff29da20493e362e5c11f1ba86ce654090f13`  
+**Captured:** 2026-12-20
+**Repository inspected:** `Solvanix/urban-sense-core` at baseline `fabff29da20493e362e5c11f1ba86ce654090f13`
 **Purpose:** Distinguish working code, local prototypes, architecture-only folders, and externally dependent operations. This is a source inspection, not a live production audit.
 
 ## Portfolio inventory
