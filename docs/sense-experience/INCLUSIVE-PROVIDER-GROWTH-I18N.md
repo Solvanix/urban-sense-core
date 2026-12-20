@@ -85,3 +85,17 @@ Do not create production tables until existing schemas, ownership boundaries, co
 - No production database migration, real provider-data import, public badge claims, booking/payment activation, or automatic publishing is authorized by this proposal.
 - Keep new work on a feature branch and open a reviewable pull request.
 - Require typecheck, unit tests, build, and targeted accessibility/i18n tests before calling a change ready.
+
+
+## Repository audit findings (2026-12-20)
+
+The repository already contains an accessibility foundation; this proposal extends it rather than replacing it:
+
+- `docs/shared/ACCESSIBILITY-BASELINE.md` sets WCAG 2.2 AA as the target and defines keyboard, semantic HTML, form, contrast, media, and human-testing expectations.
+- `src/accessibility/preferences.ts`, `src/ui/AccessibilityControls.tsx`, and `src/accessibility.css` provide local display preferences (font scale, contrast, reduced motion, and simplified reading).
+- `src/ui/AccessPlanner.tsx`, `src/inclusive-tourism.css`, and accessibility tests already exist.
+- The public tourism experience currently declares `dir="rtl"` and Arabic UI text; the audited tree did not reveal a general localization/i18n resource system or language-switching implementation.
+- The public experience model already distinguishes access status (`unverified`, `community_review`, `verified`) for experiences. The next step is to make access facts granular, evidence-backed, and consistently presented, not to add a second unverified accessibility badge.
+- Provider onboarding and claim/review workflows already exist. Provider growth should build on their ownership, review, and audit boundaries rather than introduce a parallel provider identity system.
+
+This audit is based on repository source inspection, not a live accessibility conformance audit. Existing code is not thereby certified WCAG-conformant.
