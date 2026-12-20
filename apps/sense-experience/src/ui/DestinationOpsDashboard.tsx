@@ -20,10 +20,17 @@ const seedPlaces: Place[] = [
   { id: "PLC-0004", name: "المتحف المحلي", category: "متحف", area: "العيزرية", summary: "يلزم تأكيد الاسم الرسمي والوجود الفعلي وساعات الزيارة ووسيلة التواصل.", source: "", status: "needs_review", updatedAt: "لم يراجع بعد" }
 ];
 
+type StoredPlace = Omit<Place, "status"> & { status: PlaceStatus | "verified" };
+
 function loadPlaces(): Place[] {
   try {
     const saved = localStorage.getItem(storageKey);
-    return saved ? (JSON.parse(saved) as Place[]).map((place) => place.status === "verified" ? { ...place, status: "needs_review" as const, updatedAt: "يتطلب إعادة مراجعة" } : place) : seedPlaces;
+    if (!saved) return seedPlaces;
+    return (JSON.parse(saved) as StoredPlace[]).map((place) =>
+      place.status === "verified"
+        ? { ...place, status: "needs_review" as const, updatedAt: "يتطلب إعادة مراجعة" }
+        : place
+    );
   } catch { return seedPlaces; }
 }
 
