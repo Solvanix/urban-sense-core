@@ -143,3 +143,11 @@ Important validation limits:
 - No schema migration was introduced by these changes. The existing audit event enum already includes `reviewer_role_revoked`.
 
 Release status remains **not approved** until the validation checklist above is completed in CI/staging and privacy, rate-limiting, backup, and operational controls are verified.
+
+
+### Follow-up hardening — signed OIDC state and dedicated CI
+
+- The pending OIDC authorization cookie is now HMAC-SHA256 authenticated with the reviewer session secret. Parsing verifies the signature using a constant-time comparison before trusting the state, PKCE verifier, or nonce values.
+- Added `.github/workflows/sense-experience-release-candidate.yml` to run dependency installation, TypeScript check, unit tests, and production build for changes to SENSE Experience and on pull requests.
+- The workflow uses pnpm 10.4.1 and Node.js 22. It currently installs without a committed frozen lockfile because no app-local lockfile was found during this review; pinning and committing a lockfile remains a reproducibility improvement.
+- The GitHub Actions runs endpoint still reports zero runs for this branch after workflow creation. The workflow has therefore **not** been observed executing, and no check/test/build result is claimed.
