@@ -1,7 +1,7 @@
 # SENSE Platform Unification Roadmap
 
-**Status:** Working architecture proposal  
-**Target repository:** `Solvanix/urban-sense-core`  
+**Status:** Working architecture proposal
+**Target repository:** `Solvanix/urban-sense-core`
 **Scope:** Consolidation planning for the SENSE applications currently found in `urban-sense-core`, `sense-hub`, and `urban_symbolic_city/apps/sense-platform`.
 
 > This document records a staged engineering plan. It does not claim that the source applications are production-ready, that external integrations are live, or that any source repository has been migrated.
