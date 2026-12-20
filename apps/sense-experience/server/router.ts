@@ -39,6 +39,10 @@ const claimDecisionInput = z.object({
 });
 
 const claimIdInput = z.object({ claimId: z.string().uuid() });
+const reviewerRoleRevocationInput = z.object({
+  reviewerIdentityId: z.string().min(1).max(64),
+  reason: z.string().trim().min(8).max(1200)
+});
 
 function requireClaimStore(claimStore: ClaimRegistryStore | undefined): ClaimRegistryStore {
   if (!claimStore) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "سجل الادعاءات غير مهيأ في هذه البيئة." });
@@ -92,6 +96,9 @@ export const appRouter = router({
   reviewerAdministration: router({
     assignRole: administratorProcedure.input(reviewerRoleAssignmentInput).mutation(async ({ ctx, input }) =>
       ctx.reviewerStore.assignActiveRole({ ...input, assignedByIdentityId: ctx.reviewer!.id, assignedAt: new Date().toISOString() })
+    ),
+    revokeRole: administratorProcedure.input(reviewerRoleRevocationInput).mutation(async ({ ctx, input }) =>
+      ctx.reviewerStore.revokeActiveRole({ ...input, revokedByIdentityId: ctx.reviewer!.id, revokedAt: new Date().toISOString() })
     )
   })
 });
