@@ -87,7 +87,7 @@ async function discover(issuer: string): Promise<OidcDiscovery> {
   if (!body.authorization_endpoint || !body.token_endpoint || !body.jwks_uri || !body.issuer) {
     throw new Error("Configured OIDC discovery document is incomplete.");
   }
-  if (body.issuer.replace(/\\/$/, "") !== issuer.replace(/\\/$/, "")) throw new Error("OIDC discovery issuer does not match the configured issuer.");
+  if (body.issuer.replace(/\/$/, "") !== issuer.replace(/\/$/, "")) throw new Error("OIDC discovery issuer does not match the configured issuer.");
   return body as OidcDiscovery;
 }
 
