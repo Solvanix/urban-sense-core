@@ -35,11 +35,14 @@ export type ReviewerRoleAssignmentResult = {
   occurredAt: string;
 };
 
+export type ReviewerRoleRevocationResult = { reviewerIdentityId: string; eventType: "reviewer_role_revoked"; occurredAt: string };
+
 export interface ReviewerIdentityStore {
   findIdentity(subject: ValidatedReviewerSubject): Promise<StoredReviewerIdentity | undefined>;
   findActiveRole(identityId: string): Promise<StoredReviewerRoleAssignment | undefined>;
   hasActiveReviewer(): Promise<boolean>;
   assignActiveRole(input: ReviewerRoleAssignmentInput): Promise<ReviewerRoleAssignmentResult>;
+  revokeActiveRole(input: { reviewerIdentityId: string; reason: string; revokedByIdentityId: string; revokedAt: string }): Promise<ReviewerRoleRevocationResult>;
 }
 
 export interface ReviewerSubjectResolver<Request> {
@@ -74,10 +77,10 @@ export async function resolveReviewerActor<Request>(
 export function createMemoryReviewerIdentityStore(
   identities: StoredReviewerIdentity[] = [],
   assignments: StoredReviewerRoleAssignment[] = []
-): ReviewerIdentityStore & { listAuditEvents(): ReviewerRoleAssignmentResult[] } {
+): ReviewerIdentityStore & { listAuditEvents(): Array<ReviewerRoleAssignmentResult | ReviewerRoleRevocationResult> } {
   let records = identities.map((identity) => ({ ...identity }));
   let roleAssignments = assignments.map((assignment) => ({ ...assignment }));
-  let auditEvents: ReviewerRoleAssignmentResult[] = [];
+  let auditEvents: Array<ReviewerRoleAssignmentResult | ReviewerRoleRevocationResult> = [];
   return {
     async findIdentity(subject) {
       const identity = records.find((record) => record.provider === subject.provider && record.subject === subject.subject);
@@ -100,6 +103,14 @@ export function createMemoryReviewerIdentityStore(
       }
       roleAssignments = [...roleAssignments, { reviewerIdentityId: identity.id, role: input.role, state: "active" }];
       const event: ReviewerRoleAssignmentResult = { reviewerIdentityId: identity.id, role: input.role, eventType: "reviewer_role_assigned", occurredAt: input.assignedAt };
+      auditEvents = [...auditEvents, event];
+      return { ...event };
+    },
+    async revokeActiveRole(input) {
+      const assignmentIndex = roleAssignments.findIndex((assignment) => assignment.reviewerIdentityId === input.reviewerIdentityId && assignment.state === "active");
+      if (assignmentIndex < 0) throw new Error("No active reviewer role exists for this identity.");
+      roleAssignments = roleAssignments.map((assignment, index) => index === assignmentIndex ? { ...assignment, state: "revoked" } : assignment);
+      const event: ReviewerRoleRevocationResult = { reviewerIdentityId: input.reviewerIdentityId, eventType: "reviewer_role_revoked", occurredAt: input.revokedAt };
       auditEvents = [...auditEvents, event];
       return { ...event };
     },
