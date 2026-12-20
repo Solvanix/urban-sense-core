@@ -27,4 +27,12 @@ describe("claim registry", () => {
     expect(decision.outcome).toBe("verified");
     expect((await claims.findClaimById("claim-1"))?.state).toBe("verified");
   });
+
+  it("rejects a second final decision for the same claim", async () => {
+    const claims = createMemoryClaimRegistryStore({ claims: [{ id: "claim-1", interestId: interest.id, type: "accessibility", statement: "Step-free entrance.", state: "needs_evidence", createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-01-01T00:00:00.000Z" }] });
+    const actor = { id: "reviewer", role: "reviewer" as const };
+    await decideProviderClaim(claims, actor, { claimId: "claim-1", outcome: "verified", reason: "Evidence reviewed carefully." });
+    await expect(decideProviderClaim(claims, actor, { claimId: "claim-1", outcome: "rejected", reason: "Second final decision." })).rejects.toThrow("final decision");
+    expect(await claims.listDecisions("claim-1")).toHaveLength(1);
+  });
 });
