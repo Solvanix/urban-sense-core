@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 
-type PlaceStatus = "needs_review" | "verified" | "archived";
+type PlaceStatus = "needs_review" | "archived";
 type Place = {
   id: string;
   name: string;
@@ -23,13 +23,12 @@ const seedPlaces: Place[] = [
 function loadPlaces(): Place[] {
   try {
     const saved = localStorage.getItem(storageKey);
-    return saved ? JSON.parse(saved) as Place[] : seedPlaces;
+    return saved ? (JSON.parse(saved) as Place[]).map((place) => place.status === "verified" ? { ...place, status: "needs_review" as const, updatedAt: "يتطلب إعادة مراجعة" } : place) : seedPlaces;
   } catch { return seedPlaces; }
 }
 
 const statusLabel: Record<PlaceStatus, string> = {
   needs_review: "بانتظار التحقق",
-  verified: "تم التحقق",
   archived: "مؤرشف"
 };
 
@@ -53,7 +52,6 @@ export function DestinationOpsDashboard({ onNavigate }: { onNavigate: (href: str
   const counts = useMemo(() => ({
     total: places.length,
     review: places.filter((place) => place.status === "needs_review").length,
-    verified: places.filter((place) => place.status === "verified").length,
     archived: places.filter((place) => place.status === "archived").length
   }), [places]);
 
@@ -82,9 +80,7 @@ export function DestinationOpsDashboard({ onNavigate }: { onNavigate: (href: str
   function changeStatus(id: string, status: PlaceStatus) {
     const next = places.map((place) => place.id === id ? { ...place, status, updatedAt: new Date().toLocaleDateString("ar") } : place);
     persist(next);
-    setMessage(status === "verified"
-      ? "هذه حالة محلية قديمة فقط. انتقل إلى سجل الادعاءات لتقديم الدليل، ولا تُعدّ السجل معتمدًا."
-      : "تم تحديث حالة السجل محليًا.");
+    setMessage("تم تحديث الحالة المحلية. لا يمكن اعتماد السجل من هذه اللوحة؛ استخدم سجل الادعاءات والمراجعة.");
   }
 
   function exportData() {
@@ -117,10 +113,10 @@ export function DestinationOpsDashboard({ onNavigate }: { onNavigate: (href: str
     <section className="do-wrap">
       <div className="do-head"><div><p className="do-kicker">AL-EIZARIYA · PILOT WORKSPACE</p><h1>إدارة الوجهة</h1><p>مساحة تشغيل أولية لإدارة المعالم ومراجعة جاهزية بياناتها. أضف السجلات، راجع مصادرها، وتابع حالة كل سجل قبل أن يدخل تجربة الزائر.</p></div><div className="do-actions"><button className="do-btn" onClick={() => onNavigate("/سجل-الادعاءات")}>فتح سجل الادعاءات والمراجعة ↗</button><button className="do-btn" onClick={() => onNavigate("/مختبر-اختبار-السوق")}>مختبر اختبار السوق ↗</button><button className="do-btn" onClick={exportData}>تصدير السجلات JSON</button><button className="do-btn primary" onClick={() => setShowForm((value) => !value)}>+ إضافة معلم</button></div></div>
       <div className="do-boundary"><b>حدود النسخة:</b> تحفظ البيانات على هذا المتصفح فقط. لا يوجد اتصال بقاعدة الإنتاج أو مزامنة بين المستخدمين. لا يمكن اعتماد المعلم من هذه اللوحة. استخدم سجل الادعاءات لإرسال تصريح ومرجع دليل، ويظل قرار التحقق للمراجع المخوّل فقط.</div>
-      <div className="do-stats"><div className="do-stat"><span>إجمالي السجلات</span><b>{counts.total}</b></div><div className="do-stat"><span>بانتظار التحقق</span><b>{counts.review}</b></div><div className="do-stat"><span>تم التحقق (محلي)</span><b>{counts.verified}</b></div><div className="do-stat"><span>مؤرشفة</span><b>{counts.archived}</b></div></div>
+      <div className="do-stats"><div className="do-stat"><span>إجمالي السجلات</span><b>{counts.total}</b></div><div className="do-stat"><span>بانتظار التحقق</span><b>{counts.review}</b></div><div className="do-stat"><span>مؤرشفة</span><b>{counts.archived}</b></div></div>
       {showForm && <form className="do-form" onSubmit={addPlace}><h2>سجل معلم جديد</h2><div className="do-form-grid"><label>اسم المعلم<input value={name} onChange={(event) => setName(event.target.value)} required placeholder="اسم المعلم" /></label><label>التصنيف<select value={category} onChange={(event) => setCategory(event.target.value)}><option>معلم تراثي</option><option>معلم ديني</option><option>متحف</option><option>طبيعة</option><option>خدمة سياحية</option></select></label><label className="full">وصف أولي<textarea value={summary} onChange={(event) => setSummary(event.target.value)} required rows={3} placeholder="وصف يحتاج مراجعة قبل النشر" /></label><label className="full">مصدر أو مرجع (اختياري)<input value={source} onChange={(event) => setSource(event.target.value)} placeholder="رابط أو اسم مصدر أو مرجع ميداني" /></label></div><div className="do-form-actions"><button className="do-btn primary" type="submit">حفظ السجل محليًا</button><button className="do-btn" type="button" onClick={() => setShowForm(false)}>إلغاء</button></div></form>}
-      <div className="do-toolbar"><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث في اسم المعلم أو وصفه…" aria-label="بحث في المعالم" /><select value={filter} onChange={(event) => setFilter(event.target.value as typeof filter)} aria-label="تصفية حسب الحالة"><option value="all">كل الحالات</option><option value="needs_review">بانتظار التحقق</option><option value="verified">تم التحقق</option><option value="archived">مؤرشف</option></select></div>
-      <div className="do-list">{filtered.map((place) => <article className="do-place" key={place.id}><div><span className="do-meta">{place.id} · {place.category} · {place.area}</span><h3>{place.name}</h3><p>{place.summary}</p><p><b>المصدر:</b> {place.source || "لم يُسجل مصدر بعد"} · <b>آخر تحديث:</b> {place.updatedAt}</p></div><div className="do-place-controls"><span className={`do-status ${place.status}`}>{statusLabel[place.status]}</span>{place.status === "verified" ? <span className="do-meta">حالة قديمة محلية — لا تمنح اعتمادًا</span> : <select value={place.status} onChange={(event) => changeStatus(place.id, event.target.value as PlaceStatus)} aria-label={`حالة ${place.name}`}><option value="needs_review">بانتظار التحقق</option><option value="archived">أرشفة</option></select>}</div></article>)}</div>
+      <div className="do-toolbar"><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث في اسم المعلم أو وصفه…" aria-label="بحث في المعالم" /><select value={filter} onChange={(event) => setFilter(event.target.value as typeof filter)} aria-label="تصفية حسب الحالة"><option value="all">كل الحالات</option><option value="needs_review">بانتظار التحقق</option><option value="archived">مؤرشف</option></select></div>
+      <div className="do-list">{filtered.map((place) => <article className="do-place" key={place.id}><div><span className="do-meta">{place.id} · {place.category} · {place.area}</span><h3>{place.name}</h3><p>{place.summary}</p><p><b>المصدر:</b> {place.source || "لم يُسجل مصدر بعد"} · <b>آخر تحديث:</b> {place.updatedAt}</p></div><div className="do-place-controls"><span className={`do-status ${place.status}`}>{statusLabel[place.status]}</span><select value={place.status} onChange={(event) => changeStatus(place.id, event.target.value as PlaceStatus)} aria-label={`حالة ${place.name}`}><option value="needs_review">بانتظار التحقق</option><option value="archived">أرشفة</option></select></div></article>)}</div>
       {!filtered.length && <p className="do-message">لا توجد سجلات تطابق البحث الحالي.</p>}
       <p className="do-message" role="status">{message}</p>
     </section>
