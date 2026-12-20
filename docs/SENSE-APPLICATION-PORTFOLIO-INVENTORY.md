@@ -15,7 +15,7 @@
 | `apps/sense-story-01` | React editorial website for “حين يصبح الطريق سؤالًا”; source and media references; README warns it is not an independent evidence source. | Editorial/storytelling application. | Keep under SENSE Media; add source/provenance and rights review to publication workflow. |
 | `apps/executive-visualization` | Static React/Vite site with build/check scripts; no backend indicated by package manifest. | Static visualization prototype. | Reuse as an internal presentation/analytics surface only after data contracts are defined. |
 | `apps/sense-evidence-api` | README proposes a Ruby on Rails API and explicitly says no Rails application has been implemented in the folder. | Architecture proposal only; not an API service. | Do not deploy or integrate as a live endpoint. Decide whether it adds value beyond the evidence/review capabilities already in SENSE Experience. |
-| `apps/pizza-hot` and other independent app folders | Separate app-specific code and package manifests. | Must be assessed individually; directory co-location does not imply shared runtime. | Do not merge runtimes or databases merely to simplify repository layout. |
+| Other independent app folders | Separate app-specific code and package manifests; not all have been reviewed in this pass. | Inventory incomplete for these folders. | Review each independently before assigning it to a SENSE product or integrating it. |
 
 ## Product architecture decisions
 
@@ -28,12 +28,7 @@
 
 ## SENSE Go integration contract — next design step
 
-Before connecting the mobile app to real records, define a minimal public projection API:
-
-- `GET /v1/destinations` — approved destination summaries only.
-- `GET /v1/experiences` — approved, published experiences only.
-- `GET /v1/experiences/:id` — public detail with provenance/last-verified indicators.
-- `GET /v1/routes` — reviewed route records with safety/accessibility status and last-verified date.
+Before connecting the mobile app to real records, implement the read-only public projection contract in [SENSE Go ↔ SENSE Experience Integration](SENSE-GO-PUBLIC-DATA-INTEGRATION.md). The current Experience tRPC router does not yet provide a public destination catalogue; the contract proposes a dedicated `publicCatalog` namespace for approved destinations, experiences, and routes.
 
 The API must not expose private contact channels, provider access codes, reviewer identities, internal evidence attachments, unpublished claims, or municipal citizen records. Unknown availability must be represented as unknown, not as available.
 
