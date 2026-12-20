@@ -1,7 +1,7 @@
 # SENSE Go ↔ SENSE Experience — Public Data Integration Contract
 
-**Status:** Proposed contract; implementation not yet present  
-**Reviewed source:** `apps/sense-go` and `apps/sense-experience` on the SENSE core baseline  
+**Status:** Proposed contract; implementation not yet present
+**Reviewed source:** `apps/sense-go` and `apps/sense-experience` on the SENSE core baseline
 **Rule:** No real destination/provider data is exposed until publication, authorization, and readiness checks are accepted.
 
 ## 1. Verified current state
