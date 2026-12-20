@@ -38,6 +38,27 @@ export function createMysqlReviewerIdentityStore(): ReviewerIdentityStore {
         .limit(1);
       return Boolean(record);
     },
+    async revokeActiveRole(input) {
+      const db = getSenseExperienceDb();
+      return db.transaction(async (transaction) => {
+        const [assignment] = await transaction.select().from(sxReviewerRoleAssignment)
+          .where(and(eq(sxReviewerRoleAssignment.reviewerIdentityId, input.reviewerIdentityId), eq(sxReviewerRoleAssignment.state, "active")))
+          .limit(1).for("update");
+        if (!assignment) throw new Error("No active reviewer role exists for this identity.");
+        const revokedAt = new Date(input.revokedAt);
+        await transaction.update(sxReviewerRoleAssignment).set({ state: "revoked", activeKey: null, revokedAt, reason: input.reason })
+          .where(eq(sxReviewerRoleAssignment.id, assignment.id));
+        await transaction.insert(sxAuditEvent).values({
+          id: randomUUID(),
+          eventType: "reviewer_role_revoked",
+          interestId: null,
+          reviewerIdentityId: input.reviewerIdentityId,
+          actorId: input.revokedByIdentityId,
+          occurredAt: revokedAt
+        });
+        return { reviewerIdentityId: input.reviewerIdentityId, eventType: "reviewer_role_revoked" as const, occurredAt: revokedAt.toISOString() };
+      });
+    },
     async assignActiveRole(input: ReviewerRoleAssignmentInput): Promise<ReviewerRoleAssignmentResult> {
       const db = getSenseExperienceDb();
       return db.transaction(async (transaction) => {
