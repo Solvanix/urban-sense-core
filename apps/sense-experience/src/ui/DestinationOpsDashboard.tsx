@@ -26,10 +26,10 @@ function loadPlaces(): Place[] {
   try {
     const saved = localStorage.getItem(storageKey);
     if (!saved) return seedPlaces;
-    return (JSON.parse(saved) as StoredPlace[]).map((place) =>
+    return (JSON.parse(saved) as StoredPlace[]).map((place): Place =>
       place.status === "verified"
-        ? { ...place, status: "needs_review" as const, updatedAt: "يتطلب إعادة مراجعة" }
-        : place
+        ? { ...place, status: "needs_review", updatedAt: "يتطلب إعادة مراجعة" }
+        : place as Place
     );
   } catch { return seedPlaces; }
 }
