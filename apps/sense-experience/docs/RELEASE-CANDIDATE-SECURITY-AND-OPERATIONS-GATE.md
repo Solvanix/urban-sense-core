@@ -151,3 +151,12 @@ Release status remains **not approved** until the validation checklist above is 
 - Added `.github/workflows/sense-experience-release-candidate.yml` to run dependency installation, TypeScript check, unit tests, and production build for changes to SENSE Experience and on pull requests.
 - The workflow uses pnpm 10.4.1 and Node.js 22. It currently installs without a committed frozen lockfile because no app-local lockfile was found during this review; pinning and committing a lockfile remains a reproducibility improvement.
 - The GitHub Actions runs endpoint still reports zero runs for this branch after workflow creation. The workflow has therefore **not** been observed executing, and no check/test/build result is claimed.
+
+
+### CI result — 2026-12-20
+
+- GitHub Actions run [50643632214](https://github.com/Solvanix/urban-sense-core/actions/runs/50643632214) completed with conclusion `success`.
+- The workflow completed dependency installation, `pnpm check`, `pnpm test`, and `pnpm build` successfully on Node.js 22 / pnpm 10.4.1.
+- This run tested commit `a86638ed4392b5251d682aeb3821d0dda1a90743`, which contains the code hardening and workflow addition. A later documentation-only commit records this result.
+- This is application-level CI evidence only. It does not replace MySQL integration/concurrency/rollback tests, a live OIDC-provider callback test, deployment verification, or a production migration rehearsal.
+- Dependency installation currently uses `--no-frozen-lockfile`; a committed lockfile and frozen installation should be added before treating builds as reproducible release artifacts.
