@@ -120,3 +120,26 @@ This review was performed by reading repository source and test files. Tests wer
 4. Add tests at service, router, and persistence integration levels.
 5. Add role revocation and endpoint protections after reviewing deployment topology.
 6. Run the full package checks and staging verification; attach evidence before proposing merge.
+
+
+## Implementation progress — 2026-12-20
+
+The following changes have been committed to the isolated release-candidate branch only:
+
+- Claim evidence insertion, claim state transition, and audit event now execute through one store operation; the MySQL implementation wraps them in one transaction and locks the claim row before checking final state.
+- Claim review decision insertion, state transition, and audit event now execute through one store operation; the MySQL implementation wraps them in one transaction and locks the claim row before checking final state.
+- The in-memory claim store mirrors the final-state guard for service tests.
+- Reviewer OIDC authorization now generates and sends a nonce, validates the nonce in the ID token, and rejects a discovery issuer that differs from the configured issuer.
+- Reviewer role revocation is now represented in the identity-store contract, implemented transactionally in MySQL with an audit event, exposed through an administrator-only tRPC mutation, and covered by a router contract test.
+- A service test covers rejection of a second final decision for the same claim.
+
+Important validation limits:
+
+- These changes have not yet been executed by TypeScript, Vitest, or the production build in a runtime environment.
+- GitHub Actions reports zero workflow runs for this branch at the time of inspection; no green CI result is available.
+- The MySQL locking and rollback behavior still requires integration testing against the supported MySQL version.
+- OIDC nonce and issuer behavior still requires route-level tests using a controlled discovery/token/JWKS test provider.
+- Role revocation removes the active role assignment; it does not revoke the upstream identity-provider session. A valid signed session without an active role must remain unauthorized through the existing database role lookup.
+- No schema migration was introduced by these changes. The existing audit event enum already includes `reviewer_role_revoked`.
+
+Release status remains **not approved** until the validation checklist above is completed in CI/staging and privacy, rate-limiting, backup, and operational controls are verified.
