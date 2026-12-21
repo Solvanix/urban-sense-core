@@ -16,6 +16,7 @@ import { EcosystemAtlasPage } from "./ui/EcosystemAtlasPage.js";
 import { DestinationOpsDashboard } from "./ui/DestinationOpsDashboard.js";
 import { MarketTestWorkbench } from "./ui/MarketTestWorkbench.js";
 import { MarketingPlanWorkbench } from "./ui/MarketingPlanWorkbench.js";
+import { BusinessManagementWorkbench } from "./ui/BusinessManagementWorkbench.js";
 import { normalizePathname, resolveSenseRoute } from "./routing.js";
 
 const root = document.getElementById("root");
@@ -36,7 +37,8 @@ function AppRouter() {
   }
 
   const route = resolveSenseRoute(pathname);
-  const content = route === "marketing-plan" ? <MarketingPlanWorkbench onNavigate={navigate} />
+  const content = route === "business-management" ? <BusinessManagementWorkbench onNavigate={navigate} />
+    : route === "marketing-plan" ? <MarketingPlanWorkbench onNavigate={navigate} />
     : route === "market-test" ? <MarketTestWorkbench onNavigate={navigate} />
     : route === "destination-ops" ? <DestinationOpsDashboard onNavigate={navigate} />
     : route === "reviewer-queue" ? <ProviderOnboardingApp initialScreen="reviewer" />
