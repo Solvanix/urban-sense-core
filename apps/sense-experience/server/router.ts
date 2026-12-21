@@ -113,6 +113,10 @@ export const appRouter = router({
     )
   }),
   destinationPlaces: router({
+    access: publicProcedure.query(({ ctx }) => ({
+      authenticated: Boolean(ctx.reviewer),
+      role: ctx.reviewer?.role ?? null
+    })),
     listForReview: reviewerProcedure.query(async ({ ctx }) =>
       requireDestinationPlaceStore(ctx.destinationPlaceStore).listForReview()
     ),
