@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   canClaimFeatureAvailable,
   destinationPlaceSchema,
-  type AccessFeature
+  type AccessFeature,
+  type DestinationPlace
 } from "../src/destinations/destinationPlaceContract.js";
 
 const evidence = {
@@ -21,7 +22,7 @@ function feature(status: AccessFeature["status"] = "not_verified"): AccessFeatur
   return { status };
 }
 
-function validPlace() {
+function validPlace(): DestinationPlace {
   const accessibility = {
     stepFree: feature(),
     steps: feature(),
