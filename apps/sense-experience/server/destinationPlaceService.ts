@@ -113,7 +113,7 @@ export function createMemoryDestinationPlaceStore(initial: DestinationPlace[] = 
   let events: DestinationPlaceReviewEvent[] = [];
   return {
     async listForReview() {
-      return places.filter((place) => place.status === "needs_review").map(copyPlace);
+      return places.filter((place) => place.status === "needs_review" || place.status === "verified" || place.status === "published").map(copyPlace);
     },
     async findById(id) {
       const place = places.find((item) => item.id === id);
