@@ -38,15 +38,23 @@ describe("destination review policy", () => {
       .toMatchObject({ allowed: true, status: "verified" });
   });
 
-  it("requires verified status, publisher role, and public visibility to publish", () => {
-    const command = {
-      ...base, status: "verified" as const, role: "publisher" as const, action: "publish" as const
-    };
-    expect(decideDestinationReview(command)).toMatchObject({
-      allowed: false, code: "PUBLIC_VISIBILITY_REQUIRED"
+  it("allows administrators to verify and publish, but never skips verification", () => {
+    const verify = decideDestinationReview({
+      ...base, status: "needs_review", role: "administrator", action: "verify", evidenceRef: "review-1"
     });
-    expect(decideDestinationReview({ ...command, visibility: "public" }))
-      .toMatchObject({ allowed: true, status: "published" });
+    expect(verify).toMatchObject({ allowed: true, status: "verified" });
+    expect(decideDestinationReview({
+      ...base, status: "needs_review", role: "administrator", action: "publish", visibility: "public"
+    })).toMatchObject({ allowed: false, code: "FORBIDDEN_TRANSITION" });
+    expect(decideDestinationReview({
+      ...base, status: "verified", role: "administrator", action: "publish", visibility: "public"
+    })).toMatchObject({ allowed: true, status: "published" });
+  });
+
+  it("requires public visibility before administrator publication", () => {
+    expect(decideDestinationReview({
+      ...base, status: "verified", role: "administrator", action: "publish", visibility: "private"
+    })).toMatchObject({ allowed: false, code: "PUBLIC_VISIBILITY_REQUIRED" });
   });
 
   it("requires reasons for returning changes and archiving", () => {
@@ -54,7 +62,7 @@ describe("destination review policy", () => {
       ...base, status: "needs_review", role: "reviewer", action: "request_changes"
     })).toMatchObject({ allowed: false, code: "REASON_REQUIRED" });
     expect(decideDestinationReview({
-      ...base, status: "published", role: "publisher", action: "archive"
+      ...base, status: "published", role: "administrator", action: "archive"
     })).toMatchObject({ allowed: false, code: "REASON_REQUIRED" });
   });
 
