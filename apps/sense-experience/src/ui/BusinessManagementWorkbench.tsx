@@ -181,7 +181,7 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
           <div className="biz-kpi"><small>تمويل مستلم فعلياً</small><b>{money(metrics.fundingReceived)}</b></div>
           <div className="biz-kpi"><small>مدة السيولة التقديرية بالأشهر</small><b>{money(metrics.cashRunwayMonths)}</b></div>
         </div>
-        <p className="biz-muted">التمويل المطلوب: {money(metrics.fundingRequested)} · الحرق النقدي الشهري التقديري: {money(metrics.monthlyBurn)} · الفائض/العجز التقديري: {money(metrics.forecastSurplus)}. هذه الحسابات تعتمد فقط على القيم التي أدخلتها ولا تُعد قوائم مالية معتمدة.</p>
+        <p className="biz-muted">التمويل المطلوب: {money(metrics.fundingRequested)} · التمويل الموافق عليه وغير المستلم: {money(metrics.fundingApproved)} · الحرق النقدي الشهري التقديري: {money(metrics.monthlyBurn)} · صافي التشغيل الشهري: {money(metrics.monthlyOperatingResult)}. هذه الحسابات تعتمد فقط على القيم التي أدخلتها ولا تُعد قوائم مالية معتمدة.</p>
       </section>
       <section className="biz-panel">
         <h2>التحول الرقمي والتكامل</h2>
