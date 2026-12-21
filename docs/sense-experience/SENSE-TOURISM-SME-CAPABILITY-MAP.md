@@ -1,6 +1,6 @@
 # SENSE Learning-to-Product Traceability: Tourism SME Capability Map
 
-**Status:** Source review completed for the visible C2 course structure and Modules 1–5; product mapping is a proposed SENSE interpretation, not a claim that these capabilities are implemented.  
+**Status:** Source review completed for the visible C2 course structure and Modules 1–5; product mapping is a proposed SENSE interpretation, not a claim that these capabilities are implemented.
 **Pilot boundary:** Al-Eizariya remains the initial destination pilot.
 
 ## 1. Why this document exists
