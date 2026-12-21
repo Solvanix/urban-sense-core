@@ -1,8 +1,8 @@
 # SENSE Technical Inventory — Read-only Baseline 2026-12-21
 
-**Scope:** Initial GitHub-side inventory for TOUR-001.  
-**Repository reviewed:** `Solvanix/urban-sense-core` (default branch `main`) plus repository metadata for the installed Solvanix repositories.  
-**Method:** Read-only inspection of repository metadata, README files, package manifests and engineering handoff documents. No code, deployment, database, account, or production settings were changed.  
+**Scope:** Initial GitHub-side inventory for TOUR-001.
+**Repository reviewed:** `Solvanix/urban-sense-core` (default branch `main`) plus repository metadata for the installed Solvanix repositories.
+**Method:** Read-only inspection of repository metadata, README files, package manifests and engineering handoff documents. No code, deployment, database, account, or production settings were changed.
 **Important:** README and engineering documents are repository-authored declarations. They are not independent proof that a deployed service is reachable or that every described feature passes current tests.
 
 ## 1. Repository portfolio snapshot
