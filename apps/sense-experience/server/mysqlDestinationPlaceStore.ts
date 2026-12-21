@@ -1,4 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import { destinationPlaceSchema, type DestinationPlace } from "../src/destinations/destinationPlaceContract.js";
 import { sxDestinationPlace, sxDestinationPlaceReviewEvent } from "../drizzle/schema.js";
@@ -76,7 +76,7 @@ export function createMysqlDestinationPlaceStore(): DestinationPlaceStore {
     async listForReview() {
       const db = getSenseExperienceDb();
       const rows = await db.select().from(sxDestinationPlace)
-        .where(eq(sxDestinationPlace.status, "needs_review"))
+        .where(inArray(sxDestinationPlace.status, ["needs_review", "verified", "published"]))
         .orderBy(desc(sxDestinationPlace.updatedAt));
       return rows.map(toPlace);
     },
