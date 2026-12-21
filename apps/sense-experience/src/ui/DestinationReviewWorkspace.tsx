@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { DestinationPlace } from "../destinations/destinationPlaceContract.js";
 import { configuredSenseExperienceApiBaseUrl, createProviderInterestApi } from "../onboarding/interestApi.js";
 
@@ -66,7 +66,7 @@ export function DestinationReviewWorkspace({ onNavigate }: { onNavigate: (href: 
     return () => { active = false; };
   }, []);
 
-  async function createPlace(event: React.FormEvent<HTMLFormElement>) {
+  async function createPlace(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!api || access?.role !== "administrator") return;
     setBusy(true);
@@ -160,7 +160,8 @@ export function DestinationReviewWorkspace({ onNavigate }: { onNavigate: (href: 
         <div><p className="dr-kicker">AL-EIZARIYA · SECURE WORKSPACE</p><h1>مراجعة بيانات الوجهة</h1><p>إدارة سجلات المعالم من خلال خدمة SENSE Experience وصلاحيات المراجعين المعتمدة. لا تُعرض هنا بيانات عامة ولا تُستخدم بيانات تجريبية لتعبئة القائمة.</p></div>
       </div>
       <div className="dr-boundary"><b>قاعدة الثقة:</b> حالة النشر منفصلة عن حالة الوصولية. جميع خصائص الوصول تبدأ «غير متحققة»، ولا يمكن تأكيدها دون دليل محدد ومؤرخ ضمن سجل البيانات.</div>
-      {!access?.authenticated && <div className="dr-panel"><h2>دخول المراجع مطلوب</h2><p className="dr-help">{message}</p>{loginUrl && <a href={loginUrl} className="dr-btn primary">دخول المراجع المستقل</a>}</div>}
+      {access && !access.authenticated && <div className="dr-panel"><h2>دخول المراجع مطلوب</h2><p className="dr-help">{message}</p>{loginUrl && <a href={loginUrl} className="dr-btn primary">دخول المراجع المستقل</a>}</div>}
+      {!access && <div className="dr-panel"><h2>تعذر تحميل الصلاحيات</h2><p className="dr-help">{message}</p></div>}
       {access?.authenticated && <>
         <div className="dr-panel"><p className="dr-kicker">صلاحية الجلسة</p><h2>{access.role === "administrator" ? "مدير النظام" : "مراجع"}</h2><p className="dr-help">تُشتق الصلاحية من جلسة الخادم، ولا تقبل الواجهة دورًا أو هوية من مدخلات المستخدم.</p></div>
         {access.role === "administrator" && <section className="dr-panel">
