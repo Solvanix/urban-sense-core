@@ -212,3 +212,97 @@ No section video was played in this audit. Thumbnails were identified for all ei
 
 ## Rights and evidence
 Course visuals are not cleared for reuse. Record descriptions and learning patterns only. Produce original SENSE imagery or use licensed assets with documented rights. Course statistics are historical learning material until independently validated against primary sources.
+
+
+## Deep-audit continuation — 21 Dec 2026
+
+A further read-only TinyFish browser pass inspected the M1 LearnDash page and SCORM player. It did not change course state. No reset, submit, survey, quiz, demographic or scenario-continue control was activated.
+
+### Course state observed (not modified)
+- Course page displayed 33% complete; M1 and M2 displayed completed; M3–M5 not started; Course Feedback Survey incomplete.
+- M1 SCORM player displayed 100% complete; all eight section controls displayed "Completed. Click to reset". None was clicked.
+- M1 overview and four learning objectives were captured. The overview says the module covers tourism fundamentals/types, products/services, trends, segmentation, consumer behaviour, marketing, sustainability, technologies and traveller motivations across generations.
+
+### Newly confirmed M1 evidence
+
+**S1 — The Concept and Classification of Tourism**
+- Main introductory and classification copy captured.
+- Nine classification tabs: Purpose, Seasonality, Destination, Mode of Travel, Duration, Activities, Demographics, Travel Arrangement, Special Interest Tourism. Their panel bodies show placeholder text "Ligne 1" through "Ligne 4", not substantive descriptions.
+- Four trend hotspots: Personalization, Technology Innovation, Sustainable Tourism, Health & Safety.
+- Gallery slide 1/5 read: Leisure Tourism. Slides 2–5 remain unopened.
+- Video file identified as Vidéo section 1 version finale.mp4; playback initiated/paused, but no video content was captured (see video limitations).
+
+**S2 — Tourism and Economic Development**
+- Main impacts copy, Karen Hughes quote, direct/indirect economic impact definitions and four impact-category image labels inspected.
+- Social & Cultural Impacts and Policy and Regulatory Framework text captured.
+- Practice C1 M1 S2 contains 10 examples to classify as direct/indirect impacts. The activity was not submitted.
+- Video playback initiated/paused; no narration or frames transcribed.
+
+**S3 — Tourism Products and Services**
+- Three product flashcards inspected front/back: Natural Attractions, Recreational Activities, Cultural Attractions.
+- Four service-carousel slides exist; alt text for first two captured (Accommodation Services and Transportation Services); slides 3–4 not opened.
+- Six "Role of Experience" tabs have placeholder bodies "Ligne 1"–"Ligne 4".
+- Four marketing types and four challenges captured. True/False check and puzzle were not submitted.
+- Video playback initiated/paused; no content transcript.
+
+**S4 — Tourism Markets in the World**
+- TOP VISITED and TOP SPENDERS tab text, five regional market summaries, four segmentation flashcards, COVID impact topics, France example, four strategies and UN Tourism Barometer slide inspected.
+- Destinations TOP 10 Rankings.pdf (41.3 KB) read; rankings and 2019-to-2023 changes are recorded in the previous section of this audit file.
+- "Guess the word!" activity was not started.
+- Video entered playing/loading state; duration and content not captured.
+
+**S5 — Tourism Ecosystem**
+- Three ecosystem flashcards and stakeholder-interaction copy inspected. Live heading contains typo "Skateholders"; phrase "Collaboratives initiatives" also appears.
+- Government Bodies, Professional Organisations and Operators.pdf (72.4 KB), title "Tourism Ecosystem", 7 pages, successfully opened and read. Covers government bodies and national/regional/local levels; professional organisations and associations; operators and service providers. Page 4 repeats the government-bodies sentence from page 2.
+- Video element exists; playback not tested.
+
+**S6 — Market and Segments: Supply and Demand**
+- Intro, 4Ps, four aspects, destination-branding copy, four marketing flashcards and four campaign examples/links inspected. Campaign links were not opened.
+- Four flashcard images report "No image alternative text".
+- Market Analysis.pdf (106 KB), title "Market analysis", 5 pages, successfully opened and read. Nine sections: Target Demographics, Competitive Partnerships, Customer Loyalty and Repeat Business, Data Analytics and Market Research, Competitor Analysis, Pricing Strategies, Marketing and Promotion, Customer Reviews and Reputation, Quality and Authenticity. The Quality and Authenticity body duplicates the Competitor Analysis paragraph.
+- Matching activity was not submitted. Video element exists; playback not tested.
+
+**S7 — Motivations and Consumption Behavior (partial)**
+- Main travel-trends copy and slider slide "A Love for Leisure" captured.
+- Six Tourist Motivations in 2024 tabs have placeholder bodies "Ligne 1"–"Ligne 6".
+- Four Domestic Travel flashcards inspected; all four report "No image alternative text".
+- Proximity/near destinations, risks/opportunities, consumer behaviour, tourism motivation, Expedia findings and Millennials/Gen Z overview copy captured.
+- Millennials/Gen Z accordion has five panels; only Digital Platforms Influence body captured; four other bodies remain unopened.
+- Inclusive Travel hotspot text captured (course attributes a "7 in 10" finding to Expedia Inclusive Travel Insights).
+- Baby Boomers dial has five segments; only Retired Baby Boomers panel read. Course cites Acorn Tourism Consulting, 2024. Other four dial segments remain unread.
+- "Meet Rima" scenario was not advanced.
+- Video playback initiated/paused; no video content transcript.
+
+**S8 — Ethical and Sustainable Tourism (mostly inspected)**
+- Ten Global Code of Ethics for Tourism principles captured.
+- Tourism Global code of Ethics.pdf (189.4 KB), 5 pages, read.
+- Both panels about enhancing cultural heritage and benefits for host countries/communities fully captured.
+- Stakeholder obligations copy captured.
+- Implementation gallery: only Step 1 ("Policy Formulation") captured; later steps not opened.
+- Three expandable panels FOR BUSINESSES / FOR COMMUNITY & ENVIRONMENT / FOR GOVERNMENTS were present, but bodies not extracted.
+- Two challenge flashcards, all ten benefits-carousel slides and conclusion captured.
+- Question 13 fill-in activity not submitted.
+- Video playback initiated/paused; no video content transcript.
+
+### Video evidence — do not overstate
+- Eight self-hosted MP4 elements were identified.
+- Playback initiated/paused for S1, S2, S3, S7 and S8; S4 entered playing/loading; S5 and S6 playback not tested.
+- Durations were only approximate for S1 (~2:10), S2 (~2:00), S3 (~3:35), S7 (~2:05), S8 (~2:15); S4/S5/S6 unknown.
+- This was a playback availability test, not a meaningful viewing or transcription of the videos. No caption track, VTT file, or transcript text was found in the inspected page; the browser audit could not perceive video/audio content. Do not claim video lessons were reviewed.
+
+### Cross-cutting content and accessibility defects observed
+1. Placeholder "Ligne N" content appears in S1 classification tabs, S3 experience tabs and S7 motivation tabs.
+2. Missing alt text reported for four S6 marketing flashcards and four S7 domestic-travel flashcards.
+3. No captions/transcript available for the eight M1 videos in the inspected player.
+4. French Storyline interface artefacts remain in the English course ("Ligne", "Choisir plusieurs réponses", "Glisser-Déposer", "Diapositive sans titre").
+5. Typographical/authoring defects: "Skateholders", "Collaboratives initiatives", "compaign", and other minor spacing/wording issues.
+6. Duplicate text in the S5 ecosystem PDF and S6 market-analysis PDF as detailed above.
+
+### Still outstanding before M1 can be called fully audited
+- Open S1 gallery slides 2–5 and each trend hotspot's detail.
+- Open S3 carousel slides 3–4 and verify any additional detail behind all interaction elements.
+- Open remaining S7 Millennials/Gen Z accordion panels and four Baby Boomers dial segments; inspect remaining visual hotspots and scrollable panels.
+- Extract S8 expandable-panel bodies and implementation-gallery Steps 2+.
+- Review video content through an accessible transcript/caption source or human viewing; playback alone is insufficient.
+- Keep all quiz/practice submit controls, scenario progression, survey and reset controls untouched unless separately authorized.
+- M1 is therefore not yet fully audited. This continuation improves coverage but does not close the remaining evidence gaps.
