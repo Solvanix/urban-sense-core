@@ -5,7 +5,7 @@ export type DestinationReviewStatus =
   | "published"
   | "archived";
 
-export type DestinationReviewRole = "contributor" | "reviewer" | "publisher";
+export type DestinationReviewRole = "contributor" | "reviewer" | "administrator";
 export type DestinationReviewAction =
   | "submit_for_review"
   | "request_changes"
@@ -48,7 +48,8 @@ const denied = (code: string, message: string): DestinationReviewDecision => ({
 
 /**
  * Pure workflow policy. This is a domain guard, not authentication:
- * callers must derive role and actorId from a trusted server-side identity.
+ * callers must derive role and actorId from the trusted server-side reviewer context.
+ * Contributor submissions require a separately authenticated/authorized intake path.
  */
 export function decideDestinationReview(
   command: DestinationReviewCommand
@@ -64,13 +65,13 @@ export function decideDestinationReview(
   switch (command.action) {
     case "submit_for_review":
       if (command.role !== "contributor" || command.status !== "draft") {
-        return denied("FORBIDDEN_TRANSITION", "Only a contributor can submit a draft for review.");
+        return denied("FORBIDDEN_TRANSITION", "Only an authorized contributor can submit a draft for review.");
       }
       next = "needs_review";
       break;
     case "request_changes":
-      if (command.role !== "reviewer" || command.status !== "needs_review") {
-        return denied("FORBIDDEN_TRANSITION", "Only a reviewer can return a record for changes.");
+      if ((command.role !== "reviewer" && command.role !== "administrator") || command.status !== "needs_review") {
+        return denied("FORBIDDEN_TRANSITION", "Only a reviewer or administrator can return a record for changes.");
       }
       if (!command.reason?.trim()) {
         return denied("REASON_REQUIRED", "A reason is required when requesting changes.");
@@ -78,8 +79,8 @@ export function decideDestinationReview(
       next = "draft";
       break;
     case "verify":
-      if (command.role !== "reviewer" || command.status !== "needs_review") {
-        return denied("FORBIDDEN_TRANSITION", "Only a reviewer can verify a record under review.");
+      if ((command.role !== "reviewer" && command.role !== "administrator") || command.status !== "needs_review") {
+        return denied("FORBIDDEN_TRANSITION", "Only a reviewer or administrator can verify a record under review.");
       }
       if (!command.evidenceRef?.trim()) {
         return denied("EVIDENCE_REQUIRED", "Verification requires a reference to review evidence.");
@@ -87,8 +88,8 @@ export function decideDestinationReview(
       next = "verified";
       break;
     case "publish":
-      if (command.role !== "publisher" || command.status !== "verified") {
-        return denied("FORBIDDEN_TRANSITION", "Only a publisher can publish a verified record.");
+      if (command.role !== "administrator" || command.status !== "verified") {
+        return denied("FORBIDDEN_TRANSITION", "Only an administrator can publish a verified record.");
       }
       if (command.visibility !== "public") {
         return denied("PUBLIC_VISIBILITY_REQUIRED", "A record must be explicitly public before publication.");
@@ -96,8 +97,8 @@ export function decideDestinationReview(
       next = "published";
       break;
     case "archive":
-      if (command.role !== "publisher" || command.status !== "published") {
-        return denied("FORBIDDEN_TRANSITION", "Only a publisher can archive a published record.");
+      if (command.role !== "administrator" || command.status !== "published") {
+        return denied("FORBIDDEN_TRANSITION", "Only an administrator can archive a published record.");
       }
       if (!command.reason?.trim()) {
         return denied("REASON_REQUIRED", "A reason is required when archiving a record.");
