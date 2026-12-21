@@ -15,6 +15,9 @@ export function calculateBusinessMetrics(input: {
   const fundingRequested = input.funding
     .filter((line) => line.status === "requested")
     .reduce((sum, line) => sum + nonNegative(line.amount), 0);
+  const fundingApproved = input.funding
+    .filter((line) => line.status === "approved")
+    .reduce((sum, line) => sum + nonNegative(line.amount), 0);
   const fundingReceived = input.funding
     .filter((line) => line.status === "received")
     .reduce((sum, line) => sum + nonNegative(line.amount), 0);
@@ -25,8 +28,9 @@ export function calculateBusinessMetrics(input: {
     plannedCosts,
     actualCosts,
     budgetVariance: actualCosts - plannedCosts,
-    forecastSurplus: nonNegative(input.monthlyIncome) - plannedCosts,
+    monthlyOperatingResult: nonNegative(input.monthlyIncome) - nonNegative(input.monthlyOperatingCosts),
     fundingRequested,
+    fundingApproved,
     fundingReceived,
     monthlyBurn,
     cashRunwayMonths
