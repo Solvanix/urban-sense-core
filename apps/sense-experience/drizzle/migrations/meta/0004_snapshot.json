@@ -776,7 +776,7 @@
         "id": {
           "name": "id",
           "type": "varchar(81)",
-          "primaryKey": true,
+          "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
@@ -893,7 +893,7 @@
         "id": {
           "name": "id",
           "type": "varchar(64)",
-          "primaryKey": true,
+          "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
