@@ -1,7 +1,7 @@
 # SENSE Feedback & Experience Intelligence
-**Product concept and pilot specification**  
-**Status:** Proposed product specification — not implemented  
-**Initial pilot context:** SENSE tourism experience, Al-Eizariya  
+**Product concept and pilot specification**
+**Status:** Proposed product specification — not implemented
+**Initial pilot context:** SENSE tourism experience, Al-Eizariya
 **Owner/product direction:** SENSE
 
 ## 1. Purpose
