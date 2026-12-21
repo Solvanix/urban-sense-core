@@ -23,6 +23,30 @@ export function normalizeAccessibilityPreferences(value: Partial<AccessibilityPr
   };
 }
 
+export function readAccessibilityPreferences(
+  storage: Pick<Storage, "getItem">,
+  key: string
+): AccessibilityPreferences {
+  try {
+    return normalizeAccessibilityPreferences(JSON.parse(storage.getItem(key) ?? "null"));
+  } catch {
+    return defaultAccessibilityPreferences;
+  }
+}
+
+export function writeAccessibilityPreferences(
+  storage: Pick<Storage, "setItem">,
+  key: string,
+  preferences: AccessibilityPreferences
+): boolean {
+  try {
+    storage.setItem(key, JSON.stringify(preferences));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function applyAccessibilityPreferences(preferences: AccessibilityPreferences) {
   const root = document.documentElement;
   root.dataset.senseFontScale = preferences.fontScale;
