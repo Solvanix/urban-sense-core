@@ -1,7 +1,7 @@
 # Maharat C2 — Module 3 Resume Audit (21 December 2026)
 
-**Source:** Live authenticated browser review of the learner's Maharat account and C2 course content on 21 December 2026.  
-**Scope:** Read-only inspection. No completion buttons, quiz submissions, demographic surveys, course feedback or enrollment/payment actions were submitted.  
+**Source:** Live authenticated browser review of the learner's Maharat account and C2 course content on 21 December 2026.
+**Scope:** Read-only inspection. No completion buttons, quiz submissions, demographic surveys, course feedback or enrollment/payment actions were submitted.
 **Course:** C2 — Manage Your Small to Medium Business in the Tourism Industry.
 
 ## Progress snapshot observed
