@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { readJsonArray, writeJson } from "../storage/safeJsonStorage.js";
 
 type TestStatus = "draft" | "running" | "observed" | "needs_revision";
 type MarketTest = {
@@ -30,10 +31,8 @@ const statusLabels: Record<TestStatus, string> = {
 };
 
 function readTests(): MarketTest[] {
-  try {
-    const value = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-    return Array.isArray(value) ? value : [];
-  } catch { return []; }
+  try { return readJsonArray<MarketTest>(window.localStorage, storageKey); }
+  catch { return []; }
 }
 
 export function MarketTestWorkbench({ onNavigate }: { onNavigate: (href: string) => void }) {
@@ -51,9 +50,10 @@ export function MarketTestWorkbench({ onNavigate }: { onNavigate: (href: string)
     setDraft((current) => ({ ...current, [key]: value }));
   }
 
-  function persist(next: MarketTest[]) {
+  function persist(next: MarketTest[]): boolean {
     setTests(next);
-    localStorage.setItem(storageKey, JSON.stringify(next));
+    try { return writeJson(window.localStorage, storageKey, next); }
+    catch { return false; }
   }
 
   function save() {
@@ -66,10 +66,12 @@ export function MarketTestWorkbench({ onNavigate }: { onNavigate: (href: string)
       id: draft.id || `MT-${Date.now()}`,
       updatedAt: new Date().toISOString()
     };
-    persist([item, ...tests.filter((test) => test.id !== item.id)]);
+    const stored = persist([item, ...tests.filter((test) => test.id !== item.id)]);
     setDraft(emptyTest);
     setShowForm(false);
-    setMessage("حُفظت خطة الاختبار محلياً على هذا الجهاز. لم تُرسل إلى عملاء أو إلى خادم.");
+    setMessage(stored
+      ? "حُفظت خطة الاختبار محلياً على هذا الجهاز. لم تُرسل إلى عملاء أو إلى خادم."
+      : "تم تحديث العرض الحالي، لكن تعذر الحفظ في تخزين المتصفح. صدّر الخطط قبل مغادرة الصفحة.");
   }
 
   function edit(test: MarketTest) {
@@ -79,8 +81,10 @@ export function MarketTestWorkbench({ onNavigate }: { onNavigate: (href: string)
   }
 
   function remove(id: string) {
-    persist(tests.filter((test) => test.id !== id));
-    setMessage("حُذفت خطة الاختبار من التخزين المحلي لهذا المتصفح.");
+    const stored = persist(tests.filter((test) => test.id !== id));
+    setMessage(stored
+      ? "حُذفت خطة الاختبار من التخزين المحلي لهذا المتصفح."
+      : "حُذفت من العرض الحالي، لكن تعذر تحديث التخزين المحلي.");
   }
 
   function exportTests() {

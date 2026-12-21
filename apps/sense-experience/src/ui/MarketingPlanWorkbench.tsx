@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { readJsonArray, writeJson } from "../storage/safeJsonStorage.js";
 
 type Channel = { name: string; budget: number; purpose: string };
 type MarketingPlan = {
@@ -24,7 +25,7 @@ const blank: MarketingPlan = {
   conversions: 0, revenue: 0, status: "draft", updatedAt: ""
 };
 function readPlans(): MarketingPlan[] {
-  try { const value = JSON.parse(localStorage.getItem(key) ?? "[]"); return Array.isArray(value) ? value : []; }
+  try { return readJsonArray<MarketingPlan>(window.localStorage, key); }
   catch { return []; }
 }
 export function calculateMarketingMetrics(plan: Pick<MarketingPlan, "totalBudget" | "actualLeads" | "conversions" | "revenue">) {
@@ -47,15 +48,21 @@ export function MarketingPlanWorkbench({ onNavigate }: { onNavigate: (href: stri
   function setChannel(index: number, budget: number) {
     setDraft(current => ({ ...current, channels: current.channels.map((channel, i) => i === index ? { ...channel, budget } : channel) }));
   }
-  function persist(next: MarketingPlan[]) { setPlans(next); localStorage.setItem(key, JSON.stringify(next)); }
+  function persist(next: MarketingPlan[]): boolean {
+    setPlans(next);
+    try { return writeJson(window.localStorage, key, next); }
+    catch { return false; }
+  }
   function save() {
     if (!draft.name.trim() || !draft.persona.trim() || !draft.promise.trim() || !draft.action.trim()) {
       setNotice("أكمل اسم الحملة والجمهور والوعد والفعل المطلوب قبل الحفظ."); return;
     }
     const item = { ...draft, id: draft.id || `MKT-${Date.now()}`, updatedAt: new Date().toISOString() };
-    persist([item, ...plans.filter(plan => plan.id !== item.id)]);
+    const stored = persist([item, ...plans.filter(plan => plan.id !== item.id)]);
     setDraft(blank); setEditing(false);
-    setNotice("حُفظت الخطة محلياً. لم تُطلق حملة ولم تُنفق ميزانية ولم تُرسل رسائل.");
+    setNotice(stored
+      ? "حُفظت الخطة محلياً. لم تُطلق حملة ولم تُنفق ميزانية ولم تُرسل رسائل."
+      : "تم تحديث العرض الحالي، لكن تعذر الحفظ في تخزين المتصفح. صدّر الخطط قبل مغادرة الصفحة.");
   }
   function edit(plan: MarketingPlan) { setDraft(plan); setEditing(true); setNotice("تعديل الخطة المحددة."); }
   function exportData() {
@@ -120,7 +127,10 @@ export function MarketingPlanWorkbench({ onNavigate }: { onNavigate: (href: stri
         <div className="m360-actions"><button className="m360-btn primary" onClick={save}>حفظ الخطة محلياً</button><button className="m360-btn" onClick={() => { setDraft(blank); setEditing(false); }}>مسح النموذج</button></div>
       </section>
       <h2>الخطط المحفوظة</h2>
-      {plans.length === 0 ? <p className="m360-muted">لا توجد خطط محفوظة بعد.</p> : plans.map(plan => <article className="m360-card" key={plan.id}><span className="m360-tag">{plan.model} · {plan.status} · {plan.id}</span><h3>{plan.name}</h3><p>{plan.promise}</p><p>الميزانية: {money(plan.totalBudget)} · Leads: {plan.actualLeads} · Conversions: {plan.conversions} · Revenue: {money(plan.revenue)}</p><div className="m360-actions"><button className="m360-btn" onClick={() => edit(plan)}>تعديل</button><button className="m360-btn" onClick={() => persist(plans.filter(item => item.id !== plan.id))}>حذف</button></div></article>)}
+      {plans.length === 0 ? <p className="m360-muted">لا توجد خطط محفوظة بعد.</p> : plans.map(plan => <article className="m360-card" key={plan.id}><span className="m360-tag">{plan.model} · {plan.status} · {plan.id}</span><h3>{plan.name}</h3><p>{plan.promise}</p><p>الميزانية: {money(plan.totalBudget)} · Leads: {plan.actualLeads} · Conversions: {plan.conversions} · Revenue: {money(plan.revenue)}</p><div className="m360-actions"><button className="m360-btn" onClick={() => edit(plan)}>تعديل</button><button className="m360-btn" onClick={() => {
+            const stored = persist(plans.filter(item => item.id !== plan.id));
+            setNotice(stored ? "حُذفت الخطة من التخزين المحلي." : "حُذفت من العرض الحالي، لكن تعذر تحديث التخزين المحلي.");
+          }}>حذف</button></div></article>)}
       <p role="status" className="m360-muted">{notice}</p>
     </section>
   </main>;

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { calculateBusinessMetrics, type BudgetLine, type FundingLine } from "../businessManagement.js";
+import { readJsonArray, writeJson } from "../storage/safeJsonStorage.js";
 
 type OutsourceItem = { task: string; reason: string; deliverable: string; safeguards: string; status: "considering" | "scoped" | "contracted" | "completed" };
 type DigitalItem = { process: string; problem: string; proposedTool: string; accessibility: string; status: "not_started" | "mapping" | "pilot" | "integrated" };
@@ -25,7 +26,7 @@ const empty: BusinessPlan = {
   digital: [], integrationNotes: "", updatedAt: ""
 };
 function readPlans(): BusinessPlan[] {
-  try { const value = JSON.parse(localStorage.getItem(storageKey) ?? "[]"); return Array.isArray(value) ? value : []; }
+  try { return readJsonArray<BusinessPlan>(window.localStorage, storageKey); }
   catch { return []; }
 }
 const money = (value: number | null) => value === null ? "غير محسوب" : value.toLocaleString("en-US", { maximumFractionDigits: 2 });
@@ -39,10 +40,10 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
   function set<K extends keyof BusinessPlan>(field: K, value: BusinessPlan[K]) {
     setDraft(current => ({ ...current, [field]: value }));
   }
-  function persist(next: BusinessPlan[]) {
+  function persist(next: BusinessPlan[]): boolean {
     setPlans(next);
-    try { localStorage.setItem(storageKey, JSON.stringify(next)); }
-    catch { setNotice("تعذر الحفظ المحلي. صدّر نسخة JSON قبل مغادرة الصفحة."); }
+    try { return writeJson(window.localStorage, storageKey, next); }
+    catch { return false; }
   }
   function save() {
     if (!draft.name.trim() || !draft.purpose.trim() || !draft.ownerRole.trim()) {
@@ -50,14 +51,18 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
       return;
     }
     const item = { ...draft, id: draft.id || `BIZ-${Date.now()}`, updatedAt: new Date().toISOString() };
-    persist([item, ...plans.filter(plan => plan.id !== item.id)]);
+    const stored = persist([item, ...plans.filter(plan => plan.id !== item.id)]);
     setDraft(empty); setEditing(false);
-    setNotice("حُفظت الخطة محلياً على هذا الجهاز فقط. لم تُرسل إلى خادم أو جهة تمويل.");
+    setNotice(stored
+      ? "حُفظت الخطة محلياً على هذا الجهاز فقط. لم تُرسل إلى خادم أو جهة تمويل."
+      : "تم تحديث العرض الحالي، لكن تعذر الحفظ في تخزين المتصفح. صدّر نسخة JSON قبل مغادرة الصفحة.");
   }
   function edit(plan: BusinessPlan) { setDraft(plan); setEditing(true); setNotice("تعديل الخطة المختارة."); }
   function remove(id: string) {
-    persist(plans.filter(plan => plan.id !== id));
-    setNotice("حُذفت الخطة من التخزين المحلي لهذا المتصفح.");
+    const stored = persist(plans.filter(plan => plan.id !== id));
+    setNotice(stored
+      ? "حُذفت الخطة من التخزين المحلي لهذا المتصفح."
+      : "حُذفت من العرض الحالي، لكن تعذر تحديث التخزين المحلي.");
   }
   function exportData() {
     const blob = new Blob([JSON.stringify({ schemaVersion: 1, scope: "SENSE internal planning", exportedAt: new Date().toISOString(), plans }, null, 2)], { type: "application/json;charset=utf-8" });
