@@ -44,7 +44,7 @@ export function AccessibilityControls() {
       <button className="accessibility-trigger" type="button" aria-expanded={open} aria-controls="sense-accessibility-panel" onClick={() => setOpen((current) => !current)}>
         <span aria-hidden="true">◌</span> خيارات الوصول
       </button>
-      {open && <section className="accessibility-panel" id="sense-accessibility-panel" aria-label="تفضيلات العرض والوصول">
+      <section className="accessibility-panel" id="sense-accessibility-panel" aria-label="تفضيلات العرض والوصول" hidden={!open}>
         <header><p className="eyebrow">وصول شخصي</p><h2>عدّل العرض على جهازك</h2></header>
         <fieldset>
           <legend>حجم النص</legend>
@@ -57,7 +57,7 @@ export function AccessibilityControls() {
         <label><input type="checkbox" checked={preferences.readingMode} onChange={(event) => change("readingMode", event.target.checked)} />وضع قراءة أبسط</label>
         <p>هذه التفضيلات محفوظة محليًا على جهازك، ولا تُرسل إلى المزوّد أو المراجع. إذا منع المتصفح التخزين فستبقى الإعدادات فعالة خلال الجلسة الحالية فقط.</p>
         <button className="accessibility-reset" type="button" onClick={reset}>استعادة الإعدادات</button>
-      </section>}
+      </section>
     </aside>
   );
 }
