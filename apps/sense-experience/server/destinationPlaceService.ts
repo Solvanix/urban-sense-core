@@ -3,10 +3,12 @@ import type { ReviewerActor } from "../src/onboarding/contracts.js";
 import { destinationPlaceSchema, type DestinationPlace } from "../src/destinations/destinationPlaceContract.js";
 import { decideDestinationReview, type DestinationReviewAction } from "../src/destinations/destinationReviewPolicy.js";
 
+export type DestinationPlaceTransitionAction = Exclude<DestinationReviewAction, "submit_for_review">;
+
 export type DestinationPlaceReviewEvent = {
   id: string;
   placeId: string;
-  action: "created_for_review" | DestinationReviewAction;
+  action: "created_for_review" | DestinationPlaceTransitionAction;
   fromStatus: DestinationPlace["status"] | null;
   toStatus: DestinationPlace["status"];
   actorId: string;
@@ -57,7 +59,7 @@ export async function transitionDestinationPlace(
   store: DestinationPlaceStore,
   placeId: string,
   actor: ReviewerActor,
-  input: { action: DestinationReviewAction; reason?: string; evidenceRef?: string },
+  input: { action: DestinationPlaceTransitionAction; reason?: string; evidenceRef?: string },
   now = new Date()
 ): Promise<DestinationPlace> {
   const current = await store.findById(placeId);
