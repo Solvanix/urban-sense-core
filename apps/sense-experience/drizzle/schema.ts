@@ -1,4 +1,4 @@
-import { index, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import { double, index, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 export const providerInterestStatus = ["interest_submitted", "invited_to_onboard", "not_in_current_pilot"] as const;
 export const interestDecisionOutcome = ["invited_to_onboard", "not_in_current_pilot"] as const;
@@ -99,3 +99,41 @@ export const sxReviewerRoleAssignment = mysqlTable("sx_reviewer_role_assignment"
   assignedAt: timestamp("assigned_at").notNull(),
   revokedAt: timestamp("revoked_at")
 }, (table) => [index("sx_reviewer_role_assignment_identity_state_idx").on(table.reviewerIdentityId, table.state)]);
+
+
+export const destinationPlaceCategory = ["religious_site", "heritage_site", "museum", "craft_site", "nature_site", "service", "other"] as const;
+export const destinationPlaceStatus = ["draft", "needs_review", "verified", "published", "archived"] as const;
+export const destinationPlaceVisibility = ["private", "public"] as const;
+export const destinationPlaceReviewAction = ["created_for_review", "request_changes", "verify", "publish", "archive"] as const;
+
+export const sxDestinationPlace = mysqlTable("sx_destination_place", {
+  id: varchar("id", { length: 81 }).primaryKey(),
+  destinationId: varchar("destination_id", { length: 81 }).notNull(),
+  category: mysqlEnum("category", destinationPlaceCategory).notNull(),
+  nameAr: varchar("name_ar", { length: 160 }).notNull(),
+  nameEn: varchar("name_en", { length: 160 }),
+  summary: text("summary"),
+  latitude: double("latitude"),
+  longitude: double("longitude"),
+  status: mysqlEnum("status", destinationPlaceStatus).notNull(),
+  visibility: mysqlEnum("visibility", destinationPlaceVisibility).notNull(),
+  accessibilityJson: text("accessibility_json").notNull(),
+  updatedAt: timestamp("updated_at").notNull()
+}, (table) => [
+  index("sx_destination_place_status_updated_idx").on(table.status, table.updatedAt),
+  index("sx_destination_place_destination_idx").on(table.destinationId)
+]);
+
+export const sxDestinationPlaceReviewEvent = mysqlTable("sx_destination_place_review_event", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  placeId: varchar("place_id", { length: 81 }).notNull().references(() => sxDestinationPlace.id, { onDelete: "restrict", onUpdate: "cascade" }),
+  action: mysqlEnum("action", destinationPlaceReviewAction).notNull(),
+  fromStatus: mysqlEnum("from_status", destinationPlaceStatus),
+  toStatus: mysqlEnum("to_status", destinationPlaceStatus).notNull(),
+  actorId: varchar("actor_id", { length: 128 }).notNull(),
+  occurredAt: timestamp("occurred_at").notNull(),
+  reason: text("reason"),
+  evidenceRef: varchar("evidence_ref", { length: 500 })
+}, (table) => [
+  index("sx_destination_place_review_event_place_time_idx").on(table.placeId, table.occurredAt)
+]);

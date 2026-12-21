@@ -5,6 +5,9 @@ import { addClaimEvidence, decideProviderClaim, submitProviderClaim } from "./cl
 import type { ClaimRegistryStore } from "./claimRegistryService.js";
 import { decideProviderInterest, findProviderInterestWithAccess, lookupProviderInterestStatus, submitProviderInterest } from "./providerInterestService.js";
 import { administratorProcedure, publicProcedure, reviewerProcedure, router } from "./trpc.js";
+import { createDestinationPlaceForReview, transitionDestinationPlace } from "./destinationPlaceService.js";
+import { destinationPlaceSchema } from "../src/destinations/destinationPlaceContract.js";
+import type { DestinationPlaceStore } from "./destinationPlaceService.js";
 
 const interestDecisionInput = z.object({
   interestId: z.string().min(1).max(80),
@@ -39,6 +42,26 @@ const claimDecisionInput = z.object({
 });
 
 const claimIdInput = z.object({ claimId: z.string().uuid() });
+
+const destinationPlaceIdInput = z.object({ placeId: z.string().min(3).max(81) });
+const destinationPlaceCreateInput = destinationPlaceSchema.omit({
+  status: true,
+  visibility: true,
+  updatedAt: true
+}).extend({
+  visibility: z.enum(["private", "public"]).default("private")
+});
+const destinationPlaceTransitionInput = z.object({
+  placeId: z.string().min(3).max(81),
+  action: z.enum(["request_changes", "verify", "publish", "archive"]),
+  reason: z.string().trim().min(8).max(1200).optional(),
+  evidenceRef: z.string().trim().min(2).max(500).optional()
+});
+
+function requireDestinationPlaceStore(store: DestinationPlaceStore | undefined): DestinationPlaceStore {
+  if (!store) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "سجل الوجهات غير مهيأ في هذه البيئة." });
+  return store;
+}
 
 function requireClaimStore(claimStore: ClaimRegistryStore | undefined): ClaimRegistryStore {
   if (!claimStore) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "سجل الادعاءات غير مهيأ في هذه البيئة." });
@@ -87,6 +110,28 @@ export const appRouter = router({
     }),
     decide: reviewerProcedure.input(claimDecisionInput).mutation(async ({ ctx, input }) =>
       decideProviderClaim(requireClaimStore(ctx.claimStore), ctx.reviewer!, input)
+    )
+  }),
+  destinationPlaces: router({
+    access: publicProcedure.query(({ ctx }) => {
+      const role: "administrator" | "reviewer" | null = ctx.reviewer?.role === "administrator" ? "administrator"
+        : ctx.reviewer?.role === "reviewer" ? "reviewer" : null;
+      return { authenticated: role !== null, role };
+    }),
+    listForReview: reviewerProcedure.query(async ({ ctx }) =>
+      requireDestinationPlaceStore(ctx.destinationPlaceStore).listForReview()
+    ),
+    reviewDetail: reviewerProcedure.input(destinationPlaceIdInput).query(async ({ ctx, input }) => {
+      const store = requireDestinationPlaceStore(ctx.destinationPlaceStore);
+      const place = await store.findById(input.placeId);
+      if (!place) throw new TRPCError({ code: "NOT_FOUND", message: "لم نعثر على سجل الوجهة." });
+      return { place, events: await store.listEvents(place.id) };
+    }),
+    createForReview: administratorProcedure.input(destinationPlaceCreateInput).mutation(async ({ ctx, input }) =>
+      createDestinationPlaceForReview(requireDestinationPlaceStore(ctx.destinationPlaceStore), input, ctx.reviewer!)
+    ),
+    transition: reviewerProcedure.input(destinationPlaceTransitionInput).mutation(async ({ ctx, input }) =>
+      transitionDestinationPlace(requireDestinationPlaceStore(ctx.destinationPlaceStore), input.placeId, ctx.reviewer!, input)
     )
   }),
   reviewerAdministration: router({

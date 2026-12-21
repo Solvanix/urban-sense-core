@@ -3,6 +3,7 @@ import path from "node:path";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { createMysqlProviderInterestStore } from "./mysqlProviderInterestStore.js";
 import { createMysqlClaimRegistryStore } from "./mysqlClaimRegistryStore.js";
+import { createMysqlDestinationPlaceStore } from "./mysqlDestinationPlaceStore.js";
 import { createMysqlReviewerIdentityStore } from "./mysqlReviewerIdentityStore.js";
 import { createSignedReviewerSessionResolver } from "./reviewerSession.js";
 import { readReviewerOidcConfig, registerReviewerOidcRoutes } from "./reviewerOidcAuth.js";
@@ -38,11 +39,12 @@ async function start() {
   if (readiness.acceptsProviderData && reviewerOidcConfig && reviewerStore) {
     const store = createMysqlProviderInterestStore();
     const claimStore = createMysqlClaimRegistryStore();
+    const destinationPlaceStore = createMysqlDestinationPlaceStore();
     const reviewerResolver = createSignedReviewerSessionResolver<express.Request>(reviewerOidcConfig.reviewerSessionSecret);
     registerReviewerOidcRoutes(app, reviewerOidcConfig);
     app.use("/api/trpc", createExpressMiddleware({
       router: appRouter,
-      createContext: ({ req }) => createSenseContext(req, store, reviewerResolver, reviewerStore, claimStore)
+      createContext: ({ req }) => createSenseContext(req, store, reviewerResolver, reviewerStore, claimStore, destinationPlaceStore)
     }));
   } else {
     app.use("/api/trpc", (_req, res) => res.status(503).json({

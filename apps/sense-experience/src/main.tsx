@@ -13,7 +13,7 @@ import { TourismReadinessPage } from "./ui/TourismReadinessPage.js";
 import { TourismLaunchpadPage } from "./ui/TourismLaunchpadPage.js";
 import { TourismCampaignLabPage } from "./ui/TourismCampaignLabPage.js";
 import { EcosystemAtlasPage } from "./ui/EcosystemAtlasPage.js";
-import { DestinationOpsDashboard } from "./ui/DestinationOpsDashboard.js";
+import { DestinationReviewWorkspace } from "./ui/DestinationReviewWorkspace.js";
 import { MarketTestWorkbench } from "./ui/MarketTestWorkbench.js";
 import { MarketingPlanWorkbench } from "./ui/MarketingPlanWorkbench.js";
 import { BusinessManagementWorkbench } from "./ui/BusinessManagementWorkbench.js";
@@ -40,7 +40,7 @@ function AppRouter() {
   const content = route === "business-management" ? <BusinessManagementWorkbench onNavigate={navigate} />
     : route === "marketing-plan" ? <MarketingPlanWorkbench onNavigate={navigate} />
     : route === "market-test" ? <MarketTestWorkbench onNavigate={navigate} />
-    : route === "destination-ops" ? <DestinationOpsDashboard onNavigate={navigate} />
+    : route === "destination-ops" ? <DestinationReviewWorkspace onNavigate={navigate} />
     : route === "reviewer-queue" ? <ProviderOnboardingApp initialScreen="reviewer" />
     : route === "provider-onboarding" ? <ProviderOnboardingApp />
       : route === "experience-studio" ? <ExperienceStudio onNavigate={navigate} />
