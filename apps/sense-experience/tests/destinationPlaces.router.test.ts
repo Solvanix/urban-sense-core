@@ -9,7 +9,7 @@ const access = {
   lift: { status: "not_verified" }, accessibleToilet: { status: "not_verified" }, seating: { status: "not_verified" },
   surface: { status: "not_verified" }, gradient: { status: "not_verified" }, hearingSupport: { status: "not_verified" },
   visualSupport: { status: "not_verified" }, sensoryNotes: { status: "not_verified" }, restPoints: { status: "not_verified" }
-};
+} as const;
 
 const input = {
   id: "al-eizariya-church",
