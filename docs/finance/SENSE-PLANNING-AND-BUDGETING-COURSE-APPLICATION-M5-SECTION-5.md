@@ -104,10 +104,10 @@ For every product, compare global, regional and local alternatives separately. C
 - The prior Storyline blocker was resolved by navigating from the Module 5 outline directly into Section 5.
 - All ten process tabs were opened and read in the UI.
 - Section 5 contained no quiz, drag-and-drop or sorting activity; no answers were guessed.
-- M5 remained at 50% in the Rise sidebar after reading; Sections 1–3 were checked complete, Section 4 and Section 5 remained in progress, Section 6 remained incomplete.
-- Section 6 was also inspected without answering its multiple-choice check.
-- No End of Module, Mark Complete, survey or personal-data submission occurred.
-- LMS course completion remained 66%, with M5 in progress.
+- This document's initial Section 5 review recorded M5 at 50%, before the later verified completion of Section 4.
+- The later verified LMS state is M5 at 67%, with Sections 1–4 complete, Section 5 in progress, and Section 6 visited but not complete.
+- Section 6's multiple-choice knowledge check was not submitted; no End of Module, Mark Complete, survey or personal-data submission occurred.
+- The overall C2 course meter remains 33%; do not confuse it with the M5 module's 67% meter.
 
 ## 9. Next actions
 - [ ] Convert each planning gate into a product workflow with accountable roles.
