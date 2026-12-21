@@ -113,10 +113,11 @@ export const appRouter = router({
     )
   }),
   destinationPlaces: router({
-    access: publicProcedure.query(({ ctx }) => ({
-      authenticated: Boolean(ctx.reviewer),
-      role: ctx.reviewer?.role ?? null
-    })),
+    access: publicProcedure.query(({ ctx }) => {
+      const role = ctx.reviewer?.role === "administrator" ? "administrator"
+        : ctx.reviewer?.role === "reviewer" ? "reviewer" : null;
+      return { authenticated: role !== null, role };
+    }),
     listForReview: reviewerProcedure.query(async ({ ctx }) =>
       requireDestinationPlaceStore(ctx.destinationPlaceStore).listForReview()
     ),
