@@ -114,7 +114,7 @@ export const appRouter = router({
   }),
   destinationPlaces: router({
     access: publicProcedure.query(({ ctx }) => {
-      const role = ctx.reviewer?.role === "administrator" ? "administrator"
+      const role: "administrator" | "reviewer" | null = ctx.reviewer?.role === "administrator" ? "administrator"
         : ctx.reviewer?.role === "reviewer" ? "reviewer" : null;
       return { authenticated: role !== null, role };
     }),
