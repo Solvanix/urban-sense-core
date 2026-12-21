@@ -1,7 +1,7 @@
 # SENSE Commerce Operations — Product & Publishing Lifecycle
 
-**Status:** Product requirements draft; implementation not yet verified.  
-**Scope:** Reusable commerce operations for SENSE-owned products and external provider listings.  
+**Status:** Product requirements draft; implementation not yet verified.
+**Scope:** Reusable commerce operations for SENSE-owned products and external provider listings.
 **Evidence note:** The Shatha Market operations-supervisor vacancy shared by the project owner is treated as a market signal for operational needs, not evidence about that company's internal software or processes.
 
 ## 1. Product intent
