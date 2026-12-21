@@ -1,7 +1,7 @@
 # SENSE Tourism Experience Acceptance Test Matrix
 
-**Status:** Proposed test cases derived from the SENSE product requirements. These are not test execution results.  
-**Related specification:** `docs/sense-experience/SENSE-TOURISM-PRODUCT-MARKETING-OPERATIONS-REQUIREMENTS.md`  
+**Status:** Proposed test cases derived from the SENSE product requirements. These are not test execution results.
+**Related specification:** `docs/sense-experience/SENSE-TOURISM-PRODUCT-MARKETING-OPERATIONS-REQUIREMENTS.md`
 **Pilot boundary:** Al-Eizariya only, unless a later approved scope change says otherwise.
 
 | ID | Area | Test | Expected result | Evidence to retain |
