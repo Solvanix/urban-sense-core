@@ -48,7 +48,7 @@ describe("destination place review API", () => {
   it("blocks reviewer creation and requires evidence before verification", async () => {
     const { caller: admin } = caller("administrator");
     const place = await admin.destinationPlaces.createForReview(input);
-    const { caller: reviewer } = caller("reviewer");
+    const { caller: reviewer } = caller("reviewer", admin.store);
     await expect(reviewer.destinationPlaces.createForReview(input)).rejects.toMatchObject({ code: "FORBIDDEN" });
     await expect(reviewer.destinationPlaces.transition({ placeId: place.id, action: "verify" })).rejects.toThrow("Verification requires a reference");
   });
