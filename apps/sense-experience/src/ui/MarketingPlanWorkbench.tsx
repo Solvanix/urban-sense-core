@@ -82,7 +82,7 @@ export function MarketingPlanWorkbench({ onNavigate }: { onNavigate: (href: stri
       .m360-tag{font-size:10px;color:#9b7636;font-weight:900}.m360-card h3{margin:6px 0}.m360-card p{font-size:12px;line-height:1.8;color:#64796f}
       @media(max-width:700px){.m360-grid,.m360-channels{grid-template-columns:1fr}.m360-field.full{grid-column:auto}.m360-kpis{grid-template-columns:1fr 1fr}.m360-channel{grid-template-columns:1fr 100px}}
     `}</style>
-    <header className="m360-nav"><b>SENSE · 360° MARKETING</b><button onClick={() => onNavigate("/مختبر-الحملات")}>العودة إلى مختبر الحملات ↗</button></header>
+    <header className="m360-nav"><b>SENSE · 360° MARKETING</b><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><button onClick={() => onNavigate("/إدارة-الأعمال")}>إدارة الأعمال M5</button><button onClick={() => onNavigate("/مختبر-الحملات")}>العودة إلى مختبر الحملات ↗</button></div></header>
     <section className="m360-wrap">
       <span className="m360-tag">MAHARAT M4 · B2B / B2C · IMC · ROI</span>
       <h1>مخطط التسويق المتكامل 360°</h1>
