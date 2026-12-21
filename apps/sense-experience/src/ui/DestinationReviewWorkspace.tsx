@@ -35,6 +35,12 @@ export function DestinationReviewWorkspace({ onNavigate }: { onNavigate: (href: 
   const [visibility, setVisibility] = useState<"private" | "public">("private");
   const [evidenceById, setEvidenceById] = useState<Record<string, string>>({});
   const [reasonById, setReasonById] = useState<Record<string, string>>({});
+  const [expandedHistory, setExpandedHistory] = useState<Record<string, boolean>>({});
+  const [eventsById, setEventsById] = useState<Record<string, Array<{
+    id: string; action: string; fromStatus: DestinationPlace["status"] | null;
+    toStatus: DestinationPlace["status"]; occurredAt: string; reason?: string; evidenceRef?: string;
+  }>>>({});
+  const [historyLoading, setHistoryLoading] = useState<Record<string, boolean>>({});
 
   async function refresh(client: Api) {
     const records = await client.destinationPlaces.listForReview.query();
@@ -149,6 +155,11 @@ export function DestinationReviewWorkspace({ onNavigate }: { onNavigate: (href: 
       .dr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
       .dr-message{padding:12px 14px;border-radius:8px;background:#eaf1eb;color:#456b58;line-height:1.8;font-size:13px}
       .dr-empty{padding:24px;text-align:center;color:#64786f;border:1px dashed #cbd9d0;border-radius:12px;background:#fff}
+      .dr-history{margin-top:14px;padding:14px;border-radius:10px;background:#f5f7f3;border:1px solid #dce6dc}
+      .dr-history-list{display:grid;gap:10px;margin:10px 0 0;padding:0;list-style:none}
+      .dr-history-item{border-right:2px solid #b8cdbd;padding:4px 12px;color:#45675b;font-size:12px;line-height:1.8}
+      .dr-history-item time{display:block;color:#77877e;font-size:11px}
+      .dr-history-item p{margin:2px 0}
       @media(max-width:640px){.dr-form,.dr-controls{grid-template-columns:1fr}.dr-field.full{grid-column:auto}.dr-heading{display:block}.dr-nav{align-items:flex-start}.dr-place{padding:14px}}
     `}</style>
     <header className="dr-nav">
@@ -192,6 +203,18 @@ export function DestinationReviewWorkspace({ onNavigate }: { onNavigate: (href: 
               {place.status === "verified" && access.role === "administrator" && <button className="dr-btn primary" disabled={busy || place.visibility!=="public"} onClick={()=>transition(place,"publish")}>نشر السجل</button>}
               {place.status === "published" && access.role === "administrator" && <button className="dr-btn" disabled={busy || (reasonById[place.id] ?? "").trim().length<8} onClick={()=>transition(place,"archive")}>أرشفة مع سبب</button>}
             </div>
+            {expandedHistory[place.id] && <section className="dr-history" aria-label={`سجل مراجعة ${place.name.ar}`}>
+              <b>التسلسل الزمني للقرارات</b>
+              {historyLoading[place.id] ? <p className="dr-help">جارٍ تحميل سجل الأحداث...</p>
+                : (eventsById[place.id] ?? []).length === 0 ? <p className="dr-help">لا توجد أحداث مسجلة لهذا السجل.</p>
+                : <ol className="dr-history-list">{(eventsById[place.id] ?? []).map(event => <li className="dr-history-item" key={event.id}>
+                    <b>{event.action === "created_for_review" ? "إنشاء للمراجعة" : event.action === "request_changes" ? "طلب تعديلات" : event.action === "verify" ? "التحقق" : event.action === "publish" ? "النشر" : "الأرشفة"}</b>
+                    <span> · {statusLabels[event.fromStatus ?? "draft"]} ← {statusLabels[event.toStatus]}</span>
+                    <time dateTime={event.occurredAt}>{new Date(event.occurredAt).toLocaleString("ar")}</time>
+                    {event.reason && <p>السبب: {event.reason}</p>}
+                    {event.evidenceRef && <p>مرجع الدليل: {event.evidenceRef}</p>}
+                  </li>)}</ol>}
+            </section>}
           </article>)}</div>}
         </section>
       </>}
