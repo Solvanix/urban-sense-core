@@ -1,8 +1,8 @@
 # SENSE — Al-Eizariya Market, Customer Segments, Hypotheses & Operating Plan
 
-**Status:** Working strategy baseline; validation required before investment or public claims  
-**Scope:** Al-Eizariya initial pilot only  
-**Source basis:** `التشخيص الاقتصادي لبلدة العيزرية` (4-page PDF supplied by the project owner; Library file `libfile_fc6b783edf948191b0e1f5e0f01f1631`), SENSE field visit report (30 Aug 2026; edited 7 Sep 2026), and the project owner's written proposals to the Local Economic Development Committee.  
+**Status:** Working strategy baseline; validation required before investment or public claims
+**Scope:** Al-Eizariya initial pilot only
+**Source basis:** `التشخيص الاقتصادي لبلدة العيزرية` (4-page PDF supplied by the project owner; Library file `libfile_fc6b783edf948191b0e1f5e0f01f1631`), SENSE field visit report (30 Aug 2026; edited 7 Sep 2026), and the project owner's written proposals to the Local Economic Development Committee.
 **Last updated:** 2026-12-21
 
 > This document translates the supplied local economic diagnosis into a testable SENSE market and operating plan. It does not certify the diagnosis as an independently verified census or market study. Figures and statements below are attributed to the source document unless separately validated.
