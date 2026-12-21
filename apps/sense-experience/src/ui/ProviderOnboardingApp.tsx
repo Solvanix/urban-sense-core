@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { InterestReviewDecision, ProviderInterest, ProviderInterestInput, ProviderInterestStatusLookup } from "../onboarding/contracts.js";
 import { configuredSenseExperienceApiBaseUrl, createProviderInterestApi } from "../onboarding/interestApi.js";
+import { clearProviderDraft, readProviderDraft, writeProviderDraft } from "../onboarding/providerDraftStorage.js";
 import { ProviderInvitationPage } from "./ProviderInvitationPage.js";
 
 type Draft = {
@@ -34,6 +35,30 @@ const emptyDraft: Draft = {
 const steps = ["الموافقة", "العلامة", "الخدمة", "المراجعة"];
 const storageKey = "sense-experience-provider-draft-v1";
 
+function loadDraft(): Draft {
+  try {
+    return readProviderDraft(window.localStorage, storageKey, emptyDraft);
+  } catch {
+    return emptyDraft;
+  }
+}
+
+function persistDraft(draft: Draft): boolean {
+  try {
+    return writeProviderDraft(window.localStorage, storageKey, draft);
+  } catch {
+    return false;
+  }
+}
+
+function removeStoredDraft(): boolean {
+  try {
+    return clearProviderDraft(window.localStorage, storageKey);
+  } catch {
+    return false;
+  }
+}
+
 function updateField<K extends keyof Draft>(draft: Draft, field: K, value: Draft[K]): Draft {
   return { ...draft, [field]: value };
 }
@@ -42,6 +67,7 @@ export function ProviderOnboardingApp({ initialScreen = "invite" }: { initialScr
   const [step, setStep] = useState(0);
   const [screen, setScreen] = useState<"invite" | "onboarding" | "reviewer">(initialScreen);
   const [saved, setSaved] = useState(false);
+  const [storageNotice, setStorageNotice] = useState("");
   const [interests, setInterests] = useState<ProviderInterest[]>([]);
   const [reviewerMessage, setReviewerMessage] = useState("");
   const apiConfiguration = useMemo(() => {
@@ -53,18 +79,13 @@ export function ProviderOnboardingApp({ initialScreen = "invite" }: { initialScr
   }, []);
   const interestApi = apiConfiguration.api;
   const reviewerLoginUrl = interestApi ? `${configuredSenseExperienceApiBaseUrl()}/auth/reviewer/start` : undefined;
-  const [draft, setDraft] = useState<Draft>(() => {
-    const stored = window.localStorage.getItem(storageKey);
-    if (!stored) return emptyDraft;
-    try {
-      return { ...emptyDraft, ...JSON.parse(stored) } as Draft;
-    } catch {
-      return emptyDraft;
-    }
-  });
+  const [draft, setDraft] = useState<Draft>(loadDraft);
 
   useEffect(() => {
-    window.localStorage.setItem(storageKey, JSON.stringify(draft));
+    const persisted = persistDraft(draft);
+    setStorageNotice(persisted
+      ? ""
+      : "مسودة المزود متاحة في هذه الجلسة فقط؛ تخزين المتصفح محجوب أو غير متاح. انسخ المعلومات المهمة قبل إغلاق الصفحة.");
   }, [draft]);
 
   const guidance = useMemo(() => {
@@ -84,15 +105,21 @@ export function ProviderOnboardingApp({ initialScreen = "invite" }: { initialScr
   ][step] ?? true;
 
   function saveDraft() {
-    window.localStorage.setItem(storageKey, JSON.stringify(draft));
-    setSaved(true);
+    const persisted = persistDraft(draft);
+    setSaved(persisted);
+    setStorageNotice(persisted
+      ? "حُفظت المسودة على هذا الجهاز فقط؛ لم تُرسل إلى المراجعة ولم تُنشر."
+      : "تعذر حفظ المسودة في المتصفح. بقيت متاحة لهذه الجلسة فقط؛ انسخ المعلومات المهمة قبل إغلاق الصفحة.");
     window.setTimeout(() => setSaved(false), 2000);
   }
 
   function clearDraft() {
-    window.localStorage.removeItem(storageKey);
+    const cleared = removeStoredDraft();
     setDraft(emptyDraft);
     setStep(0);
+    setStorageNotice(cleared
+      ? "أُعيدت المسودة إلى حالة فارغة."
+      : "أُعيدت المسودة لهذه الجلسة، لكن تعذر حذف النسخة المحفوظة في المتصفح.");
   }
 
   useEffect(() => {
@@ -155,6 +182,7 @@ export function ProviderOnboardingApp({ initialScreen = "invite" }: { initialScr
         <p><strong>تجربة مزودين محدودة:</strong> هل تقدم خدمة أو تجربة؟ ابدأ بتسجيل اهتمامك، وسنراجع ملاءمة الملف قبل أي نشر.</p>
         <button onClick={() => setScreen("invite")}>أبدِ اهتمامك</button>
       </section>
+      {storageNotice && <p className="notice" role="status">{storageNotice}</p>}
 
       {screen === "invite" ? <ProviderInvitationPage onOpenOnboarding={() => setScreen("onboarding")} onSubmitInterest={saveInterest} onLookupStatus={lookupInterestStatus} /> : screen === "reviewer" ? (
         <ReviewerQueue interests={interests} message={reviewerMessage} reviewerLoginUrl={reviewerLoginUrl} onDecide={decideInterest} />
