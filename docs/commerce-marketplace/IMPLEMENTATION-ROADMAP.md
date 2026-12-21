@@ -1,7 +1,7 @@
 # SENSE Commerce Operations — Implementation Roadmap
 
-**Status:** Proposed implementation plan; no production implementation is claimed.  
-**Parent specification:** [Product & Publishing Operations Spec](./PRODUCT-AND-PUBLISHING-OPERATIONS-SPEC.md)  
+**Status:** Proposed implementation plan; no production implementation is claimed.
+**Parent specification:** [Product & Publishing Operations Spec](./PRODUCT-AND-PUBLISHING-OPERATIONS-SPEC.md)
 **Market discovery input:** Shatha Market operations-supervisor vacancy shared by the project owner. This is a market signal only, not evidence of the retailer's internal systems.
 
 ## Product charter
