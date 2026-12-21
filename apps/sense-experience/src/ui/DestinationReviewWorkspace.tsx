@@ -126,7 +126,7 @@ export function DestinationReviewWorkspace({ onNavigate }: { onNavigate: (href: 
       .dr-kicker{color:#9a7534;font:700 11px monospace;letter-spacing:.12em}
       .dr-heading h1{font-size:clamp(28px,4vw,44px);margin:8px 0}
       .dr-heading p{max-width:680px;color:#64786f;line-height:1.9;font-size:14px}
-      .dr-btn{min-height:44px;border:1px solid #c5d5cb;border-radius:9px;padding:10px 14px;background:white;color:#24584e;font:inherit;font-weight:800;cursor:pointer}
+      .dr-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;border:1px solid #c5d5cb;border-radius:9px;padding:10px 14px;background:white;color:#24584e;font:inherit;font-weight:800;cursor:pointer}
       .dr-btn.primary{background:#0d5552;color:white;border-color:#0d5552}
       .dr-btn:disabled{opacity:.55;cursor:not-allowed}
       .dr-btn:focus-visible,.dr-field input:focus-visible,.dr-field select:focus-visible,.dr-field textarea:focus-visible{outline:3px solid #c18d2c;outline-offset:2px}
