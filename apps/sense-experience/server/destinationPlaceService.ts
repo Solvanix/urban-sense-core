@@ -62,6 +62,7 @@ export async function transitionDestinationPlace(
   input: { action: DestinationPlaceTransitionAction; reason?: string; evidenceRef?: string },
   now = new Date()
 ): Promise<DestinationPlace> {
+  if (actor.role !== "reviewer" && actor.role !== "administrator") throw new Error("Only a reviewer can change a destination review record.");
   const current = await store.findById(placeId);
   if (!current) throw new Error("Destination place not found.");
   const decision = decideDestinationReview({
