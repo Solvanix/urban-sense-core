@@ -1,7 +1,7 @@
 # SENSE Tourism Product, Marketing & Operations Requirements
 
-**Status:** Research-derived product requirements; not an implementation or a claim of deployed capability.  
-**Scope:** SENSE tourism products and destination services. The first destination pilot remains Al-Eizariya.  
+**Status:** Research-derived product requirements; not an implementation or a claim of deployed capability.
+**Scope:** SENSE tourism products and destination services. The first destination pilot remains Al-Eizariya.
 **Evidence basis:** Learning-source audits recorded in the repository under `docs/sense-experience/`. Those audit records identify the source course where relevant; this product specification is intentionally named for SENSE, not for the learning platform.
 
 ## 1. Purpose
