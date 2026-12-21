@@ -13,12 +13,14 @@ describe("SENSE business management metrics", () => {
       cashOnHand: 200, monthlyIncome: 20, monthlyOperatingCosts: 70
     });
     expect(result.fundingRequested).toBe(500);
+    expect(result.fundingApproved).toBe(250);
     expect(result.fundingReceived).toBe(75);
     expect(result.plannedCosts).toBe(100);
     expect(result.actualCosts).toBe(80);
     expect(result.budgetVariance).toBe(-20);
     expect(result.monthlyBurn).toBe(50);
     expect(result.cashRunwayMonths).toBe(4);
+    expect(result.monthlyOperatingResult).toBe(-50);
   });
 
   it("does not invent a runway when there is no monthly burn", () => {
