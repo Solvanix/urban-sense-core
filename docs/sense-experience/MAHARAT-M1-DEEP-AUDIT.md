@@ -306,3 +306,60 @@ A further read-only TinyFish browser pass inspected the M1 LearnDash page and SC
 - Review video content through an accessible transcript/caption source or human viewing; playback alone is insufficient.
 - Keep all quiz/practice submit controls, scenario progression, survey and reset controls untouched unless separately authorized.
 - M1 is therefore not yet fully audited. This continuation improves coverage but does not close the remaining evidence gaps.
+
+
+## Read-only verification pass — 21 Dec 2026 (later session)
+
+A later browser session resumed successfully as the existing course user (ali_khatip). This pass is the strongest confirmation of the current course state and supersedes earlier uncertainty about the five S4 regional hotspots. It did not reset or submit any graded activity.
+
+### State before and after
+- Course: **C2: Manage Your Small to Medium Business in the Tourism Industry** — 33% complete; last activity shown as 21 Dec 2026.
+- M1 SCORM/Rise: **100% COMPLETE**; all eight section lessons showed **Completed. Click to reset** at arrival and exit.
+- M2 complete; M3, M4, M5 not started; Course Feedback Survey incomplete.
+- The audit did not click reset, submit any quiz/activity, enter demographic information, or complete the survey.
+- Only persisted interaction changes: five S4 regional hotspots changed from Not viewed to Viewed; S4 video was played and paused. Completion state remained unchanged.
+- Current lesson left open: S1. S8's two-tab block was left on its second tab.
+
+### S4 — newly verified interactions and content
+- The tab block **The Main Source Markets Destinations** was switched to TOP SPENDERS; both TOP VISITED and TOP SPENDERS panels were captured.
+- TOP VISITED course figures: France 100m arrivals, Spain 85m, US 66m, Italy 57m, Türkiye 55m. Receipts panel: US USD 176bn, Spain USD 92bn, UK USD 74bn, France USD 69bn, Italy USD 56bn.
+- TOP SPENDERS course figures: China USD 196.5bn, US USD 150bn, Germany USD 112bn; text says India rose to 8th from 14th in 2019 and Italy to 7th from 10th pre-pandemic.
+- All five **Major Tourism Markets** hotspots were opened; each had Previous/Next controls and a region heading:
+  1. Europe — France, Spain, Italy; 743m arrivals; USD 539bn receipts; historical sites, cultural heritage, natural landscapes.
+  2. Asia Pacific — China, Japan, Thailand; 373m; USD 282bn; cultural experiences, natural wonders, urban tourism.
+  3. America — US, Mexico, Canada; 298m; USD 256bn; diverse landscapes, city tourism, cultural festivals.
+  4. Africa — South Africa, Morocco, Egypt; 59m; USD 38bn; safari experiences, natural landscapes, ancient civilizations.
+  5. Middle East — UAE, Saudi Arabia; 86m; USD 61bn; luxury tourism, historical sites, religious tourism.
+- The graphic's visible marker placement appeared geographically inconsistent for Africa and the Middle East (markers 4 and 5 appeared over Algeria and India respectively). Treat this as a visual QA issue requiring screenshot review, not as a confirmed map-data defect.
+- S4 video **Vidéo section 4 version finale.mp4** was actually played and paused; runtime approximately 45 seconds. A woman speaking to camera was visible. No transcript or meaningful audio-content review was produced.
+- Embedded Storyline block labels included **Europe Leading the Way**, **Middle east continuous growth**, **Emerging Destinations**, and an accordion with Market Research, Product Development, Marketing and Promotion, Customer Engagement. The accordion's four body paragraphs were captured. The Guess the word! activity was not started.
+- The **Key Destination Performance** Storyline iframe remained inaccessible to the browser's accessible DOM/viewport.
+
+### Additional S1–S8 interaction evidence from the same pass
+- S1: trend labels Personalization, Technology Innovation, Sustainable Tourism, Health & Safety; only Leisure Tourism's card caption was explicitly captured. Nine classification tab labels were visible, but their image-based panel bodies could not be extracted reliably.
+- S2: Direct Economic Impact and Indirect Economic Impact accordions were expanded. Direct examples included hotel stay, restaurant meals, car rental/local buses, museum/tour entry and local crafts. Indirect examples included hotel procurement, farmers supplying produce, airport investment, tourism employees spending wages and artisan business expansion. The four impact tabs were identified. No drag/drop was submitted.
+- S3: flashcards and two carousels were inspected. Experience captions included Enhancing Customer Satisfaction, Creating Memorable Experiences, Influencing Traveler Perceptions, Building Loyalty and Repeat Visits, Driving Word-of-Mouth Marketing, Supporting Sustainable Tourism. Trend captions included Wellness Tourism, Sustainable Tourism, Technology Integration and Experiential travel. Quiz and puzzle were not submitted.
+- S5: ecosystem flashcards showed Government Bodies (strategic: policies/regulation), Professional Organizations (middle: standards/network/marketing) and Operators (operational: services/marketing). Three-slide carousel and PDF link were identified.
+- S6: four marketing flashcards showed Online Marketing, Social media marketing, Email marketing/newsletters, and a card labelled Email marketing (1) whose back describes paid promotional campaigns. Campaign links for Tunisia, Jordan, Egypt and Qatar were identified, not opened.
+- S7: six motivation tab labels were identified: Sustainable and Eco-friendly Travel, Cultural Experiences, Wellness and Health, Adventure and Exploration, Visiting Family and Friends, Remote Work and Digital Nomadism. Four domestic-travel cards, Howard Schultz quote block, Expedia findings and Baby Boomers dial were identified. Only the Retired Baby Boomers dial panel was opened; Meet Rima was not advanced.
+- S8: all ten GCET principles, the two cultural heritage/community benefit tabs, two challenge flashcards, and all ten benefits-carousel slides were inspected. Only Step 1 of the implementation gallery was captured. Question 13 was not submitted.
+
+### Video player and accessibility evidence
+- The player uses video.js v8 controls: Play/Pause, progress, current/remaining time, playback-rate menu (0.25x–2x), Captions, Picture-in-Picture, Fullscreen and volume.
+- Captions menu contained only **captions off**; no language track was offered.
+- No .vtt, .srt or .ttml files, HTMLTrackElement, or transcript text was found on the inspected M1 pages.
+- Only S4 video content genuinely rendered and played in this pass. S1, S2, S3, S5, S6, S7 and S8 must not be described as watched. Earlier playback attempts on some videos were availability checks only.
+- S5 and S6 Practice embeds displayed **Blank page** and **You are offline. Trying to reconnect…**. Several S7 Storyline interactions had the same offline/blank-page failure.
+- Several Storyline exports have font-embedding/rendering defects that remove glyphs from extracted text; examples included fragments such as "According o UN Tourism Baromeer" and "A h te buys f od...". Do not silently reconstruct these passages.
+
+### Remaining M1 audit gaps
+- S1: gallery slides 2–5 and detailed trend hotspot copy; classification panels are image-based and their text remains unavailable.
+- S4: Key Destination Performance iframe; Guess the word! remains unplayed.
+- S5/S6: Practice embeds failed offline.
+- S7: several Storyline panels/slider/dial states remain unavailable or partial due offline/blank rendering; Meet Rima not advanced.
+- S8: bodies of FOR BUSINESSES / FOR COMMUNITY & ENVIRONMENT / FOR GOVERNMENTS were not extracted; implementation Steps 2+ not opened.
+- All videos except S4 remain unreviewed at content level; no transcript/caption tracks were found.
+- Graded activities, survey and reset controls remain untouched.
+
+### Evidence caution
+Course-provided market figures are historical/source-bound claims and must be verified against primary current sources before SENSE reuse. This audit records what the course displayed; it does not certify the figures' current accuracy. M1 remains a **partial deep audit**, not a fully closed audit.
