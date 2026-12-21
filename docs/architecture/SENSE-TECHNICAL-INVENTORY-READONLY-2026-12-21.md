@@ -140,3 +140,54 @@ This pass did not establish the actual WordPress/storefront site, active commerc
 ## 9. Change log
 
 - 2026-12-21 — Initial GitHub-side read-only baseline recorded. No repository settings, source files, deployment, database, secrets or user data were changed.
+
+
+## 10. CI and runtime configuration follow-up — 2026-12-21
+
+A second read-only pass inspected the workflow definitions and the latest Actions runs visible for the repository.
+
+### Workflows found on `main`
+
+| Workflow | Trigger / scope | What it actually checks or does |
+|---|---|---|
+| `.github/workflows/baseline.yml` | Push and PR to `main` | `git diff --check`, blocks committed `.env`, `.env.local`, `.env.production`, and checks baseline documentation files. |
+| `.github/workflows/web-quality.yml` | Changes under `apps/web/**` | Installs locked dependencies, TypeScript check, tests and build for the Urban-Sense web app. |
+| `.github/workflows/vertical-slice.yml` | Analytics/visualization paths | Runs deterministic Python analytics, unit tests, JSON validation and JavaScript syntax check. |
+| `.github/workflows/national-contract.yml` | National destination contract paths or manual dispatch | Validates JSON, destination contract and browser script syntax. |
+| `.github/workflows/sense-go-android.yml` | SENSE Go changes, PR to main or manual dispatch | Builds an installable Android **debug** APK and uploads an artifact with 14-day retention. This is not a signed production release. |
+| `.github/workflows/publish-index-pages.yml` | Selected public-index/visualization/tourism/Pizza Hot paths or manual dispatch | Builds and deploys the public GitHub Pages artifact. This is a live publishing workflow and must be treated as a release surface. |
+
+### SENSE Experience CI on the feature branch
+
+The feature branch contains `.github/workflows/sense-experience-ci.yml`. Its job installs dependencies with `pnpm install --frozen-lockfile`, then runs `pnpm check`, `pnpm test` and `pnpm build` in `apps/sense-experience`. The latest run returned for inventory commit `df4ccba7ececccd75bf68a07ac801ae66e92a5f1` was completed with conclusion **success**.
+
+This is CI evidence for that commit/PR run only. It does not prove production deployment, real database readiness, identity configuration, or device-level accessibility.
+
+### Baseline CI failure — root cause verified from job logs
+
+The latest `Repository Baseline` run for the same PR/commit completed with conclusion **failure**. The job stopped at `git diff --check` before the committed-environment-file and baseline-artifact checks ran. The logs identify trailing whitespace in Markdown files changed by the PR, including the technical inventory and several commerce/tourism audit documents. This is a documentation formatting failure, not evidence of an application runtime failure. The workflow's later checks were skipped, so they remain unverified by that run.
+
+No workflow was re-run and no files were changed during this follow-up. The appropriate remediation is to normalize trailing whitespace in the affected changed Markdown files (preserving intended paragraph/list structure), then rerun the baseline gate and confirm all steps execute. Do not weaken or bypass the check merely to obtain a green result.
+
+### App packaging and database configuration inspected
+
+- `apps/sense-experience/package.json` declares scripts: `check` = TypeScript no-emit; `test` = Vitest run; `build` = TypeScript check followed by Vite build; `db:generate` and `db:migrate` = Drizzle Kit operations.
+- `apps/sense-experience/Dockerfile` builds the frontend bundle in a Node 22 image and starts the API process with `pnpm start`.
+- `apps/sense-experience/compose.yaml` defines a MySQL 8.4 service with a persistent Docker volume, a one-shot schema migration service, and the application service. It passes the dedicated SENSE Experience database URL and real-data/OIDC environment variables.
+- `server/db.ts` reads only `SENSE_EXPERIENCE_DATABASE_URL` and throws if it is absent; it does not fall back to Urban-Sense database configuration.
+- `server/runtimeReadiness.ts` keeps provider-data acceptance closed unless an independent database URL, explicit approval, configured reviewer OIDC and an active reviewer are all present.
+
+These are code/configuration findings. They do not prove that Docker Compose has been deployed, that a MySQL volume/database exists on a host, that migrations have run, or that OIDC secrets and reviewers are configured.
+
+### Hosting connector / account verification status
+
+No dedicated DigitalOcean connector action was available in the connected tool inventory during this pass. TinyFish browser automation is available, but the inspected browser profile has only a Google sign-in recorded; no DigitalOcean sign-in is confirmed. Therefore no DigitalOcean account was opened or queried, and no hosting resources, domains, databases or settings were inspected or changed. Hosting verification remains open and requires an authorized DigitalOcean browser session or another supported read-only integration.
+
+### Updated status
+
+- Workflow definitions: inspected for the six workflows listed above, plus the feature-branch SENSE Experience CI.
+- Latest SENSE Experience CI: success for the referenced PR run.
+- Latest Repository Baseline: failure due to Markdown trailing whitespace; later steps skipped.
+- Docker/MySQL/OIDC design: inspected in repository source; live runtime remains unverified.
+- DigitalOcean/production hosting: not verified.
+- TOUR-001: still **in progress**, not complete.
