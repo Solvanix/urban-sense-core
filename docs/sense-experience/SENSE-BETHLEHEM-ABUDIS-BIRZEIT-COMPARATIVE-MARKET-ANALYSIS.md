@@ -1,8 +1,8 @@
 # SENSE — Comparative Local Market Analysis: Bethlehem, Abu Dis & Birzeit
 
-**Status:** Research-backed analytical baseline; not a commissioned feasibility study  
-**Date:** 2026-12-21  
-**Scope:** Bethlehem city / Bethlehem governorate distinction; Abu Dis town; Birzeit town and university ecosystem.  
+**Status:** Research-backed analytical baseline; not a commissioned feasibility study
+**Date:** 2026-12-21
+**Scope:** Bethlehem city / Bethlehem governorate distinction; Abu Dis town; Birzeit town and university ecosystem.
 **Method:** Independent analysis of accessible public sources, PCBS data, heritage documentation and reported sector evidence. Published statistics are attributed and dated. Interpretations and hypotheses are explicitly marked. This document does not substitute for current fieldwork or municipal authorization.
 
 ## 1. Why these places must not share one generic model
