@@ -481,3 +481,36 @@ Any percentage improvement or named company result quoted in course examples is 
 The course material includes a market-size projection and named platform case-study examples. These are course teaching content, not independently verified SENSE market evidence; do not reuse the numbers as current facts without separate source validation.
 
 - 2026-12-22: Completed C4 M3; progress 50% (3/6); mapped event lifecycle, stakeholder, marketing, competition and 3D scene requirements to GitHub issues #71, #72, #74 and #76.
+
+## 18. C4 M4 completion — Events Marketing — 2026-12-22
+
+### Verified outcome
+
+- C4 M4 Events Marketing SCORM: 100% across five sections.
+- Lesson-level Mark Complete used after completing all sections.
+- C4 dashboard advanced from 50% to **66%**. M1–M4 are complete; M5 Events Operations and Management and Course Feedback Survey remain.
+- No course-level completion or personal feedback survey was submitted.
+
+### Learning content
+
+- Event product combines experiences, services and tangible items: theme/concept, activities/programming, venue/location, hospitality/services, branding/identity, technology integration and evaluation.
+- Audience research: demographic, geographic, psychographic and behavioral segmentation; collection methods include surveys, social analytics, registration data and third-party data. Persona development proceeds through collection, segmentation, persona creation, validation and implementation.
+- Marketing plan: SMART objectives, audience analysis, channels, budget, content strategy, timeline/milestones and measurement/evaluation.
+- Digital marketing: social platforms, content marketing and digital advertising; metrics include reach, impressions, engagement rate, CTR, CPC, conversion rate, ROAS, traffic, leads and SEO performance.
+- Evaluation uses attendee satisfaction, engagement, ROI and feedback sources such as surveys, social comments and interviews.
+
+### SENSE application
+
+- Use a repeatable campaign brief with objective, segment, persona, offer, channels, budget, content assets, schedule, CTA, tracking and evaluation.
+- Build platform-specific content calendars, creative variants and language variants; maintain rights, approval and version history.
+- Keep audience segmentation consent-based and data-minimized. Personas are hypotheses to validate, not real individual profiles or sensitive-trait inferences.
+- Distinguish paid placement from organic ranking. Publish recommendation factors and campaign KPIs; never equate impressions, clicks, leads or enquiries with confirmed bookings or realized revenue.
+- Link digital advertising and creative production to campaign workflows in #74 and event delivery in #76.
+- Use the 3D regional maquette capability (#71) as a creative campaign asset: whole-destination view, close-up landmark/venue models, route overlays and campaign-specific scenes. Every scene must disclose illustrative vs measured geometry and preserve image/model rights.
+- Competitions can use early-bird milestones, participant engagement and social proof only where rules, consent and verified evidence support the claim. Testimonials require permission and cannot be fabricated.
+
+### Evidence caution
+
+The course's SMART targets (e.g. registration growth, leads and satisfaction examples) are instructional examples, not SENSE targets or achieved campaign results. Set targets only after a baseline and owner are defined.
+
+- 2026-12-22: Completed C4 M4; dashboard 66%; recorded campaign planning, segmentation, measurement and creative-to-product links.
