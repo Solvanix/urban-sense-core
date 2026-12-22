@@ -240,3 +240,39 @@ After each Maharat module, extract: (1) verified learning evidence, (2) a produc
 ## 11. Change log addition
 
 - 2026-12-22: Added the latest conversation-to-product intake for physical-style 3D destination maquettes, multimodal journey recovery and ticket evidence, campaigns/competitions, explainable recommendation ranking, and explicit C1–C4 flashback mapping. Tracking issues #71, #72 and #74 created; no claim of feature implementation or course completion is made.
+
+## 12. Maharat live reconciliation and C1 M2 completion — 2026-12-22 (latest)
+
+A new live browser run inspected the learner dashboard and C1 M2. This supersedes the earlier C1 dashboard snapshot where the course showed 20% and four lessons; the current live dashboard shows five steps for C1.
+
+| Course | Latest live dashboard | Evidence / pending |
+|---|---|---|
+| C1 — Government Tourism Strategies & Policies | 40% (2/5 steps), In Progress | M1 and M2 completed. M3 and M4 not started. Course feedback survey remains unsubmitted. |
+| C2 — Tourism SME Management | 83% (5/6 steps), In Progress | M1–M5 complete. Only Course Feedback Survey remains; not submitted. |
+| C3 — Experiential Tourism Tour Operations | 0% (0/6), Enrolled / Not Started | All learning remains. |
+| C4 — Events Planning & Design | 0% (0/6), Enrolled / Not Started | All learning remains. |
+
+### C1 M2 — AI in Tourism: Transforming Experience
+
+- Lesson overview: AI's impact on tourism, customer experience, marketing operations and strategies, challenges and ethics.
+- Learning objectives: understand AI's role; analyze benefits/challenges; identify customer service/personalization/engagement applications; explore operational and marketing optimization; identify privacy and ethical concerns.
+- Embedded Articulate Rise SCORM: 100% across four sections before lesson synchronization.
+- Sections: (1) Introduction to AI in Tourism — rule-based systems, machine learning, computer vision, NLP, narrow/general/super AI, application flashcards; (2) Enhancing Customer Experience — multilingual support, AI trip planning and real-time notifications; (3) Optimizing Operations and Marketing — personalization, dynamic pricing and operational efficiency; (4) Challenges and Ethical Considerations — bias, fairness and regulatory adherence.
+- No separate standalone quiz or knowledge check was found on the lesson page outside the SCORM embed.
+- The lesson-level Mark Complete action was clicked only after confirming SCORM 100%. The dashboard then moved from 20% to 40% (2/5 steps). This is a verified lesson completion sync, not final course completion.
+
+### C1 M2 → SENSE product flashback
+
+1. **AI Tourism Agent:** multilingual visitor assistance, grounded recommendations, itinerary planning and human handoff; show sources and freshness, never invent availability.
+2. **Personalization:** allow visitors to set interests, time, group needs and accessibility preferences; explain recommendation reasons and let users correct them.
+3. **Tourism Operations:** use AI for draft responses, supplier coordination, service workflow support and forecasting only with human review and traceable data.
+4. **Marketing:** audience segmentation and campaign variants; distinguish organic recommendations from sponsored placements and measure confirmed outcomes separately from clicks/enquiries.
+5. **Ethics and governance:** privacy minimization, bias checks, explainability, consent, accessible non-AI fallback and human escalation.
+6. **3D destination campaigns:** AI may assist in generating storyboard/copy/camera-path proposals for the physical-style 3D maquette scenes tracked in #71; model accuracy and image rights must be reviewed by humans.
+7. **Journey recovery:** AI may detect or respond to a user-reported wrong turn or missing ticket, but must expose uncertainty and rely on verified route/provider evidence (#72).
+
+### Next verified learning action
+
+Proceed to C1 M3 — New Trends in Tourism Industry. Do not mark complete until all required content/activities are verified. Keep C1 feedback and C2 feedback surveys pending rather than fabricating personal responses.
+
+- 2026-12-22: Live C1 M2 inspected and synchronized; C1 dashboard now 40% (2/5). Added learning notes and mapped them to SENSE product work.
