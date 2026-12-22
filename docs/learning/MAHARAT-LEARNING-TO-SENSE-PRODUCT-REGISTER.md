@@ -414,3 +414,37 @@ The documentation update for M2 was committed as 8032e0306e48ffdcac7f31366147a0f
 | C4 — Events Planning & Design | 16% (1/6) | M1 complete; feedback survey and M2–M5 remain. |
 
 - 2026-12-22: Completed C4 M1 after 8/8 SCORM sections and objective activities were inspected; dashboard showed 16% (1/6).
+
+## 16. C4 M2 completion — AI in Tourism: Transforming Experience — 2026-12-22
+
+### Verified platform outcome
+
+- C4 M2 Articulate Rise SCORM completed and lesson-level Mark Complete was used.
+- C4 progress advanced from 16% (1/6) to 33% (2/6).
+- M1 and M2 complete; M3 Fundamentals of Events in the Tourism Industry, M4 Events Marketing and M5 Events Operations and Management remain.
+- No course-level completion control, feedback survey, demographic field, NPS/self-rating or subjective feedback was submitted.
+
+### Learning notes
+
+1. **AI foundations:** rule-based systems vs machine learning; narrow/general/super AI; computer vision, NLP, IoT, APIs and GPUs; benefits include productivity, decision support and customer service; risks include privacy, surveillance, bias, discrimination, job displacement and security.
+2. **Customer experience:** personalization, multilingual support, virtual guides, AR/virtual tours, real-time itinerary updates, chatbots, translation tools, automated booking systems and smart-destination services.
+3. **Operations and marketing:** customized itineraries, targeted marketing, dynamic pricing, demand forecasting, conversion/retention and operational efficiency; examples in airline and hotel revenue management.
+4. **Ethics:** bias/fairness, transparency, explainability, accountability, privacy, inclusivity, sustainability, regulatory compliance and the risks of loss of human touch, dependency and implementation cost.
+5. **Objective interactions:** matching exercises and knowledge checks on benefits/challenges and AI concepts were completed as part of the module.
+
+### C4 M2 → SENSE product translation
+
+- **AI-assisted event planning:** draft schedules, attendee information, supplier coordination and venue options, always with human review and source-linked facts.
+- **3D venue/destination scenes:** use AI to propose storyboard, scene variants, camera paths and layout alternatives on the physical-style maquette system (#71). Crowd-flow or capacity simulation must not be claimed until a validated model and data exist.
+- **Personalized campaigns:** segment and tailor event communications using consented, relevant preferences; do not infer sensitive traits or expose personal behavior histories.
+- **Event pricing and sponsorship:** dynamic pricing is a later-stage hypothesis requiring legal/commercial review, transparent rules and human controls; never silently alter prices or imply confirmed inventory.
+- **Competitions and challenges:** AI may assist moderation, translation and rubric-based feedback, but human judging remains accountable; ranking and sponsored placement stay explainable (#74).
+- **Accessible routes and information:** provide verified step-free alternatives, low-walking options, text/audio/visual formats, multilingual support and human assistance. AI suggestions must not be treated as proof of accessibility.
+- **Operations dashboard:** alerts and operational recommendations only from reliable event signals; avoid surveillance-first design and minimize participant data.
+- **Ethical AI:** privacy-by-design, bias testing, explainability, data minimization, retention limits, human appeal and a usable non-AI fallback.
+
+### Learning evidence vs external claims
+
+Any percentage improvement or named company result quoted in course examples is course-provided teaching material, not independently validated SENSE evidence. Do not reuse such figures in marketing or business cases without external verification.
+
+- 2026-12-22: Completed C4 M2; dashboard 33% (2/6); added learning-to-product mapping for AI-assisted event planning, accessible experiences, campaigns and 3D scenes.
