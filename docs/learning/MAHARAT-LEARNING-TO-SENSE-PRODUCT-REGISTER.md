@@ -448,3 +448,36 @@ The documentation update for M2 was committed as 8032e0306e48ffdcac7f31366147a0f
 Any percentage improvement or named company result quoted in course examples is course-provided teaching material, not independently validated SENSE evidence. Do not reuse such figures in marketing or business cases without external verification.
 
 - 2026-12-22: Completed C4 M2; dashboard 33% (2/6); added learning-to-product mapping for AI-assisted event planning, accessible experiences, campaigns and 3D scenes.
+
+## 17. C4 M3 completion — Fundamentals of Events in the Tourism Industry — 2026-12-22
+
+### Verified outcome
+
+- M3 SCORM sections inspected: all four sections plus Practice/Challenges.
+- Objective matching checks were completed from the course content.
+- Lesson-level Mark Complete used after completion; dashboard moved from 33% to **50% (3/6 steps)**.
+- M1, M2 and M3 complete; M4 Events Marketing, M5 Events Operations and the Course Feedback Survey remain.
+- No personal feedback/NPS/self-rating or course-level completion was submitted.
+
+### Learning content
+
+- **Events industry:** conferences, exhibitions, trade shows, festivals, corporate and social gatherings; stakeholder map includes planners/organizers, venues, suppliers/vendors, sponsors/partners and attendees/participants. Economic effects include revenue, tourism and employment.
+- **Event types:** corporate, social, cultural/community, entertainment/recreational, educational/training, hybrid and virtual.
+- **Trends:** hybrid participation, sustainability/eco-friendly practices, reduced single-use plastics, recycling, digital ticketing, green venues, local sourcing, AI, AR/VR, event software, analytics and event apps.
+- **Value chain:** market research, objective setting, concept development, budgeting; venue/site selection, RFPs, capacity/facilities review, contracts, logistics and venue operations; promotional strategy, digital marketing, PR, ticketing/registration; sponsorship strategy, partnership development, activation and relationship management.
+- The SCORM included matching activities for event categories/examples and interactive stakeholder/economic-impact content.
+
+### SENSE translation
+
+- Event product templates: hybrid destination summit, heritage/community festival, sustainability showcase, training/workshop and corporate event.
+- Event Value-Chain Challenge and Sustainability Innovation Hackathon as competition formats, subject to approved rules and judging.
+- Campaign operations should connect promotional strategy, digital/social/email channels, PR, registration and attribution; campaign reach is not the same as attendance or revenue.
+- Physical, online and immersive participation paths should be considered together; each requires accessible alternatives, text instructions, assistive formats and human support.
+- Venue maquettes and destination-scale 3D scenes can show stage/expo layout, venue context, nearby landmarks, entry/exit routes and transport links. Proposed models must not be mistaken for approved plans or measured capacity.
+- Link the operational lifecycle to #76; competition/campaign lifecycle to #74; 3D scene/maquette capability to #71; multimodal route and disruption recovery to #72.
+
+### Evidence caution
+
+The course material includes a market-size projection and named platform case-study examples. These are course teaching content, not independently verified SENSE market evidence; do not reuse the numbers as current facts without separate source validation.
+
+- 2026-12-22: Completed C4 M3; progress 50% (3/6); mapped event lifecycle, stakeholder, marketing, competition and 3D scene requirements to GitHub issues #71, #72, #74 and #76.
