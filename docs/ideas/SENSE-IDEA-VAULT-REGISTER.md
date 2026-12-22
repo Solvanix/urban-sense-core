@@ -77,6 +77,20 @@ The entries below are seeds for deeper extraction, not final product decisions. 
 | IDEA-035 | SENSE agency and digital services portfolio | SENSE needs a clear agency presence connecting services, portfolio, products and contact paths | Brand / distribution layer | Senseivo and social/profile assets discussed | Reconcile web presence, product links, brand architecture and lead-to-service journey |
 | IDEA-036 | SENSE data and shared infrastructure | Products may reuse carefully governed components without sharing private business/customer data | Shared technical foundations | `Data_Core`, `Shared_Resources`, `System_Gate` repositories exist | Inspect code and security before deciding what is reusable or canonical |
 
+
+## 3A. Legacy repository names preserved for reconciliation
+
+The README in `Solvanix/Switchers_Hub` describes an earlier **STEAM Nexus Hub** ecosystem and links to these historical repository names:
+
+- `Ali-Khateb-1/STEAM_Nexus_Hub`
+- `Ali-Khateb-1/STEAM_Nexus_Switchers_Lab`
+- `Ali-Khateb-1/STEAM-Forge`
+- `Ali-Khateb-1/STEAM_Data_Manager`
+- `Ali-Khateb-1/my-online-store`
+
+The current account lookup found `Solvanix/STEAM_Forge`, `Solvanix/Switchers_Hub` and `Solvanix/Switchers_Lab`, but direct lookups of the other exact historical names returned 404. This is **unresolved**, not proof of deletion: they may have been renamed, archived, moved, or exist in another accessible account. Preserve these names as provenance clues and reconcile them after the broader account/conversation audit. Do not recreate, replace or discard them based only on a 404.
+
+
 ## 4. How to add or revise an idea
 
 Use this template for every new entry:
