@@ -25,18 +25,18 @@ const empty: BusinessPlan = {
   ], cashOnHand: 0, monthlyIncome: 0, monthlyOperatingCosts: 0,
   digital: [], integrationNotes: "", updatedAt: ""
 };
-function readPlans(): { plans: BusinessPlan[]; notice: string } {
+function readPlans(): { plans: BusinessPlan[]; notice: string; storageStatus: "ok" | "missing" | "invalid" | "unavailable" } {
   try {
     const result = readJsonArrayResult<BusinessPlan>(window.localStorage, storageKey);
     if (result.status === "invalid") {
-      return { plans: [], notice: "تعذر قراءة الخطط السابقة بسبب بيانات تالفة أو بصيغة غير متوقعة. لم تُحذف البيانات؛ تجنب الحفظ فوقها قبل محاولة استردادها." };
+      return { plans: [], storageStatus: result.status, notice: "تعذر قراءة الخطط السابقة بسبب بيانات تالفة أو بصيغة غير متوقعة. لم تُحذف البيانات؛ تم إيقاف الحفظ والحذف لحماية البيانات الأصلية." };
     }
     if (result.status === "unavailable") {
-      return { plans: [], notice: "تخزين المتصفح غير متاح حالياً. يمكنك العمل مؤقتاً، لكن لا تعتمد على الحفظ المحلي." };
+      return { plans: [], storageStatus: result.status, notice: "تخزين المتصفح غير متاح حالياً. يمكنك العمل مؤقتاً، لكن لا تعتمد على الحفظ المحلي." };
     }
-    return { plans: result.value, notice: "حوّل مبادئ الإدارة إلى قرارات وخطط قابلة للمراجعة، دون خلط التوقعات بالنتائج الفعلية." };
+    return { plans: result.value, storageStatus: result.status, notice: "حوّل مبادئ الإدارة إلى قرارات وخطط قابلة للمراجعة، دون خلط التوقعات بالنتائج الفعلية." };
   } catch {
-    return { plans: [], notice: "تخزين المتصفح غير متاح حالياً. يمكنك العمل مؤقتاً، لكن لا تعتمد على الحفظ المحلي." };
+    return { plans: [], storageStatus: "unavailable", notice: "تخزين المتصفح غير متاح حالياً. يمكنك العمل مؤقتاً، لكن لا تعتمد على الحفظ المحلي." };
   }
 }
 const money = (value: number | null) => value === null ? "غير محسوب" : value.toLocaleString("en-US", { maximumFractionDigits: 2 });
@@ -44,6 +44,7 @@ const money = (value: number | null) => value === null ? "غير محسوب" : v
 export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href: string) => void }) {
   const [initial] = useState(readPlans);
   const [plans, setPlans] = useState<BusinessPlan[]>(initial.plans);
+  const [storageCorrupt] = useState(initial.storageStatus === "invalid");
   const [draft, setDraft] = useState<BusinessPlan>(empty);
   const [editing, setEditing] = useState(false);
   const [notice, setNotice] = useState(initial.notice);
@@ -52,6 +53,10 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
     setDraft(current => ({ ...current, [field]: value }));
   }
   function persist(next: BusinessPlan[]): boolean {
+    if (storageCorrupt) {
+      setNotice("أوقفنا الحفظ والحذف لأن بيانات التخزين السابقة غير صالحة. استعد نسخة البيانات أو افحصها قبل أي كتابة جديدة.");
+      return false;
+    }
     try {
       const stored = writeJson(window.localStorage, storageKey, next);
       if (stored) setPlans(next);
@@ -61,6 +66,10 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
     }
   }
   function save() {
+    if (storageCorrupt) {
+      setNotice("لم نحفظ الخطة حتى لا نستبدل بيانات سابقة قد تكون قابلة للاسترداد. احتفظ بمحتوى النموذج وانسخه خارج الصفحة قبل المتابعة.");
+      return;
+    }
     if (!draft.name.trim() || !draft.purpose.trim() || !draft.ownerRole.trim()) {
       setNotice("أدخل اسم الخطة والغرض منها والدور المسؤول قبل الحفظ.");
       return;
