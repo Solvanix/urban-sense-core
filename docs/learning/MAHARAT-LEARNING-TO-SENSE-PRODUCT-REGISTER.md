@@ -514,3 +514,36 @@ The course material includes a market-size projection and named platform case-st
 The course's SMART targets (e.g. registration growth, leads and satisfaction examples) are instructional examples, not SENSE targets or achieved campaign results. Set targets only after a baseline and owner are defined.
 
 - 2026-12-22: Completed C4 M4; dashboard 66%; recorded campaign planning, segmentation, measurement and creative-to-product links.
+
+## 18. Monetization-model flashback — audience-to-revenue engine — 2026-12-22
+
+A user-shared example proposed stacking digital products, sponsorships, affiliate commissions and subscriptions over one engaged audience. The stated $3,000/month is hypothetical arithmetic, not validated market data or an SENSE forecast.
+
+### Transferable principle
+SENSE should treat content and campaigns as audience acquisition and trust-building layers that connect to products, verified providers, transparent offers and measurable outcomes. Do not copy a generic motivation-page niche or assume follower counts produce revenue.
+
+### SENSE implementation mapping
+- Owned digital products: verified destination guides, route packs, interactive maps, learning kits, challenges and templates.
+- Referral/affiliate: partner-confirmed conversion and contracted commission; separate clicks, enquiries, quotes, confirmed bookings/orders, commission accrued and paid.
+- Sponsorship: destination campaigns, competitions, 3D maquette advertising and creator collaborations with clear disclosure.
+- Subscriptions: recurring value for consumers only where demonstrated; B2B tools/analytics/campaign services for providers.
+- Commerce/experiences: verified local products and provider-fulfilled experiences with separate order, payment, fulfilment, refund and settlement states.
+- Services: content production, campaign execution, 3D scene creation, event promotion and analytics with signed scope and delivery evidence.
+
+### Financial integrity
+Gross sales, refunds, taxes, fees, partner payouts, production costs and net contribution must be distinct. Forecast, target, pipeline, contracted revenue, collected cash and realized contribution must not be conflated. The sample calculation ($1,500 + $800 + $400 + $300) must never be used as actual revenue, market evidence or a SENSE target without validated assumptions.
+
+### Maharat flashback
+- C2 supports segmentation, product/service design, pricing, channels, supplier/customer relationships and SME financial management.
+- C1 supports destination positioning, governance, stakeholder coordination, KPIs and sustainable promotion.
+- C3 supports visitor journey, experience packaging and fulfilment contingencies; full course SCORM remains blocked in the browser environment.
+- C4 supports event sponsorship, stakeholder value chain, campaigns and event-linked commerce.
+
+### GitHub tracking
+- #77 — SENSE audience-to-revenue engine with evidence-led stacked monetization.
+- #74 — campaigns, competitions, initiatives and explainable recommendation ranking.
+- #76 — event planning, registration, operations and 3D venue overlays.
+- #71 — 3D destination maquettes and regional miniature-map advertising.
+- #72 — multimodal journeys and disruption recovery.
+
+- 2026-12-22: Added this flashback and linked the model to issue #77. No revenue or market size is claimed.
