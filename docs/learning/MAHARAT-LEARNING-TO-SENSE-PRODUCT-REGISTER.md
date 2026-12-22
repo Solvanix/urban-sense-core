@@ -1,7 +1,7 @@
 # Maharat Learning-to-Product Register for SENSE
 
-**Status:** Working product-discovery document  
-**Last reconciled:** 2026-12-22  
+**Status:** Working product-discovery document
+**Last reconciled:** 2026-12-22
 **Source:** Learner notes and observed Maharat course content in this workstream. This is not a certificate, course-completion record, or legal compliance opinion.
 
 ## 1. Why this document exists
