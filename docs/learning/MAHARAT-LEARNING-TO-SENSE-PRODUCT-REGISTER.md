@@ -319,3 +319,54 @@ The M4 lesson was opened and its overview/learning objectives were inspected. It
 The documentation update for M2 was committed as 8032e0306e48ffdcac7f31366147a0fd83e4b0e9. GitHub Repository Baseline workflow completed successfully for that commit (run 51159356641). This confirms the documentation commit's baseline workflow, not application feature implementation.
 
 - 2026-12-22: Completed C1 M3 after five SCORM sections and two objective knowledge checks; dashboard advanced 40% → 60%; inspected M4 without marking complete.
+
+## 14. C1 M4 completion and C3 M1 SCORM access blocker — 2026-12-22
+
+### C1 M4 — Building Blocks of Country Strategy
+
+- All six Articulate Rise SCORM sections were inspected, including flashcards, accordions, process blocks and tab panels.
+- No formal knowledge checks/quizzes were present in this module.
+- Lesson-level Mark Complete was clicked after review; the control changed to Mark Incomplete, confirming the lesson-level state.
+- The subsequent live dashboard reconciliation confirmed C1 at **80% (4/5 steps)**: M1–M4 complete; only the Course Feedback Survey remains unsubmitted. C1 remains In Progress; the course-level final completion control was not used.
+- Account dashboard showed 0 completed courses and 0 certificates. No certificate or course completion is claimed.
+
+### C1 M4 learning-to-product translation
+
+1. **Destination strategy and governance:** SENSE destination workspaces should model strategy goals, policy actions, stakeholder roles, decision rights, accountability, transparency, responsiveness and review cycles. Governance indicators are decision-support references, not a score that SENSE should claim to certify.
+2. **Asset inventory and competitor context:** build a verified inventory for natural assets, cultural heritage, hospitality/communities, recreation, gastronomy/events and infrastructure. Each asset needs source, owner, review date, status and permitted use. Benchmark only comparable, sourced data.
+3. **Incentive travel / corporate groups:** treat corporate incentive travel as a distinct B2B product line with group profiles, goals, tailored itineraries, supplier coordination, on-site support, safety, budget control and ROI evidence. Keep quotes, confirmed supplier bookings and realized revenue separate.
+4. **Destination KPIs and reporting:** configurable dashboards for trends, visitor flows, competitor context, goals and projections. Every KPI must expose definition, source, time period, data quality and owner; forecasts must be labelled as forecasts.
+5. **Marketing and brand awareness:** connect market segmentation, brand positioning, campaign calendar, workshops, publicity and digital/print assets. Track reach, engagement, enquiries, confirmed conversions and revenue as separate events.
+6. **Destination management / DMO evolution:** expand beyond promotion into coordination of visitor experience, local business participation, sustainability, infrastructure, safety and data-informed decisions.
+7. **Risk and resilience:** use a destination risk register covering environmental, economic, social, infrastructure, political/regulatory, marketing/competition, technology/cybersecurity and health/safety risks. Include owner, likelihood/impact, mitigation, trigger, escalation and last review. Do not expose sensitive security details publicly.
+8. **Digital transformation:** treat smart-destination technology, IoT, analytics and platform integrations as optional components behind clear privacy, security, accessibility, offline and vendor-lock-in reviews.
+9. **Training and implementation:** connect strategy KPIs and operational playbooks to SENSE Skills & Expert Network, with competency evidence separate from certificates and licenses.
+
+### C3 — Experiential Tourism Tour Operations: M1 inspection
+
+- Dashboard: 0% (0/6 steps) before this lesson; opening M1 changed its lesson state to In Progress, but no completion action was taken.
+- M1 title: Introduction to Tourism Industry: Tourism Fundamentals.
+- Visible overview covers tourism fundamentals/types, tourism products and services, current trends, market segmentation, consumer behaviour, marketing strategies, sustainable travel, new technologies and generational motivations.
+- Four visible learning objectives cover tourism fundamentals/types; impacts, trends and tourism products/services; segmentation, marketing and market-analysis tools; brand promotion and generational behaviour.
+- The actual learning package is embedded Articulate Rise SCORM through the Uncanny LearnDash SCORM driver. The driver shell loaded but the embedded content rendered as a blank/white page in the browser automation environment. Therefore, no substantive SCORM content, activities or knowledge checks could be inspected or completed.
+- C3 M1 remains not completed. The lesson was left unchanged apart from the platform's automatic In Progress state on opening. No Mark Complete action was used.
+- Any mapping from the visible overview is preliminary only; it is not treated as a verified summary of the unseen lesson.
+
+### SENSE technical/product implications from the C3 M1 blocker
+
+- If SENSE Skills/Learning ever imports SCORM packages, add compatibility tests for Articulate Rise, SCORM API discovery, iframe execution, runtime initialization, suspend_data, completion/success status and cross-origin constraints.
+- Keep SCORM runtime completion separate from LMS lesson completion, as already observed in C1 M1/M2/M3/M4.
+- Provide an evidence ledger that distinguishes lesson opened, SCORM launched, section viewed, interaction attempted, quiz submitted/result, SCORM completion and LMS completion.
+- Provide a graceful diagnostic state when an embedded learning package is blank: report package launch failure without marking the learner complete or losing prior progress.
+- This is a SENSE product requirement discovery item; do not attempt to bypass or modify Maharat's SCORM package or LMS.
+
+### Current live learning state after reconciliation
+
+| Course | Dashboard | Detail |
+|---|---|---|
+| C1 | 80% (4/5) | M1–M4 complete; feedback survey pending; course remains In Progress; 0 certificates. |
+| C2 | 83% (5/6) | M1–M5 complete; feedback survey pending. |
+| C3 | 0% (0/6) | M1 opened/In Progress but SCORM content blank; no completion claimed. |
+| C4 | 0% (0/6) | Not started in latest verified dashboard. |
+
+- 2026-12-22: Completed C1 M4, confirmed 80% (4/5) by a subsequent dashboard read, inspected C3 M1 and documented the SCORM rendering blocker without marking it complete.
