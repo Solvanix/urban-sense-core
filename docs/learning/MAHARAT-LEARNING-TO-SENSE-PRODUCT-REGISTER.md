@@ -24,7 +24,7 @@ Do not describe the learner as being “stuck in C2” unless the live Maharat d
 
 | Course | Latest known state | What is evidenced | What remains unverified |
 |---|---|---|---|
-| C1 — Government Tourism Strategies & Policies | In progress / status needs live recheck | M1 was shown as 100% in one detailed view; M2 and M3 content was read and documented. M2 topics include AI in tourism, personalization, ML/NLP/computer vision, dynamic pricing, privacy, bias and ethics. M3 topics include experiential and alternative tourism, workforce challenges, innovation, VR/AR, smart maps, sustainability and ESG. | Whether M1–M3 are recorded complete in the course dashboard; M4 content and activities; assessment outcomes; final course completion. |
+| C1 — Government Tourism Strategies & Policies | 20% on live dashboard after M1 sync (2026-12-22) | M1 SCORM reported 100% across 8 sections; lesson-level `Mark Complete` was then clicked and LearnDash confirmed M1 complete (1 of 4 lessons, 20%). Earlier M2/M3 content notes remain learning evidence, not platform completion evidence. | M2–M4 platform completion, remaining activities, feedback survey and final course completion. |
 | C2 — Tourism SME Management | Latest known progress: 83% | M1–M5 were reported as completed in the course learning flow. | Course Feedback Survey submission and whether the platform currently records 83% or a changed state. |
 | C3 — Experiential Tourism Tour Operations | Not started in the last verified inventory | Course identified in the four-course pathway. | All modules, activities, assessments and completion state. |
 | C4 — Events Planning & Design | Not started in the last verified inventory | Course identified in the four-course pathway. | All modules, activities, assessments and completion state. |
@@ -183,6 +183,22 @@ Never infer one field from another. A viewed SCORM screen is not proof of a subm
 4. Work through C3, then C4, preserving assessment and completion evidence separately.
 5. After each module, add only evidence-backed product requirements to this register and create implementation issues.
 
-## 8. Change log
+## 8. Live platform reconciliation — 2026-12-22
 
-- 2026-12-22: Initial consolidation of the verified course notes available in this workstream and translation into SENSE product hypotheses, guardrails and backlog. No claim is made that any pending Maharat assessment or survey was submitted.
+The learner profile `ali_khatip` (`eng.ali.khateb@gmail.com`) was inspected in the live Maharat Tourism E-Learning Hub on 2026-12-22.
+
+| Course | Live platform state | Verified detail | Pending |
+|---|---|---|---|
+| C1 — Government Tourism Strategies & Policies | 20% (1/4 lessons) after lesson sync | M1 SCORM showed 100% across 8 sections. The lesson wrapper initially remained `In Progress`; clicking its lesson-level `Mark Complete` synchronized M1 and the dashboard then showed 20%. | M2–M4, any remaining objective activities, course feedback. |
+| C2 — Tourism SME Management | 83% (5/6 steps) | M1–M5 marked complete; no separate unfinished knowledge checks were found inside those lessons. | Course Feedback Survey is blank and unsubmitted. It contains demographic fields, NPS/self-rating and open text; do not invent or auto-submit personal responses. |
+| C3 — Experiential Tourism Tour Operations | 0% (0/6 steps) | Course modules identified: M1–M5 plus feedback. | All learning and platform progress. |
+| C4 — Events Planning & Design | 0% (0/6 steps) | Course modules identified: M1–M5 plus feedback. | All learning and platform progress. |
+
+**LMS synchronization finding:** SCORM completion and LearnDash lesson completion are separate states in this observed setup. A learner can complete all SCORM sections while the course dashboard remains unchanged until the lesson-level completion action is recorded. SENSE learning/progress records should therefore preserve source-specific states and timestamps rather than collapsing them into one percentage. This is an observed workflow finding, not a claim that SENSE should integrate with or modify Maharat.
+
+No feedback survey was submitted, no personal demographic or self-rating answers were fabricated, and no course-level final completion control was used.
+
+## 9. Change log
+
+- 2026-12-22: Initial consolidation of the verified course notes available in this workstream and translation into SENSE product hypotheses, guardrails and backlog.
+- 2026-12-22: Reconciled live C1–C4 dashboard states; recorded C1 M1 SCORM/LearnDash synchronization discrepancy and the confirmed M1 lesson completion; confirmed C2's remaining blank feedback survey. No pending survey was submitted.
