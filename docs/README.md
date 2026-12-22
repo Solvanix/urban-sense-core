@@ -38,6 +38,10 @@
 - [`shared/ACCESSIBILITY-BASELINE.md`](shared/ACCESSIBILITY-BASELINE.md)
 - [`decision-records/`](decision-records/): قرارات المصدر، الاختبارات، وحدود التطبيقات.
 
+### التعلم وتحويله إلى منتجات
+
+- [`learning/MAHARAT-LEARNING-TO-SENSE-PRODUCT-REGISTER.md`](learning/MAHARAT-LEARNING-TO-SENSE-PRODUCT-REGISTER.md): سجل يفصل حالة الدورات والأنشطة والتقييمات عن تحويل الدروس إلى متطلبات ومنتجات SENSE.
+
 ### SENSE Experience
 
 توجد وثائق الجاهزية وبيانات الخدمة والمراجعين ودعوة المزودين في [`sense-experience/`](sense-experience/). وهي تشرح بوضوح لماذا تبقى الخدمة مقفلة أمام البيانات الحقيقية إلى أن تتحقق بوابات التشغيل المستقل.
