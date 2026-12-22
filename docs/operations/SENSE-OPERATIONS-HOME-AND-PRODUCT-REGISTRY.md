@@ -33,7 +33,7 @@ No repository transfer, fork, rename, archive, deletion, visibility change, or p
 
 ## 2B. Access inventory caveat
 
-The signed-in GitHub connector currently distinguishes 15 repositories owned by `Solvanix`, 3 additional repositories available through collaborator affiliation under `PIZZAHOT-PS`, and 9 repositories visible through organization membership. Some organization repositories may overlap across affiliation lists. Therefore, do not add affiliation counts together as unique repositories. A prior TinyFish snapshot reported 24 unique repositories across the personal account and organizations; this count needs a deduplicated repository-ID reconciliation before being treated as final. Several repositories returned empty-content or 404 results; that does not prove they are deleted or unowned.
+The current GitHub API listing confirms **15 repositories owned by `Solvanix`: 4 public and 11 private**. A separate connector view also shows 3 repositories available through collaborator affiliation under `PIZZAHOT-PS`, and a prior TinyFish snapshot showed 9 repositories across organization memberships. These access lists can overlap and are not additive unique counts; reconcile by immutable repository ID before publishing a cross-account total. Exact-name lookups of historical STEAM repositories may return 404 without proving deletion or absence from another account.
 
 
 ## 2C. Idea preservation and traceability
