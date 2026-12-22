@@ -1,0 +1,188 @@
+# Maharat Learning-to-Product Register for SENSE
+
+**Status:** Working product-discovery document  
+**Last reconciled:** 2026-12-22  
+**Source:** Learner notes and observed Maharat course content in this workstream. This is not a certificate, course-completion record, or legal compliance opinion.
+
+## 1. Why this document exists
+
+Maharat learning must produce two outputs in parallel:
+
+1. A truthful learner progress record that distinguishes reading, in-course activity, submitted assessment, and platform-recorded completion.
+2. Product decisions and implementation work for SENSE, rather than a collection of course summaries.
+
+The four specialist courses are treated as four learning streams, not as one course:
+
+- C1 — Government Tourism Strategies & Policies
+- C2 — Manage Your Small to Medium Business in the Tourism Industry
+- C3 — Experiential Tourism Tour Operations
+- C4 — Events Planning & Design
+
+Do not describe the learner as being “stuck in C2” unless the live Maharat dashboard confirms that. The latest available record says C2 was at 83% with its Course Feedback Survey remaining; subsequent detailed content capture was from C1 M2 and M3. These are different course records.
+
+## 2. Progress ledger — evidence, not assumptions
+
+| Course | Latest known state | What is evidenced | What remains unverified |
+|---|---|---|---|
+| C1 — Government Tourism Strategies & Policies | In progress / status needs live recheck | M1 was shown as 100% in one detailed view; M2 and M3 content was read and documented. M2 topics include AI in tourism, personalization, ML/NLP/computer vision, dynamic pricing, privacy, bias and ethics. M3 topics include experiential and alternative tourism, workforce challenges, innovation, VR/AR, smart maps, sustainability and ESG. | Whether M1–M3 are recorded complete in the course dashboard; M4 content and activities; assessment outcomes; final course completion. |
+| C2 — Tourism SME Management | Latest known progress: 83% | M1–M5 were reported as completed in the course learning flow. | Course Feedback Survey submission and whether the platform currently records 83% or a changed state. |
+| C3 — Experiential Tourism Tour Operations | Not started in the last verified inventory | Course identified in the four-course pathway. | All modules, activities, assessments and completion state. |
+| C4 — Events Planning & Design | Not started in the last verified inventory | Course identified in the four-course pathway. | All modules, activities, assessments and completion state. |
+
+### Mandatory status vocabulary
+
+Record each module using separate fields:
+
+- `content_viewed`: the material was opened/read.
+- `learning_activity_attempted`: an in-course exercise was attempted.
+- `assessment_submitted`: an assessment answer was actually submitted.
+- `assessment_result`: result shown by Maharat, if any.
+- `platform_completion`: completion status shown in the Maharat dashboard.
+- `feedback_submitted`: survey/feedback form was submitted.
+
+Never infer one field from another. A viewed SCORM screen is not proof of a submitted assessment; a submitted activity is not proof of platform completion.
+
+## 3. Learning-to-product translation
+
+### A. SENSE AI Tourism Agent
+
+**Learning signal:** AI can support discovery, multilingual interaction, recommendations, itinerary assistance, sentiment analysis and operational forecasting. AI also creates risks involving bias, privacy, transparency, accessibility and incorrect information.
+
+**Product hypothesis:** An AI travel assistant that turns visitor intent into a practical, accessible itinerary and a set of verifiable next actions.
+
+**MVP capabilities:**
+- Ask about interests, time, group composition, mobility/access needs, language and budget without forcing unnecessary personal data.
+- Recommend only catalogued places, services and routes with source, freshness and confidence metadata.
+- Produce a day plan with travel sequence, estimated duration ranges and accessible alternatives.
+- Clearly distinguish confirmed booking availability from an enquiry or unverified suggestion.
+- Offer human handoff to SENSE staff or an independently contracted partner.
+- Explain why a recommendation was made and allow the visitor to correct it.
+
+**Acceptance criteria:**
+- No fabricated opening hours, prices, availability, accessibility claims or booking confirmations.
+- Keyboard and screen-reader usable flows; visible focus; adequate contrast; scalable text; reduced-motion support.
+- Arabic RTL and English LTR layouts, tested on mobile and desktop.
+- AI output has a safe fallback to curated content and human support.
+- No sensitive traveller information in logs, analytics or test fixtures.
+
+### B. SENSE Experience & Smart Destination
+
+**Learning signal:** Destination strategy, experiential tourism, stakeholder collaboration, maps, interpretation, cultural context and visitor-flow management.
+
+**Product hypothesis:** A destination operating layer that connects places, stories, services, routes, visitor tasks and measurable outcomes.
+
+**MVP capabilities:**
+- Curated place and experience records with provenance and review dates.
+- Interactive route builder and location pages.
+- Story, interpretation and learning-task formats.
+- Visitor feedback and issue reporting with moderation.
+- Destination dashboard showing only metrics supported by collected data.
+- Partner/provider profiles with claims, evidence, review status and explicit service boundaries.
+
+**Acceptance criteria:**
+- A place cannot be published as verified without a source and review state.
+- Routes expose distance/duration as estimates unless measured and validated.
+- Accessibility information is structured by feature (step-free access, surface, seating, toilets, sensory conditions, assistance), not a single unsupported “accessible” label.
+- Visitors can complete the core journey without a mouse and on narrow screens.
+
+### C. SENSE Tourism Operations
+
+**Learning signal:** Small-business management, service design, customer communication, operations and the distinction between a tourism office, a tour operator and external suppliers.
+
+**Product hypothesis:** Internal operating software for SENSE's own tourism office/company workflows, with a controlled partner network.
+
+**MVP workflow:**
+1. Enquiry received.
+2. Customer requirements and constraints captured.
+3. Draft itinerary and supplier requests prepared.
+4. Quote versioned and reviewed.
+5. Customer acceptance recorded.
+6. Booking/payment/contract handled only where the relevant legal, commercial and provider prerequisites exist.
+7. Delivery checklist and incident/escalation record.
+8. Post-trip feedback and service-quality review.
+
+**Important boundaries:**
+- An enquiry is not a booking; a quote is not revenue.
+- Do not claim SENSE is licensed, accredited, an IATA agency, or authorized to issue tickets unless documentary evidence is recorded.
+- External booking systems and suppliers remain sources of their own inventory, pricing and confirmation.
+- The SENSE office/company and independent partners require separate legal identity, contracts, financial records, permissions and data scopes.
+
+### D. SENSE Skills & Expert Network
+
+**Learning signal:** Workforce shortages, communication, languages, professional development, role-specific competencies and practical experience.
+
+**Product hypothesis:** A skills-to-opportunity layer that maps demonstrated competencies to tourism tasks, mentorship, consultancy and work opportunities.
+
+**MVP capabilities:**
+- Role profiles with competency frameworks and evidence.
+- Learning records separated from certificates, licenses and professional authorizations.
+- Portfolio of practical work and verified experience.
+- Expert directory with service scope, availability and location/remote options.
+- Matching to assignments, mentoring or consultancy requests.
+- Clear disclosure of whether a credential is self-declared, issuer-verified or legally required.
+
+**Acceptance criteria:**
+- A course certificate never automatically grants a professional license or legal authority.
+- Provider and expert claims are reviewable and appealable.
+- Accessible profile and application workflows.
+- Fair matching rules with explainable criteria and human review.
+
+### E. SENSE Sustainable & Inclusive Tourism
+
+**Learning signal:** ESG, environmental/social/economic sustainability, responsible tourism, climate impact, community benefit and inclusive access.
+
+**Product hypothesis:** A practical measurement and improvement toolkit for destinations and tourism providers.
+
+**MVP capabilities:**
+- Structured sustainability practices with evidence and date.
+- Visitor and provider feedback on local benefit and impacts.
+- Waste, transport and resource indicators only where data is actually collected.
+- Inclusive-access checklist with evidence and remediation tasks.
+- Improvement plan with owner, due date and completion evidence.
+
+**Acceptance criteria:**
+- No estimated CO2 reduction or impact claim without a disclosed method, assumptions and input data.
+- ESG labels are not presented as certifications unless issued by a recognized scheme.
+- Accessibility statements distinguish verified facts, unknowns and user-reported observations.
+
+## 4. Product architecture decisions
+
+1. Keep SENSE Commerce (general store/catalogue and product orders) separate from travel enquiries, itineraries and bookings.
+2. Keep the public destination experience separate from internal tourism operations.
+3. Use shared identity and service contracts where appropriate, but enforce organization/tenant boundaries server-side.
+4. Partners remain independent entities. Their permissions, claims, service areas, contracts and financial arrangements must be explicit.
+5. Treat Amadeus, IATA, payment providers, maps and other external systems as potential integrations, not capabilities SENSE already owns.
+6. Do not store passport, payment-card or unnecessary sensitive traveller data in prototypes, fixtures or analytics.
+7. Build mobile-first and desktop-responsive, Arabic RTL and English LTR, with accessibility acceptance tests from the first release.
+
+## 5. Proposed implementation backlog
+
+| Priority | Work item | Proposed location | Definition of done |
+|---|---|---|---|
+| P0 | Course and module evidence ledger | `docs/learning/` | Every course/module has separate viewed/activity/assessment/platform status and evidence date. |
+| P0 | Accessible tourism data model | `apps/sense-experience/` | Structured access features, evidence, unknown state and review date; no binary unsupported claims. |
+| P0 | AI itinerary safety contract | `apps/sense-experience/` | Grounded catalog-only recommendations, source freshness, human handoff and no fake availability. |
+| P1 | Skills and expert profile specification | New SENSE Skills domain docs | Competencies, evidence levels, credentials vs licenses, matching and review rules. |
+| P1 | Tourism operations workflow | `apps/sense-experience/` | Enquiry/quote/acceptance/delivery states separated; no implied booking or revenue. |
+| P1 | Sustainability evidence register | Destination/provider domain | Every metric has method, source, owner, date and confidence. |
+| P2 | Events planning module | To be refined after C4 | Event brief, venue, accessibility, suppliers, risk plan, schedule and post-event evaluation. |
+
+## 6. Open questions — do not silently decide
+
+- Which legal requirements apply to SENSE's own tourism office and/or tourism company in Palestine? Await authoritative written clarification; do not infer from course material.
+- Which roles require a license, which require a certificate, and which only require demonstrated competence?
+- Which external booking, ticketing, payment and inventory integrations are commercially and legally available?
+- What accessibility data can be verified on the ground, and who is accountable for keeping it current?
+- Which sustainability indicators can be measured with available data and budget?
+
+## 7. Next learning actions
+
+1. Reconcile the live Maharat dashboard for C1–C4.
+2. Finish C1 M4 and any remaining in-course activities.
+3. Confirm C2's current state and submit its feedback only after checking the generated feedback text.
+4. Work through C3, then C4, preserving assessment and completion evidence separately.
+5. After each module, add only evidence-backed product requirements to this register and create implementation issues.
+
+## 8. Change log
+
+- 2026-12-22: Initial consolidation of the verified course notes available in this workstream and translation into SENSE product hypotheses, guardrails and backlog. No claim is made that any pending Maharat assessment or survey was submitted.
