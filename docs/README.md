@@ -38,6 +38,11 @@
 - [`shared/ACCESSIBILITY-BASELINE.md`](shared/ACCESSIBILITY-BASELINE.md)
 - [`decision-records/`](decision-records/): قرارات المصدر، الاختبارات، وحدود التطبيقات.
 
+### السياحة والأعمال والشراكات
+
+- [نموذج أعمال وتشغيل SENSE السياحي وشبكة الشركاء](sense-experience/SENSE-TOURISM-BUSINESS-AND-PARTNER-OPERATING-MODEL.md): يحدد المكتب السياحي والشركة السياحية والمنتجات الرقمية وشبكة التعاون، مع الفصل بين المسؤوليات القانونية والبيانات.
+- [جاهزية تنفيذ منظومة السياحة](sense-experience/SENSE-TOURISM-IMPLEMENTATION-READINESS.md): يميز القدرات الموجودة فعليًا عن المقترحات والفجوات وخطوات التنفيذ التالية.
+
 ### SENSE Experience
 
 توجد وثائق الجاهزية وبيانات الخدمة والمراجعين ودعوة المزودين في [`sense-experience/`](sense-experience/). وهي تشرح بوضوح لماذا تبقى الخدمة مقفلة أمام البيانات الحقيقية إلى أن تتحقق بوابات التشغيل المستقل.
