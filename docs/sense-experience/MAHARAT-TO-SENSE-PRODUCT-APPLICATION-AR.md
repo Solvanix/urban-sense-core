@@ -176,7 +176,61 @@
 3. اختبار تجربة صغيرة مغلقة وقياس المنفعة والتكلفة والسلامة.
 4. دراسة تكامل الخرائط والحجز والتجارة كلٌّ بقرار مستقل.
 
-## 10. عناصر معلقة مرتبطة بالتعلم
+## 10. حالة الدورات في Maharat — تحقق 22 ديسمبر 2026
+
+أظهر فحص لوحة المتعلم أن الدورات الأربع كلها مسجلة بالفعل ومتاحة للحساب؛ لم تكن هناك حاجة إلى تسجيل جديد، ولم تُرسل أي إجابات أو استبيانات أو اختبارات.
+
+| الدورة | حالة التسجيل | التقدم وقت الفحص | الخطوات المتبقية |
+|---|---|---:|---|
+| C1 — Government Tourism Strategies & Policies | مسجلة ومتاحة | 0% (0/5) | 4 وحدات + استبيان التغذية الراجعة |
+| C2 — Manage Your Small to Medium Business in the Tourism Industry | مسجلة ومتاحة | 83% | استبيان التغذية الراجعة فقط؛ الوحدات الخمس مكتملة |
+| C3 — Experiential Tourism Tour Operations | مسجلة ومتاحة | 0% (0/6) | 5 وحدات + استبيان التغذية الراجعة |
+| C4 — Events Planning & Design | مسجلة ومتاحة | 0% (0/6) | 5 وحدات + استبيان التغذية الراجعة |
+
+### عناوين الوحدات التي ظهرت في لوحة Maharat
+
+**C1 — السياسات والاستراتيجيات السياحية الحكومية**
+1. Introduction to Tourism Industry: Tourism Fundamentals
+2. AI in tourism: Transforming Experience
+3. New Trends in Tourism Industry
+4. Building Blocks of Country Strategy
+
+**C2 — إدارة الأعمال الصغيرة والمتوسطة في السياحة**
+1. Introduction to Tourism Industry: Tourism Fundamentals
+2. AI in tourism: Transforming Experience
+3. Product Design and Management
+4. Tourism Marketing
+5. Business Management
+
+**C3 — تشغيل الرحلات السياحية التجريبية**
+1. Introduction to Tourism Industry: Tourism Fundamentals
+2. AI in tourism: Transforming Experience
+3. Fundamentals of Experiential Tourism
+4. Experiences Design and Management
+5. Experiential Tourism Marketing
+
+**C4 — تخطيط وتصميم الفعاليات**
+1. Introduction to Tourism Industry: Tourism Fundamentals
+2. AI in tourism: Transforming Experience
+3. Fundamentals of Events in the Tourism Industry
+4. Events Marketing
+5. Events Operations and Management
+
+> عناوين الوحدات وحالة التسجيل والتقدم مستخرجة من لوحة الحساب. لم نراجع بعد المحتوى التفصيلي لكل وحدة في C1 وC3 وC4؛ لذلك لا نستنتج أهدافها التفصيلية من العناوين وحدها.
+
+### ما تبقى من التعلم
+
+- C2: استكمال الاستبيان بقرار ومشاركة المتعلم، ثم التحقق من تحديث النسبة والشهادة.
+- C1 وC3 وC4: دراسة الوحدات التعليمية الخمس/الأربع لكل دورة بالترتيب، ثم إكمال استبيان كل دورة.
+- لا توجد أي إجابات تعليمية أو استبيانات تم إرسالها نيابة عن المتعلم.
+
+## 11. عناصر معلقة مرتبطة بالتعلم
+
+- استخراج المحتوى التفصيلي لوحدات C1 وC3 وC4، وتحويله إلى متطلبات قابلة للتطبيق بدل الاعتماد على عناوين الوحدات فقط.
+- C2: أظهر الحساب خمس وحدات مكتملة من خمس، مع استبيان تغذية راجعة متبقٍ وفق لوحة Maharat وقت الفحص. لم يُرسل الاستبيان.
+- لا توجد اختبارات أو تقييمات تعليمية تم إرسالها نيابة عن المتعلم.
+
+## 12. المراجع الداخلية
 
 - C2: أظهر الحساب خمس وحدات مكتملة من خمس، مع استبيان تغذية راجعة متبقٍ وفق لوحة Maharat وقت الفحص. لم يُرسل الاستبيان.
 - C1 وC3 وC4: لم تُثبت حالة التسجيل أو محتويات الدروس في هذا التدقيق؛ لا ننسب إليها مخرجات تعليمية حتى نعاود التحقق.
