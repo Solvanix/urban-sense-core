@@ -80,7 +80,7 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
       setDraft(empty); setEditing(false);
       setNotice("حُفظت الخطة محلياً على هذا الجهاز فقط. لم تُرسل إلى خادم أو جهة تمويل.");
     } else {
-      setNotice("تعذر الحفظ في تخزين المتصفح؛ أبقينا بياناتك في النموذج ولم نفرغه. انسخ محتوى الخطة أو جرّب التصدير بعد استعادة التخزين.");
+      setNotice("تعذر الحفظ في تخزين المتصفح؛ أبقينا بياناتك في النموذج ولم نفرغه. انسخ محتوى الخطة خارج الصفحة قبل مغادرتها؛ التصدير معطل لأن القائمة المقروءة لا تحتوي البيانات التالفة.");
     }
   }
   function edit(plan: BusinessPlan) { setDraft(plan); setEditing(true); setNotice("تعديل الخطة المختارة."); }
@@ -91,6 +91,10 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
       : "تعذر تحديث التخزين؛ أبقينا الخطة في القائمة ولم نعتبرها محذوفة.");
   }
   function exportData() {
+    if (storageCorrupt) {
+      setNotice("التصدير متوقف لأن القائمة المعروضة فارغة نتيجة تعذر قراءة البيانات الأصلية؛ لن ننشئ نسخة احتياطية مضللة.");
+      return;
+    }
     const blob = new Blob([JSON.stringify({ schemaVersion: 1, scope: "SENSE internal planning", exportedAt: new Date().toISOString(), plans }, null, 2)], { type: "application/json;charset=utf-8" });
     const url = URL.createObjectURL(blob); const anchor = document.createElement("a");
     anchor.href = url; anchor.download = "sense-business-management-plans.json"; anchor.click(); URL.revokeObjectURL(url);
@@ -149,7 +153,7 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
       <div className="biz-note"><b>حدود النسخة:</b> أداة تخطيط محلية فقط. لا تمثل نظاماً محاسبياً، ولا طلب تمويل، ولا عقداً، ولا تكاملاً حياً. افصل المنحة عن الإيراد، والتمويل المطلوب أو الموافق عليه عن المبلغ المستلم فعلياً. لا تدخل بيانات شخصية أو أسراراً أو بيانات مصرفية.</div>
       <div className="biz-actions">
         <button className="primary" onClick={() => { setDraft(empty); setEditing(false); setNotice("بدأت خطة جديدة."); }}>+ خطة جديدة</button>
-        <button onClick={exportData}>تصدير الخطط JSON</button>
+        <button onClick={exportData} disabled={storageCorrupt} title={storageCorrupt ? "التصدير متوقف لحماية البيانات غير المقروءة" : undefined}>تصدير الخطط JSON</button>
       </div>
       <section className="biz-panel">
         <h2>{editing ? "تعديل خطة العمل" : "تعريف الخطة"}</h2>
