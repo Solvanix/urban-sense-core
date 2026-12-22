@@ -161,7 +161,7 @@ export function ProviderOnboardingApp({ initialScreen = "invite" }: { initialScr
       ) : (
         <>
           <section className="notice" role="note">
-            <strong>معاينة للنواة:</strong> لا يوجد نشر عام أو حجز أو دفع في هذه المرحلة. تُحفظ مسودة الملف على جهازك، أما طلب الاهتمام فلا يرسل إلا إلى الخدمة المستقلة بعد تفعيلها.
+            <strong>معاينة للنواة:</strong> لا يوجد نشر عام أو حجز أو دفع في هذه المرحلة. زر الحفظ هنا يحفظ المسودة على هذا الجهاز فقط، ولا يرسلها للمراجعة. تسجيل الاهتمام وإرساله إلى الخدمة المستقلة خطوة منفصلة.
           </section>
         <div className="workspace">
           <section className="form-panel">
@@ -185,7 +185,7 @@ export function ProviderOnboardingApp({ initialScreen = "invite" }: { initialScr
                 {step < steps.length - 1 ? (
                   <button className="primary" disabled={!canContinue} onClick={() => setStep(step + 1)}>حفظ ومتابعة</button>
                 ) : (
-                  <button className="primary" disabled={!draft.publicListing} onClick={saveDraft}>{saved ? "حُفظت المسودة" : "حفظ للمراجعة"}</button>
+                  <button className="primary" onClick={saveDraft}>{saved ? "حُفظت المسودة على هذا الجهاز" : "حفظ المسودة على هذا الجهاز"}</button>
                 )}
               </div>
             </div>
