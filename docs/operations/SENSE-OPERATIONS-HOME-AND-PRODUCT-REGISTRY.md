@@ -35,6 +35,22 @@ No repository transfer, fork, rename, archive, deletion, visibility change, or p
 
 The signed-in GitHub connector currently distinguishes 15 repositories owned by `Solvanix`, 3 additional repositories available through collaborator affiliation under `PIZZAHOT-PS`, and 9 repositories visible through organization membership. Some organization repositories may overlap across affiliation lists. Therefore, do not add affiliation counts together as unique repositories. A prior TinyFish snapshot reported 24 unique repositories across the personal account and organizations; this count needs a deduplicated repository-ID reconciliation before being treated as final. Several repositories returned empty-content or 404 results; that does not prove they are deleted or unowned.
 
+
+## 2C. Idea preservation and traceability
+
+The portfolio includes ideas that may exist only in conversations, field notes, research, creative work or unfinished prototypes. They must not disappear when repositories are reorganised.
+
+- **Idea vault:** [SENSE Idea Vault — Initial Idea & Concept Register](../ideas/SENSE-IDEA-VAULT-REGISTER.md).
+- Every idea receives a stable ID independent of repository names and implementation choices.
+- Record its origin, problem, intended users, evolution, related ideas, related products, evidence, assumptions, unknowns, decisions and next validation step.
+- Link exact ChatGPT conversations, Project documents, repository paths, branches, commits, issues and PRs as they become accessible.
+- Keep ideas separate from implementation status. A paused or replaced codebase does not retire the underlying idea.
+- Preserve rejected directions and decision history; do not silently merge similar concepts.
+- Use explicit relationships such as `implements`, `specifies`, `prototype_of`, `variant_of`, `depends_on`, `integrates_with`, `inspired_by`, `supersedes` and `partnered_with`.
+- Keep the vault private by default. Abstract sensitive student, customer, partner and personal information; publish only reviewed and rights-cleared descriptions.
+- The initial register is a seed list, not a complete extraction. Full conversation recovery is pending the ChatGPT browser connection and a systematic review.
+
+
 ## 3. Product and repository register
 
 The following classification combines the signed-in GitHub inventory with the current repository README and known project discussions. “Evidence level” describes what has been inspected, not product maturity.
@@ -247,3 +263,8 @@ A status change must include evidence, date, reviewer and limitations. A PR bein
 - Which products should remain standalone, become archived references or be consolidated after a code-level comparison.
 
 No repository has been deleted, moved, renamed, merged or deployed as part of this proposal.
+
+
+## 12. Idea recovery
+
+See [SENSE Idea Vault](../ideas/SENSE-IDEA-VAULT-REGISTER.md). Conversation-level provenance and full idea extraction remain in progress.
