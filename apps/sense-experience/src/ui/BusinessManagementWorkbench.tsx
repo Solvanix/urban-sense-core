@@ -84,6 +84,13 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
     }
   }
   function edit(plan: BusinessPlan) { setDraft(plan); setEditing(true); setNotice("تعديل الخطة المختارة."); }
+  function discardDraft(action: "new" | "cancel") {
+    const hasContent = JSON.stringify(draft) !== JSON.stringify(empty);
+    if (hasContent && !window.confirm("لديك بيانات في النموذج لم تُحفظ. هل تريد التخلص منها؟ يمكنك إلغاء العملية والعودة إلى المسودة.")) return;
+    setDraft(empty);
+    setEditing(false);
+    setNotice(action === "new" ? "بدأت خطة جديدة." : "أُلغي التعديل وعاد النموذج إلى حالته الفارغة.");
+  }
   function remove(id: string) {
     const stored = persist(plans.filter(plan => plan.id !== id));
     setNotice(stored
@@ -152,7 +159,7 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
       <p className="biz-muted">مساحة عمل داخلية تساعد فريق SENSE على تحويل الحوكمة والرؤية والاستراتيجية والاستعانة بمصادر خارجية والتمويل والتخطيط المالي والتحول الرقمي إلى قرارات قابلة للتتبع.</p>
       <div className="biz-note"><b>حدود النسخة:</b> أداة تخطيط محلية فقط. لا تمثل نظاماً محاسبياً، ولا طلب تمويل، ولا عقداً، ولا تكاملاً حياً. افصل المنحة عن الإيراد، والتمويل المطلوب أو الموافق عليه عن المبلغ المستلم فعلياً. لا تدخل بيانات شخصية أو أسراراً أو بيانات مصرفية.</div>
       <div className="biz-actions">
-        <button className="primary" onClick={() => { setDraft(empty); setEditing(false); setNotice("بدأت خطة جديدة."); }}>+ خطة جديدة</button>
+        <button className="primary" onClick={() => discardDraft("new")}>+ خطة جديدة</button>
         <button onClick={exportData} disabled={storageCorrupt} title={storageCorrupt ? "التصدير متوقف لحماية البيانات غير المقروءة" : undefined}>تصدير الخطط JSON</button>
       </div>
       <section className="biz-panel">
@@ -233,7 +240,7 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
         <button onClick={addDigital}>+ إضافة عملية للتحول الرقمي</button>
         <label className="biz-field" style={{marginTop:14}}><span>ملاحظات التكامل والملكية ومصدر الحقيقة</span><textarea value={draft.integrationNotes} onChange={e => set("integrationNotes",e.target.value)} placeholder="من يملك البيانات؟ ما النظام المرجعي؟ ما الذي لا نربطه؟" /></label>
       </section>
-      <div className="biz-actions"><button className="primary" onClick={save}>حفظ الخطة محلياً</button><button onClick={() => { setDraft(empty); setEditing(false); }}>إلغاء التعديل</button></div>
+      <div className="biz-actions"><button className="primary" onClick={save}>حفظ الخطة محلياً</button><button onClick={() => discardDraft("cancel")}>إلغاء التعديل</button></div>
       <p className="biz-notice" role="status" aria-live="polite">{notice}</p>
       <section className="biz-panel">
         <h2>الخطط المحفوظة على هذا الجهاز</h2>
