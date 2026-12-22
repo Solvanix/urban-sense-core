@@ -1,0 +1,202 @@
+# SENSE Operations Home & Product Registry
+**Status:** Architecture proposal / initial inventory  
+**Inventory date:** 2026-12-23  
+**Source of truth:** This document is a navigational registry, not a claim that every listed repository is production-ready.
+
+## 1. Purpose
+
+Create one operational entry point for the SENSE ecosystem: a human-readable home that connects products, repositories, owners, evidence, deployment state, risks, and next actions.
+
+The Operations Home is an orchestration and governance layer. It does **not** merge independent applications, identities, databases, customer records, payment flows, or organization ownership into one codebase.
+
+## 2. Repository of record
+
+- **Governance / integration repository:** `Solvanix/urban-sense-core`
+- **Default branch:** `main` (read-only baseline; do not use for direct feature work).
+- **Working branch for this proposal:** `feat/sense-operations-home-registry-2026-12-23`
+- **Purpose:** hold cross-product architecture, product registry, integration contracts, shared standards, and links to product-specific repositories.
+
+Existing README states that this repository contains independent applications with separate identities, permissions, and data boundaries. Preserve that separation.
+
+## 3. Product and repository register
+
+The following classification combines the signed-in GitHub inventory with the current repository README and known project discussions. “Evidence level” describes what has been inspected, not product maturity.
+
+### A. SENSE core and visitor experience
+
+| Product / capability | Repository / location | Relationship | Evidence / current boundary |
+|---|---|---|---|
+| SENSE Operations Home | Proposed in this repository | Cross-product entry point | Architecture proposal; UI not implemented yet |
+| SENSE Experience tourism web | `Solvanix/urban-sense-core/apps/sense-experience`; related private repo `Solvanix/sense-experience-platform` | Core visitor experience | Code and README exist; production URL and live provider operations not established |
+| SENSE Go mobile | `Solvanix/urban-sense-core/apps/sense-go` | Mobile companion | Expo app; local saved plans; no live booking/payment claim |
+| AI Tourism Agent / Agentic Planner | `urban-sense-core` product backlog / related issues | Assistant capability within visitor journey | Proposed / partially specified; do not claim operational AI booking |
+| Destination Operations Dashboard | PR #33 and related branch in `urban-sense-core` | Back-office product capability | Draft PR; not merged to main |
+| Accessible place review workflow | PR #49 and related branch | Trust and local review capability | Draft PR; not merged to main |
+| Tourism Operations & Data Studio | PR #24 / tourism operations contract | Operations capability | Draft proposal / contract; validate branch and implementation before status upgrade |
+| Rural Passport / project readiness passport | PR #26 and existing `/جواز-المشروع` feature | Partner/project readiness | Existing UI capability plus separate persistence proposal; distinguish local draft from durable service |
+| Claims, evidence and reviewer workflow | `apps/sense-experience` | Trust / verification layer | Code and tests documented; real-data activation gated by independent DB, reviewer identity, retention and approval |
+| SENSE Pass / Trust / provenance | PR #57 / architecture document | Cross-product trust capability | Architecture proposal; no production blockchain or credential issuance claim |
+| Campaign Lab | `urban-sense-core` | Destination marketing workflow | Present in README as a tool; verify runtime and data connections before launch claims |
+| Destination content, stories and live delta | `urban-sense-core/docs/strategy` and product backlog | Shared editorial/data capability | Architecture and schemas described; real-time data requires sources, freshness and review |
+
+### B. Civic, municipal and smart-city products
+
+| Product | Repository | Relationship | Evidence / current boundary |
+|---|---|---|---|
+| Urban-Sense / Tibyan civic reporting | `Solvanix/urban-sense-core/apps/web` | Separate civic product in the SENSE portfolio | Separate data, identity and permissions; never share tourism provider or visitor records |
+| Smart & symbolic city models | `Solvanix/urban_symbolic_city`, `Urbantana/-symbolic-city` | Related portfolio / experiments | Separate repositories; inspect implementation and ownership before consolidation |
+| Accessible wayfinding / Beacon | `Urbantana/Beacon` | Related accessibility product | Public repository description highlights accessible paths and screen reading; deeper audit required |
+| Urban-Rise Alliance website | `Urban-Rise/website` | Related organization presence | Public repository; independent ownership boundary |
+| Urban-Rise Smart Store | `Urban-Rise/Smart-Store` | Related commerce project | Public repository; do not assume it is the SENSE store |
+
+### C. Commerce and independent business products
+
+| Product | Repository | Relationship | Evidence / current boundary |
+|---|---|---|---|
+| Pizza Hot showcase / menu | `Solvanix/urban-sense-core/apps/pizza-hot` and `Solvanix/pizza_hot` | Demo and historical reference | Local cart / catalog; not proof of production orders or payments |
+| Pizza Hot operations store | `pizza-hot-ps/store` | Separate business operations repository | Catalog / discount / operational scripts; backend, auth and data controls must be validated before real customer data |
+| Pizza Hot website | `pizza-hot-ps/Website` | Business front end | Public repository; inspect before deciding whether it is current |
+| E-commerce migration | `Solvanix/sense-ecommerce-migration` | Shared migration/tooling candidate | Private repository; needs code-level audit |
+| Product Store / portfolio | `Solvanix/Product_Store` | Developer/portfolio or catalog candidate | Private repository; purpose needs validation before product classification |
+
+### D. Education, STEAM, robotics and reusable assets
+
+| Product / asset | Repository | Relationship | Evidence / current boundary |
+|---|---|---|---|
+| STEAM Forge / plant recognition | `Solvanix/STEAM_Forge` | Education / AI experiment | Notebook repository; inspect data, license and reproducibility |
+| Switchers Lab | `Solvanix/Switchers_Lab` | Education / ML experiment | Description identifies flower classification; validate model, dataset and deployment |
+| Switchers Hub | `Solvanix/Switchers_Hub` | Learning / community workspace | Purpose and current state need audit |
+| Switchers Urban-Sense materials | `Solvanix/switchers-urban-sense` | Learning-to-product bridge | Documentation repository; not a standalone deployed product |
+| Digital Media Capstone Review | `Solvanix/digital-media-capstone-review-2026` | Internal education/editorial archive | Private archive; preserve access restrictions |
+| Civibot | `MABAVira/Civibot` | Related robotics initiative | Public repository description identifies AI/IoT/embedded mobility and sustainability |
+| Shared Resources | `Solvanix/Shared_Resources` | Shared internal assets | Private; audit contents and secrets before reuse |
+| Data Core | `Solvanix/Data_Core` | Data/analytics asset candidate | Public notebook repository; inspect governance, provenance and licenses |
+| System Gate | `Solvanix/System_Gate` | Infrastructure / access-gateway candidate | Private; purpose and security posture need code-level audit |
+| SENSE Hub | `Solvanix/sense-hub` | Potential navigation / integration layer | Private TypeScript repository; compare with this Operations Home before choosing a canonical front door |
+
+## 4. Organization map and ownership boundaries
+
+| Organization | Repositories found | Operating rule |
+|---|---|---|
+| `Urbantana` | `Beacon`, `-symbolic-city`, `blue_print` | Treat as a related organization portfolio; no ownership transfer implied |
+| `pizza-hot-ps` | `store`, `Website` | Keep business operations and SENSE visitor data separate |
+| `MABAVira` | `Civibot` | Partner/related project; link, do not absorb |
+| `Quotacode` | `website` | Related organization presence; inspect role and ownership |
+| `Urban-Rise` | `website`, `Smart-Store` | Related organization portfolio; separate brand, customer data and deployments |
+| `SENSE-Brengi` | No repositories visible | Empty organization at audit time; do not create or move repositories without an explicit ownership decision |
+
+Inventory counts at audit time: 15 personal repositories and 9 organization repositories across 6 organizations. This is an account-access snapshot, not proof that no other repositories exist under other GitHub accounts or organizations.
+
+## 5. Proposed Operations Home information architecture
+
+The home page should be a responsive, Arabic-first control centre with English technical labels where useful. It should work on mobile and desktop and meet WCAG 2.2 AA as a release requirement.
+
+### Main navigation
+
+1. **Overview** — portfolio health, recent verified changes, blocked decisions and priority actions.
+2. **Products** — product cards with status, audience, owner, canonical repository and evidence.
+3. **Repositories** — all linked repositories, organization, visibility, branch, last activity and CI/deployment signals.
+4. **Operations** — workflows, service dependencies, environments, incidents, manual procedures and runbooks.
+5. **Data & Trust** — sources, consent, rights, claims, reviewer decisions, retention and audit history.
+6. **Accessibility** — WCAG status, keyboard/screen-reader checks, language/RTL, alternatives and user testing.
+7. **Integrations** — GitHub, WordPress, hosting, domains, analytics, AI providers and payment providers; connection status only when verified.
+8. **Roadmap** — backlog, milestones, dependencies, decisions and acceptance evidence.
+
+### Product card minimum fields
+
+- Product ID and canonical name (Arabic and English)
+- Product family and target users
+- One-sentence value proposition
+- Lifecycle state: idea / specified / prototype / implemented / locally tested / externally verified / deployed / operating
+- Canonical repository and relevant app/package path
+- Related repositories (explicit relationship type: source, companion, archive, integration, partner)
+- Product owner and operational owner (may be unassigned)
+- Data classification and system boundary
+- Accessibility status and known gaps
+- Current deployment and last verified timestamp
+- Evidence links: tests, PRs, issues, demo, user feedback, approvals
+- Risks, dependencies and next measurable action
+
+## 6. Lifecycle and evidence rules
+
+Never infer product maturity from a repository name, README claim, open PR, mock UI or successful local build.
+
+Use these states:
+- **Idea:** discussed, no accepted specification.
+- **Specified:** scope, users, constraints and acceptance criteria documented.
+- **Prototype:** demonstrable path with synthetic/local data.
+- **Implemented:** relevant code exists.
+- **Locally tested:** test/build evidence recorded with date and command.
+- **Externally verified:** tested in a target environment or with intended users; evidence linked.
+- **Deployed:** verified deployment URL/environment and commit identified.
+- **Operating:** real operational owner, support path, monitoring and service/data responsibilities confirmed.
+- **Paused / retired:** explicit decision and reason recorded.
+
+A status change must include evidence, date, reviewer and limitations. A PR being open or mergeable is not a release.
+
+## 7. Integration and security principles
+
+- Keep each product's identity, authorization, database and customer data separate unless an explicit reviewed contract says otherwise.
+- Use repository links and stable product IDs as the first integration layer; avoid copying code or data just to create a unified dashboard.
+- Never expose tokens, passwords, environment files, private evidence or reviewer identities in public pages.
+- Use least-privilege GitHub and deployment access.
+- Do not enable deployment automation or run production migrations from the Operations Home in the initial release.
+- Every integration must show source, scope, last successful check and failure state; never display “connected” without a verified check.
+- External AI can draft, classify and summarize, but publishing, provider approval, payments, access decisions and sensitive data changes require authorized human approval.
+- All status and KPI values must distinguish measured facts, estimates, targets and missing data.
+
+## 8. Accessibility and inclusive design requirements
+
+- Arabic-first RTL with correct bidirectional handling for code, URLs and identifiers.
+- Fully responsive mobile and desktop layouts; no desktop-only operations.
+- WCAG 2.2 AA target: keyboard operation, visible focus, semantic headings, labels, contrast, zoom/reflow, screen-reader names, error identification and accessible dialogs.
+- Do not rely on colour alone for status.
+- Provide text alternatives and captions for media; support reduced motion.
+- Test with disabled users and assistive technologies before declaring accessibility verified.
+- For location and tourism products, represent step-free access, gradients, surfaces, seating, toilets, sensory conditions and uncertainty as separate verified fields; never infer accessibility from a route line or generic badge.
+
+## 9. Initial implementation sequence
+
+### Phase 1 — Registry and governance (this proposal)
+- Establish product IDs and canonical repository relationships.
+- Link existing READMEs, architecture docs, PRs, issues and evidence.
+- Record unknowns explicitly; do not silently resolve duplicates.
+
+### Phase 2 — Static Operations Home
+- Build a read-only responsive portal from a versioned registry file.
+- Show product cards, repository links, ownership boundaries and evidence state.
+- No credentials, writes, production controls or deployment actions.
+
+### Phase 3 — Verified status integrations
+- Add GitHub read-only metadata for branches, PRs, issues and CI.
+- Add deployment and uptime signals only after the exact provider and scope are confirmed.
+- Display timestamps and stale-data warnings.
+
+### Phase 4 — Governed workflows
+- Add approval queues, operational runbooks and controlled actions.
+- Require explicit permissions, confirmation, audit logs and rollback plans for every write action.
+
+## 10. First audit backlog
+
+| Priority | Task | Acceptance evidence |
+|---|---|---|
+| P0 | Audit all 24 repositories' README, manifests, licenses, default branches and recent activity | Repository-by-repository evidence register |
+| P0 | Resolve duplicate/overlapping SENSE tourism code between `apps/sense-experience` and `sense-experience-platform` | Architecture decision record; no automatic merge |
+| P0 | Audit `sense-hub` against proposed Operations Home | Keep, repurpose, link or retire recommendation with code evidence |
+| P0 | Map every open PR/issue in `urban-sense-core` to a product and milestone | Traceability matrix; preserve existing drafts |
+| P0 | Verify accessibility baseline for web and mobile | Automated checks plus manual keyboard/screen-reader review |
+| P0 | Verify security and data boundaries for each product | Data-flow map, secrets scan and access review |
+| P1 | Inspect all organization repositories and establish owners/maintainers | Ownership and responsibility matrix |
+| P1 | Review hosting, domains and deployment configurations | Verified environment-to-repository map |
+| P1 | Design the static Operations Home UI | Mobile/desktop prototype and accessibility review |
+| P2 | Add read-only GitHub and infrastructure integrations | Freshness, error and permissions tests |
+
+## 11. Decisions intentionally left open
+
+- Whether the front door should be a new app in this monorepo or a repurposed `sense-hub`.
+- Whether partner/organization repositories should be displayed in the SENSE portfolio or in a separate “related initiatives” area.
+- Which hosting provider and domain should serve the Operations Home.
+- Which person/team owns operations, security, content review and accessibility sign-off.
+- Which products should remain standalone, become archived references or be consolidated after a code-level comparison.
+
+No repository has been deleted, moved, renamed, merged or deployed as part of this proposal.
