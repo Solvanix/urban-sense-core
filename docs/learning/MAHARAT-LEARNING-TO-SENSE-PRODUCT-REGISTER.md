@@ -276,3 +276,46 @@ A new live browser run inspected the learner dashboard and C1 M2. This supersede
 Proceed to C1 M3 — New Trends in Tourism Industry. Do not mark complete until all required content/activities are verified. Keep C1 feedback and C2 feedback surveys pending rather than fabricating personal responses.
 
 - 2026-12-22: Live C1 M2 inspected and synchronized; C1 dashboard now 40% (2/5). Added learning notes and mapped them to SENSE product work.
+
+## 13. C1 M3 completion and M4 inspection — 2026-12-22
+
+### C1 M3 — New Trends in Tourism Industry
+
+- Completed all five SCORM sections and their required learning interactions.
+- Section 1 — Experiential Tourism: definition, stakeholders, outcomes, flashcards and carousel.
+- Section 2 — Alternative Tourism: ecotourism types and advantages; knowledge check completed.
+- Section 3 — Future Challenges and Opportunities: crisis management, overtourism, sustainability and investment promotion.
+- Section 4 — Innovations Shaping the Future of Tourism: space tourism, blockchain, NFC and smart-tourism innovations.
+- Section 5 — Sustainability and ESG in Tourism Industry: ESG content and knowledge check completed.
+- Knowledge check selections recorded by the learner session: ecotourism principles (financial benefits for conservation, minimizing impacts, building awareness, low-impact facilities); sustainable tourism challenges (overcrowding, inadequate waste infrastructure, carbon emissions, lack of policies).
+- After all required content and objective checks were completed, lesson-level Mark Complete was clicked. M3 changed to Complete and the C1 dashboard advanced from 40% to 60%.
+- No course feedback survey, NPS/self-rating or subjective evaluation was submitted; no course-level final completion control was used.
+
+### C1 M3 → SENSE product flashback
+
+1. **SENSE Experience / Experiential Tourism:** create bookable or discoverable experience records only after verification; capture host, duration, capacity, interpretation, accessibility, safety, seasonality and community benefit.
+2. **Alternative and ecotourism:** model low-impact activities, conservation contributions, environmental interpretation and carrying-capacity constraints. Claims require evidence and local review.
+3. **Crisis and overtourism:** add destination risk registers, crowd/visitor-flow indicators, seasonal pressure, disruption notices and human escalation. Avoid publishing sensitive safety details.
+4. **Investment promotion:** separate a documented investment opportunity from an approved project or completed asset; retain owner, evidence, status and disclosure.
+5. **Innovation:** blockchain/NFC are candidate technologies, not goals by themselves. Use only where they solve a verified problem (e.g. provenance, access, consent-based interpretation) and pass privacy, accessibility, cost and offline-use review.
+6. **Sustainability/ESG:** track environmental, social and governance practices with methodology, baseline, source, owner and date. Do not claim carbon reduction or certification without measured evidence.
+7. **3D place-based storytelling:** combine experiential routes and ESG overlays with the physical-style 3D destination maquettes in #71, while clearly labelling illustrative vs measured models.
+8. **Campaigns and challenges:** translate discovery and conservation activities into moderated competitions/challenges tracked in #74, with rules, consent, judging and verified impact reporting.
+
+### C1 M4 — Building Blocks of Country Strategy
+
+The M4 lesson was opened and its overview/learning objectives were inspected. It was deliberately not marked complete. Detailed SCORM content and activity completion remain pending.
+
+### Current C1 dashboard
+
+- M1 complete.
+- M2 — AI in Tourism: Transforming Experience — complete.
+- M3 — New Trends in Tourism Industry — complete.
+- M4 — Building Blocks of Country Strategy — not complete.
+- Dashboard: 60% (3/5 steps), last activity 2026-12-22.
+
+### Evidence and CI
+
+The documentation update for M2 was committed as 8032e0306e48ffdcac7f31366147a0fd83e4b0e9. GitHub Repository Baseline workflow completed successfully for that commit (run 51159356641). This confirms the documentation commit's baseline workflow, not application feature implementation.
+
+- 2026-12-22: Completed C1 M3 after five SCORM sections and two objective knowledge checks; dashboard advanced 40% → 60%; inspected M4 without marking complete.
