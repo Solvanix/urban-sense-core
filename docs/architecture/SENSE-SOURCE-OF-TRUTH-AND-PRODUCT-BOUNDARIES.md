@@ -1,7 +1,7 @@
 # SENSE Source of Truth & Product Boundaries
 
-**Status:** Architecture proposal / implementation planning artifact  
-**Baseline reviewed:** `hardening/sense-experience-release-candidate-2026-12` and previously inspected `main` files in `Solvanix/sense-hub`.  
+**Status:** Architecture proposal / implementation planning artifact
+**Baseline reviewed:** `hardening/sense-experience-release-candidate-2026-12` and previously inspected `main` files in `Solvanix/sense-hub`.
 **Important:** This document does not assert that the reviewed branch is deployed, that its migrations are applied, or that any external commerce provider is connected.
 
 ## 1. Decisions
