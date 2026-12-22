@@ -5,7 +5,7 @@
 
 ## 1. Purpose
 
-Create one operational entry point for the SENSE ecosystem: a human-readable home that connects products, repositories, owners, evidence, deployment state, risks, and next actions.
+Create one operational entry point for the SENSE ecosystem: a human-readable home that connects products, repositories, owners, evidence, deployment state, risks, and next actions. **The user's personal GitHub account `Solvanix` is the preferred canonical home for SENSE-owned intellectual property and products.**
 
 The Operations Home is an orchestration and governance layer. It does **not** merge independent applications, identities, databases, customer records, payment flows, or organization ownership into one codebase.
 
@@ -16,7 +16,24 @@ The Operations Home is an orchestration and governance layer. It does **not** me
 - **Working branch for this proposal:** `feat/sense-operations-home-registry-2026-12-23`
 - **Purpose:** hold cross-product architecture, product registry, integration contracts, shared standards, and links to product-specific repositories.
 
-Existing README states that this repository contains independent applications with separate identities, permissions, and data boundaries. Preserve that separation.
+Existing README states that this repository contains independent applications with separate identities, permissions, and data boundaries. Preserve that separation. The personal account is the portfolio's canonical ownership destination; the central monorepo remains the integration/governance codebase, not a reason to absorb every application into one runtime.
+
+
+## 2A. Personal-account-first consolidation policy
+
+The intended canonical portfolio owner for SENSE-owned work is the personal GitHub account **`Solvanix`**. Organization repositories must be classified before any migration:
+
+1. **User-owned SENSE work in an organization:** prepare a preserved copy or transfer plan into `Solvanix`, retaining Git history, tags, branches, releases, issues/PR references, license notices and attribution where technically and legally possible.
+2. **User-authored work under a shared/partner organization:** do not assume personal ownership from authorship or access. Obtain the organization's/rights-holder's approval before transfer. Until then, link it as a related initiative and preserve its existing home.
+3. **Third-party/partner product:** do not copy it into the canonical SENSE portfolio as if owned by SENSE. Use a documented integration or partner link; fork only where the license permits and attribution is retained.
+4. **Duplicate or obsolete repository:** retire only after the personal canonical version has been compared, built/tested, deployed or otherwise verified, dependencies and external links have been redirected, and the owner has approved archive/delete. Prefer archive before deletion.
+5. **Personal-account repositories:** classify as canonical product, shared platform, reusable asset, experiment/archive, or unrelated project. Keep independent products independent; consolidate only duplicate code after comparison.
+
+No repository transfer, fork, rename, archive, deletion, visibility change, or production deployment is authorized by this policy document itself. Every migration needs a per-repository manifest and explicit rights/permission check.
+
+## 2B. Access inventory caveat
+
+The signed-in GitHub connector currently distinguishes 15 repositories owned by `Solvanix`, 3 additional repositories available through collaborator affiliation under `PIZZAHOT-PS`, and 9 repositories visible through organization membership. Some organization repositories may overlap across affiliation lists. Therefore, do not add affiliation counts together as unique repositories. A prior TinyFish snapshot reported 24 unique repositories across the personal account and organizations; this count needs a deduplicated repository-ID reconciliation before being treated as final. Several repositories returned empty-content or 404 results; that does not prove they are deleted or unowned.
 
 ## 3. Product and repository register
 
@@ -85,7 +102,7 @@ The following classification combines the signed-in GitHub inventory with the cu
 | `Urban-Rise` | `website`, `Smart-Store` | Related organization portfolio; separate brand, customer data and deployments |
 | `SENSE-Brengi` | No repositories visible | Empty organization at audit time; do not create or move repositories without an explicit ownership decision |
 
-Inventory counts at audit time: 15 personal repositories and 9 organization repositories across 6 organizations. This is an account-access snapshot, not proof that no other repositories exist under other GitHub accounts or organizations.
+Inventory counts at audit time: 15 repositories owned by `Solvanix`; 9 organization-member repositories across six organizations were visible in the TinyFish snapshot; three additional collaborator-affiliation repositories under `PIZZAHOT-PS` appeared in the connector and may overlap the organization list. Reconcile by immutable repository ID before final unique counts. This is an account-access snapshot, not proof that no other repositories exist under other GitHub accounts or organizations.
 
 ## 5. Proposed Operations Home information architecture
 
