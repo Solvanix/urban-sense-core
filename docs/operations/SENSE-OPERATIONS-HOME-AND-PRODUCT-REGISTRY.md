@@ -104,6 +104,36 @@ The following classification combines the signed-in GitHub inventory with the cu
 
 Inventory counts at audit time: 15 repositories owned by `Solvanix`; 9 organization-member repositories across six organizations were visible in the TinyFish snapshot; three additional collaborator-affiliation repositories under `PIZZAHOT-PS` appeared in the connector and may overlap the organization list. Reconcile by immutable repository ID before final unique counts. This is an account-access snapshot, not proof that no other repositories exist under other GitHub accounts or organizations.
 
+
+## 4A. Ownership and migration findings from README inspection
+
+The following findings are based on the repository descriptions/README content actually retrieved on 2026-12-23. They are not legal determinations of ownership:
+
+| Repository | Evidence found | Personal-account action |
+|---|---|---|
+| `Urbantana/blue_print` | README identifies Urbantana as organization, MABA as institutional owner, and Ali Khateb as lead architect; branding use requires written permission. | Do not transfer or rebrand as solely personal SENSE. Keep as linked institutional initiative unless MABA authorizes a copy/transfer. |
+| `Urbantana/-symbolic-city` | Community/municipal pilot platform with PWA, dashboard, data samples and governance artifacts. | Treat as shared/organization project; document integration boundary and seek rights-holder approval before copying. |
+| `Urban-Rise/website` | README identifies Urban-Rise Alliance, Powered by MABA, and lists Ali Khateeb as co-founder alongside other core members. | Shared organizational asset; preserve organization home. A personal SENSE portfolio may link it or hold separately authorized reusable components. |
+| `Urban-Rise/Smart-Store` | README describes the Urban-Rise store, bilingual catalog, checkout, orders/payments and 3D-printing hub. | Partner/organization product, not automatically the SENSE store. Do not migrate customer/order code or data without owner approval. |
+| `MABAVira/Civibot` | README calls Civibot MABA's urban robotics initiative. | MABA initiative; link as a related project, not a personal SENSE-owned product. |
+| `Quotacode/website` | README identifies PAL-G-Code as the website's organization and states Apache 2.0. | A licensed fork may be possible with license/attribution preserved, but organizational identity and deployment must remain distinct unless authorized. |
+| `pizza-hot-ps/store`, `pizza-hot-ps/Website` | Content fetch returned 404 through this connector despite earlier repository listing; access/content unresolved. | No migration decision until exact owner/repository and contents are verified. |
+| `PIZZAHOT-PS/app`, `PIZZAHOT-PS/store`, `PIZZAHOT-PS/website` | Connector lists three collaborator-affiliation repositories; content API reports them empty. | No source to migrate at present; retain as empty placeholders until owner confirms intent. |
+| `Solvanix/switchers-urban-sense` | Private README explicitly says internal archive, not public content, and prohibits making it public; contains project evidence and historical work. | Keep private. Extract only reusable, non-sensitive SENSE product requirements after review; do not publish archive contents. |
+| `Solvanix/digital-media-capstone-review-2026` | Private editorial archive includes student/project comparison notes and WordPress snapshots; README explicitly restricts publication and edits. | Keep private and separate from public SENSE products; only abstract reusable workflow patterns without personal/student material. |
+
+A README may identify institutional affiliation, maintainers or contributors but does not by itself grant transfer rights. Organization-owned repositories remain in place until explicit authorization is documented.
+
+## 4B. Personal repository classification — first pass
+
+- **SENSE core / canonical:** `urban-sense-core` (governance and multi-app integration), `sense-experience-platform` (tourism platform product candidate), `sense-hub` (overlap audit required).
+- **SENSE commerce / migration candidates:** `sense-ecommerce-migration`, `Product_Store`, `pizza_hot`. Their names do not establish whether they are production stores; compare code and workflows before choosing one canonical store platform.
+- **Urban / civic / city:** `urban_symbolic_city` and the civic app inside `urban-sense-core`; assess overlap and preserve independent municipal data boundaries.
+- **Education / reusable technical assets:** `STEAM_Forge`, `Switchers_Lab`, `Switchers_Hub`, `Data_Core`, `Shared_Resources`, `System_Gate`. Audit datasets, licenses, secrets, provenance and current value before consolidation.
+- **Private archive:** `switchers-urban-sense`, `digital-media-capstone-review-2026`; keep private and do not treat as public product repositories.
+
+This is a first-pass portfolio classification. No repository has yet passed a full source-code, dependency, license, secret, CI, deployment and runtime audit.
+
 ## 5. Proposed Operations Home information architecture
 
 The home page should be a responsive, Arabic-first control centre with English technical labels where useful. It should work on mobile and desktop and meet WCAG 2.2 AA as a release requirement.
