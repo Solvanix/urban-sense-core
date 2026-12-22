@@ -547,3 +547,34 @@ Gross sales, refunds, taxes, fees, partner payouts, production costs and net con
 - #72 — multimodal journeys and disruption recovery.
 
 - 2026-12-22: Added this flashback and linked the model to issue #77. No revenue or market size is claimed.
+
+## 19. C4 M4 completion — Events Marketing — 2026-12-22
+
+### Verified outcome
+- C4 dashboard advanced from 50% to **66%** after M4 completion.
+- M4 Events Marketing SCORM: 100%, all five sections completed.
+- Lesson-level Mark Complete was used; course-level completion was not used.
+- M5 Events Operations and Management is now In Progress.
+- Course Feedback Survey remains unsubmitted; no demographic, NPS/self-rating or subjective survey data was submitted.
+
+### Learning notes
+- Event product has seven components: theme/concept; activities/programming; venue/location; hospitality/services; branding/identity; technology integration; evaluation.
+- Audience analysis: demographic, psychographic and behavioral; segmentation adds geographic.
+- Data sources include surveys, social analytics, registration data and third-party data; personas follow collection → segmentation → development → validation → implementation.
+- Marketing plan: SMART objectives, audience analysis, channels, budget, content, timeline/milestones, measurement/evaluation.
+- Digital marketing: social media, content marketing and paid advertising; metrics include reach, impressions, engagement, CTR, CPC, conversion rate and ROAS.
+- Campaign promotion can use time-bound milestones, early-bird incentives and social proof, but all offers and claims must be accurate and terms disclosed.
+
+### SENSE application
+- Create a reusable event campaign planner with SMART objectives, segments, persona evidence, budget, channel plan, content calendar and attribution.
+- Use the same campaign engine for destination discovery, local commerce, events, competitions and SENSE 3D maquette advertising.
+- Keep reach/impressions/clicks/enquiries/registrations/attendance/confirmed orders/paid revenue as separate funnel events.
+- Audience personas are hypotheses until validated; do not invent demographic data or infer sensitive traits.
+- Ranking and recommendations must disclose paid placements and explain organic ranking factors (#74).
+- 3D destination/event scenes should show a whole-area overview, then zoom to venues/landmarks, and connect verified transport/access routes (#71, #72, #76).
+- Evaluate accessibility, language, mobile performance and non-digital alternatives in every campaign.
+
+### Maharat traceability
+C4 M4 reinforces C2 SME marketing, C1 destination positioning and KPI governance, C4 M1 event product structure, C4 M2 ethical AI assistance and C4 M3 event value chain. It also supplies operational inputs for the audience-to-revenue engine #77.
+
+- 2026-12-22: Completed C4 M4; dashboard 66%; M5 now In Progress; recorded marketing and campaign product mapping.
