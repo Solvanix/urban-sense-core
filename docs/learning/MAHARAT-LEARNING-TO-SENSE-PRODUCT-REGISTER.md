@@ -202,3 +202,41 @@ No feedback survey was submitted, no personal demographic or self-rating answers
 
 - 2026-12-22: Initial consolidation of the verified course notes available in this workstream and translation into SENSE product hypotheses, guardrails and backlog.
 - 2026-12-22: Reconciled live C1–C4 dashboard states; recorded C1 M1 SCORM/LearnDash synchronization discrepancy and the confirmed M1 lesson completion; confirmed C2's remaining blank feedback survey. No pending survey was submitted.
+
+
+## 10. Latest conversation-to-product intake — 2026-12-22
+
+The following user-originated product directions have now been converted into implementation issues. These are requirements/backlog records, not claims that the features are already implemented:
+
+| Direction | Product translation | GitHub tracking |
+|---|---|---|
+| Physical-style 3D models placed together on a 3D map of a whole area; zoom from region to landmark; combine multiple places in one campaign scene | Composable destination maquettes, geospatial anchors, independently managed landmark assets, camera levels, provenance/rights and mobile-optimized rendering | #71 — 3D destination models and regional miniature-map advertising |
+| Multiple routes and transport modes; wrong turn, route error, missed transfer, missing/incorrect ticket, offline state and human recovery | Multimodal journey orchestration, route-segment evidence, exception state machines, ticket/confirmation vault and safe escalation | #72 — multimodal journeys and disruption recovery |
+| Competitions, initiatives, digital campaigns, verification, search, recommendation/ranking, marketing and design | Campaign workspace, competition lifecycle, content/partner verification, explainable ranking, sponsored/organic separation and measurable attribution | #74 — campaigns, competitions, initiatives and recommendation ranking |
+
+### 10.1 Physical 3D model meaning
+
+“3D” here specifically includes a physical-model / maquette visual language, not only flat maps or extruded buildings. Example composition: place a model of the Church of the Nativity, the railway feature and Solomon's Pools together on a shared 3D Bethlehem-area base, with the ability to enlarge individual landmarks and move the camera from a regional overview to a close-up. Every model must disclose whether it is measured, GIS-derived, photogrammetric, illustrative or artist-interpreted; visual realism is not proof of survey accuracy.
+
+### 10.2 Journey resilience is a first-class capability
+
+A journey is not complete when a route is generated. SENSE must account for route deviations, stale/blocked segments, missed connections, missing ticket evidence, mismatched travel documents, connectivity loss and human support. Planned, estimated, provider-confirmed and live-tracked states must remain distinct. No invented transport services, schedules, ticket validity or booking confirmations.
+
+### 10.3 Campaigns, contests and ranking
+
+Campaign and competition workflows must include organizer/partner verification, rules, eligibility, participant consent, moderation, judging, results, asset rights and audit history. Recommendation ranking must explain its factors and keep paid placement clearly separate from organic relevance. Reach, engagement, submissions, referrals, confirmed orders/bookings and realized revenue are separate measurements.
+
+### 10.4 Flashback mapping to Maharat
+
+- **C1 — Government Tourism Strategies & Policies:** destination identity, public infrastructure, transport policy, responsible heritage interpretation, stakeholder coordination and sustainable promotion. Apply to the 3D destination layer, verified place context, route policy and campaign claims.
+- **C2 — Tourism SME Management:** segmentation, marketing mix, service operations, supplier/customer communication, pricing discipline and performance measurement. Apply to campaign planning, product packaging, ticket/support operations and conversion analytics.
+- **C3 — Experiential Tourism Tour Operations:** itinerary sequencing, route feasibility, transfers, visitor care, contingencies, experience interpretation and feedback. Apply to multimodal journeys, route recovery and place-based challenges.
+- **C4 — Events Planning & Design:** event brief, venue, accessibility, logistics, transport/arrival plans, suppliers, risk, schedules, promotion, judging and post-event evaluation. Apply to competitions, campaign activations, event overlays on 3D maps and crowd/arrival recovery.
+
+### 10.5 Learning and implementation rule
+
+After each Maharat module, extract: (1) verified learning evidence, (2) a product implication, (3) a user scenario, (4) acceptance criteria, (5) tests, and (6) the relevant GitHub issue/PR. Keep content viewed, activity attempted, assessment submitted/result, platform completion and feedback submission as separate states. A course module is not complete merely because its ideas were transferred into SENSE documentation.
+
+## 11. Change log addition
+
+- 2026-12-22: Added the latest conversation-to-product intake for physical-style 3D destination maquettes, multimodal journey recovery and ticket evidence, campaigns/competitions, explainable recommendation ranking, and explicit C1–C4 flashback mapping. Tracking issues #71, #72 and #74 created; no claim of feature implementation or course completion is made.
