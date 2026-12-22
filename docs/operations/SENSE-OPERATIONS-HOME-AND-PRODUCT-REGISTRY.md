@@ -59,8 +59,8 @@ The following classification combines the signed-in GitHub inventory with the cu
 
 | Product / capability | Repository / location | Relationship | Evidence / current boundary |
 |---|---|---|---|
-| SENSE Operations Home | Proposed in this repository | Cross-product entry point | Architecture proposal; UI not implemented yet |
-| SENSE Experience tourism web | `Solvanix/urban-sense-core/apps/sense-experience`; related private repo `Solvanix/sense-experience-platform` | Core visitor experience | Code and README exist; production URL and live provider operations not established |
+| SENSE Operations Home | Proposed in this repository | Internal cross-product operations control plane | Architecture proposal; UI not implemented yet. Keep distinct from the public-facing SENSE Hub website. |
+| SENSE Experience tourism web | `Solvanix/urban-sense-core/apps/sense-experience`; specification repo `Solvanix/sense-experience-platform` | Core visitor experience | The monorepo app has a package manifest and detailed README; the separate 3 KB repository is a product foundation/specification with no package manifest found, not a competing runtime. Production URL and live provider operations not established. |
 | SENSE Go mobile | `Solvanix/urban-sense-core/apps/sense-go` | Mobile companion | Expo app; local saved plans; no live booking/payment claim |
 | AI Tourism Agent / Agentic Planner | `urban-sense-core` product backlog / related issues | Assistant capability within visitor journey | Proposed / partially specified; do not claim operational AI booking |
 | Destination Operations Dashboard | PR #33 and related branch in `urban-sense-core` | Back-office product capability | Draft PR; not merged to main |
@@ -105,7 +105,7 @@ The following classification combines the signed-in GitHub inventory with the cu
 | Shared Resources | `Solvanix/Shared_Resources` | Shared internal assets | Private; audit contents and secrets before reuse |
 | Data Core | `Solvanix/Data_Core` | Data/analytics asset candidate | Public notebook repository; inspect governance, provenance and licenses |
 | System Gate | `Solvanix/System_Gate` | Infrastructure / access-gateway candidate | Private; purpose and security posture need code-level audit |
-| SENSE Hub | `Solvanix/sense-hub` | Potential navigation / integration layer | Private TypeScript repository; compare with this Operations Home before choosing a canonical front door |
+| SENSE Hub | `Solvanix/sense-hub` | Public-facing SENSE portfolio website and commerce entry point | Code inspection confirms React/Vite + Express/tRPC, Arabic public pages, governance/privacy pages, provider-draft flow and Shopify-backed catalogue/cart/checkout integration. Runtime, credentials, live Shopify configuration and end-to-end purchase remain unverified. Keep as public hub; do not repurpose as the internal Operations Home. |
 
 ## 4. Organization map and ownership boundaries
 
@@ -142,13 +142,27 @@ A README may identify institutional affiliation, maintainers or contributors but
 
 ## 4B. Personal repository classification — first pass
 
-- **SENSE core / canonical:** `urban-sense-core` (governance and multi-app integration), `sense-experience-platform` (tourism platform product candidate), `sense-hub` (overlap audit required).
+- **SENSE core / canonical:** `urban-sense-core` (governance and multi-app integration); `sense-experience-platform` is a tourism product foundation/specification linked to the implementation in `apps/sense-experience`; `sense-hub` is a separate public-facing portfolio and commerce site, not the internal Operations Home.
 - **SENSE commerce / migration candidates:** `sense-ecommerce-migration`, `Product_Store`, `pizza_hot`. Their names do not establish whether they are production stores; compare code and workflows before choosing one canonical store platform.
 - **Urban / civic / city:** `urban_symbolic_city` and the civic app inside `urban-sense-core`; assess overlap and preserve independent municipal data boundaries.
 - **Education / reusable technical assets:** `STEAM_Forge`, `Switchers_Lab`, `Switchers_Hub`, `Data_Core`, `Shared_Resources`, `System_Gate`. Audit datasets, licenses, secrets, provenance and current value before consolidation.
 - **Private archive:** `switchers-urban-sense`, `digital-media-capstone-review-2026`; keep private and do not treat as public product repositories.
 
 This is a first-pass portfolio classification. No repository has yet passed a full source-code, dependency, license, secret, CI, deployment and runtime audit.
+
+
+### 4C. Code-level comparison — SENSE Hub and tourism repositories
+
+A first code inspection changes the earlier provisional classification:
+
+- `Solvanix/sense-hub` is not an empty or generic hub concept. Its `client/src/App.tsx` routes to a public home, shop, governance, privacy, provider guide and private provider-draft pages. `client/src/pages/Home.tsx` presents Urban-Sense, SENSE Experience and SENSE Commerce as separate products.
+- `client/src/pages/Shop.tsx`, `server/routers/commerce.ts`, `shared/commerce/types.ts` and `client/src/contexts/CartContext.tsx` implement a backend-agnostic storefront contract with Shopify adapter calls, cart persistence and checkout URL handoff. This is stronger than a static catalogue, but does not prove live credentials, deployed configuration, successful checkout or completed orders.
+- `server/routers/providerDrafts.ts` uses protected procedures and requires processing consent; `drizzle/schema.ts` stores private provider drafts. `server/routers/publications.ts` exposes a narrow publication manifest with explicit excluded fields. These are useful product-boundary patterns to review and test.
+- `Solvanix/sense-experience-platform` is a small specification/foundation repository: its README defines the destination model, provenance, rights and verification requirements; no application package manifest was found. The implementation candidate is `urban-sense-core/apps/sense-experience`, whose package manifest and README describe the application, API, schema and tests.
+- **Architecture decision (provisional, evidence-based):** keep `sense-hub` as the public-facing SENSE portfolio and commerce entry point; keep Operations Home as a separate internal read-only control plane. Keep the tourism specification linked to, not confused with, the implementation app. No code or repositories are merged by this decision.
+
+Still required: inspect and run the test suites; verify responsive behaviour and WCAG 2.2 AA manually; inspect Shopify adapter configuration without exposing secrets; verify deployment environment and a safe end-to-end test purchase using test mode only.
+
 
 ## 5. Proposed Operations Home information architecture
 
@@ -244,8 +258,8 @@ A status change must include evidence, date, reviewer and limitations. A PR bein
 | Priority | Task | Acceptance evidence |
 |---|---|---|
 | P0 | Audit all 24 repositories' README, manifests, licenses, default branches and recent activity | Repository-by-repository evidence register |
-| P0 | Resolve duplicate/overlapping SENSE tourism code between `apps/sense-experience` and `sense-experience-platform` | Architecture decision record; no automatic merge |
-| P0 | Audit `sense-hub` against proposed Operations Home | Keep, repurpose, link or retire recommendation with code evidence |
+| P0 | Complete a content-level trace from `sense-experience-platform` specification to `apps/sense-experience` implementation | Requirements-to-code traceability matrix; preserve specification history |
+| P1 | Complete runtime, tests, deployment and Shopify integration verification for `sense-hub` | Verified environment and end-to-end evidence; keep public hub separate from internal Operations Home |
 | P0 | Map every open PR/issue in `urban-sense-core` to a product and milestone | Traceability matrix; preserve existing drafts |
 | P0 | Verify accessibility baseline for web and mobile | Automated checks plus manual keyboard/screen-reader review |
 | P0 | Verify security and data boundaries for each product | Data-flow map, secrets scan and access review |
