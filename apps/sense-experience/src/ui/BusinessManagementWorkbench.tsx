@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { calculateBusinessMetrics, type BudgetLine, type FundingLine } from "../businessManagement.js";
-import { readJsonArray, writeJson } from "../storage/safeJsonStorage.js";
+import { readJsonArrayResult, writeJson } from "../storage/safeJsonStorage.js";
 
 type OutsourceItem = { task: string; reason: string; deliverable: string; safeguards: string; status: "considering" | "scoped" | "contracted" | "completed" };
 type DigitalItem = { process: string; problem: string; proposedTool: string; accessibility: string; status: "not_started" | "mapping" | "pilot" | "integrated" };
@@ -25,25 +25,40 @@ const empty: BusinessPlan = {
   ], cashOnHand: 0, monthlyIncome: 0, monthlyOperatingCosts: 0,
   digital: [], integrationNotes: "", updatedAt: ""
 };
-function readPlans(): BusinessPlan[] {
-  try { return readJsonArray<BusinessPlan>(window.localStorage, storageKey); }
-  catch { return []; }
+function readPlans(): { plans: BusinessPlan[]; notice: string } {
+  try {
+    const result = readJsonArrayResult<BusinessPlan>(window.localStorage, storageKey);
+    if (result.status === "invalid") {
+      return { plans: [], notice: "تعذر قراءة الخطط السابقة بسبب بيانات تالفة أو بصيغة غير متوقعة. لم تُحذف البيانات؛ تجنب الحفظ فوقها قبل محاولة استردادها." };
+    }
+    if (result.status === "unavailable") {
+      return { plans: [], notice: "تخزين المتصفح غير متاح حالياً. يمكنك العمل مؤقتاً، لكن لا تعتمد على الحفظ المحلي." };
+    }
+    return { plans: result.value, notice: "حوّل مبادئ الإدارة إلى قرارات وخطط قابلة للمراجعة، دون خلط التوقعات بالنتائج الفعلية." };
+  } catch {
+    return { plans: [], notice: "تخزين المتصفح غير متاح حالياً. يمكنك العمل مؤقتاً، لكن لا تعتمد على الحفظ المحلي." };
+  }
 }
 const money = (value: number | null) => value === null ? "غير محسوب" : value.toLocaleString("en-US", { maximumFractionDigits: 2 });
 
 export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href: string) => void }) {
-  const [plans, setPlans] = useState<BusinessPlan[]>(readPlans);
+  const [initial] = useState(readPlans);
+  const [plans, setPlans] = useState<BusinessPlan[]>(initial.plans);
   const [draft, setDraft] = useState<BusinessPlan>(empty);
   const [editing, setEditing] = useState(false);
-  const [notice, setNotice] = useState("حوّل مبادئ الإدارة إلى قرارات وخطط قابلة للمراجعة، دون خلط التوقعات بالنتائج الفعلية.");
+  const [notice, setNotice] = useState(initial.notice);
   const metrics = useMemo(() => calculateBusinessMetrics(draft), [draft]);
   function set<K extends keyof BusinessPlan>(field: K, value: BusinessPlan[K]) {
     setDraft(current => ({ ...current, [field]: value }));
   }
   function persist(next: BusinessPlan[]): boolean {
-    setPlans(next);
-    try { return writeJson(window.localStorage, storageKey, next); }
-    catch { return false; }
+    try {
+      const stored = writeJson(window.localStorage, storageKey, next);
+      if (stored) setPlans(next);
+      return stored;
+    } catch {
+      return false;
+    }
   }
   function save() {
     if (!draft.name.trim() || !draft.purpose.trim() || !draft.ownerRole.trim()) {
@@ -52,17 +67,19 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
     }
     const item = { ...draft, id: draft.id || `BIZ-${Date.now()}`, updatedAt: new Date().toISOString() };
     const stored = persist([item, ...plans.filter(plan => plan.id !== item.id)]);
-    setDraft(empty); setEditing(false);
-    setNotice(stored
-      ? "حُفظت الخطة محلياً على هذا الجهاز فقط. لم تُرسل إلى خادم أو جهة تمويل."
-      : "تم تحديث العرض الحالي، لكن تعذر الحفظ في تخزين المتصفح. صدّر نسخة JSON قبل مغادرة الصفحة.");
+    if (stored) {
+      setDraft(empty); setEditing(false);
+      setNotice("حُفظت الخطة محلياً على هذا الجهاز فقط. لم تُرسل إلى خادم أو جهة تمويل.");
+    } else {
+      setNotice("تعذر الحفظ في تخزين المتصفح؛ أبقينا بياناتك في النموذج ولم نفرغه. انسخ محتوى الخطة أو جرّب التصدير بعد استعادة التخزين.");
+    }
   }
   function edit(plan: BusinessPlan) { setDraft(plan); setEditing(true); setNotice("تعديل الخطة المختارة."); }
   function remove(id: string) {
     const stored = persist(plans.filter(plan => plan.id !== id));
     setNotice(stored
       ? "حُذفت الخطة من التخزين المحلي لهذا المتصفح."
-      : "حُذفت من العرض الحالي، لكن تعذر تحديث التخزين المحلي.");
+      : "تعذر تحديث التخزين؛ أبقينا الخطة في القائمة ولم نعتبرها محذوفة.");
   }
   function exportData() {
     const blob = new Blob([JSON.stringify({ schemaVersion: 1, scope: "SENSE internal planning", exportedAt: new Date().toISOString(), plans }, null, 2)], { type: "application/json;charset=utf-8" });
