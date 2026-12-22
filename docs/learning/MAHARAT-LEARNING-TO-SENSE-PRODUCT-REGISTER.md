@@ -578,3 +578,50 @@ Gross sales, refunds, taxes, fees, partner payouts, production costs and net con
 C4 M4 reinforces C2 SME marketing, C1 destination positioning and KPI governance, C4 M1 event product structure, C4 M2 ethical AI assistance and C4 M3 event value chain. It also supplies operational inputs for the audience-to-revenue engine #77.
 
 - 2026-12-22: Completed C4 M4; dashboard 66%; M5 now In Progress; recorded marketing and campaign product mapping.
+
+## 20. C4 M5 completion — Events Operations and Management — 2026-12-22
+
+### Verified outcome
+- M5 SCORM: all seven sections navigated; SCORM reported 100%.
+- Lesson-level Mark Complete used after review; course dashboard advanced from 66% to **83% (5/6)**.
+- M1–M5 all show Complete. The remaining sixth step is the Course Feedback Survey, deliberately not submitted because it contains subjective/personal responses.
+- No course-level final completion control was used. No demographic, NPS/self-rating or subjective open-text data submitted.
+- C4 therefore has all five instructional modules complete but the overall course remains In Progress pending the learner's own feedback submission.
+
+### Learning notes
+- Event design: SMART primary and secondary objectives; audience needs, communication preferences, behavioral insights and technology proficiency.
+- Venue/city selection: transport/access, accommodation, infrastructure, local amenities, safety, cultural context, suppliers and cost.
+- Site selection: location, capacity, layout, facilities, technology, safety, ambiance, budget, accessibility and permits/regulations.
+- RFP: event overview, venue requirements, dates/schedule, room blocks, meeting space, F&B, parking/accessibility/security/sustainability, budget and evaluation criteria.
+- Budget: venue, catering, entertainment, decor/production, marketing, staffing, transport/logistics and contingency; estimate revenue and costs, track actuals and variances, review and approve.
+- Legal/regulatory: contracts, permits/licenses, insurance and accessibility compliance.
+- Risk/emergency planning: risk assessment, emergency plans, staff/volunteer training, drills, communication/coordination and post-incident review.
+- Technology: planning software, virtual platforms, registration/ticketing, payment processing, digital displays, kiosks, live polling/Q&A, gamification, AR/VR and post-event follow-up.
+- Sustainability: reduce, reuse, recycle; venue/logistics, materials, energy, water, catering and community impact.
+
+### SENSE operational product translation
+1. **Event operations workspace (#76):** event brief, SMART objectives, run-of-show, venue/site evaluation, RFP, suppliers, budget, approvals, registration, check-in, incident log and post-event report.
+2. **Supplier procurement:** structured venue/supplier criteria, evidence-backed ratings, quote comparison, contract and permit status, accessibility evidence, backup suppliers and review history.
+3. **Budget control:** planned vs committed vs invoiced vs paid vs actual spend; ticket/sponsorship/donation/merchandise income separated from forecasts and collected funds; contingency and variance reporting.
+4. **Accessibility-first venue and transport:** verified step-free paths, accessible parking/drop-off, public transport/shuttle details, seating, toilets, sensory information, assistance contact and non-digital alternatives. Never infer compliance from a venue's marketing copy.
+5. **Ticket and registration recovery:** order lookup, identity verification proportional to risk, duplicate/cancelled ticket controls, QR regeneration, access logs and human escalation. A missing ticket is not proof that no purchase exists; check provider-confirmed records before reissuing.
+6. **Disruption management:** venue change, weather, supplier failure, schedule delay, transport interruption, connectivity loss and medical incident each need clear state, owner, communications, fallback and refund/credit policy authority.
+7. **3D physical-maquette overlays (#71):** combine venue and nearby landmarks on a regional base; zoom to room/site scale; overlay approved vs proposed stages, registration, access routes, shuttle stops, accessible facilities, service points and sustainability stations. Conceptual renderings must not be presented as surveyed emergency plans.
+8. **Journey orchestration (#72):** connect venue entry to multimodal transport and event itinerary; preserve planned/estimated/provider-confirmed/live states and safe human recovery.
+9. **Campaign and sponsorship (#74/#77):** connect event offers, sponsor placements, registration conversions and post-event results while keeping paid placement disclosed and actual revenue separate from reach/clicks/leads.
+
+### Safety and legal boundaries
+The course's emergency examples inform planning categories only. SENSE must not publish tactical security response details or claim to replace licensed safety professionals, venue authorities, emergency services, legal counsel or regulators. Any permits, insurance, capacity and accessibility compliance require competent documentary verification.
+
+- 2026-12-22: Completed C4 M5; dashboard 83% (5/6), all five modules complete; course feedback remains pending. Added operations, venue, accessibility, ticket recovery, disruption and 3D overlay mapping.
+
+## 21. Latest course snapshot after C4 M5
+
+| Course | Latest verified status | Remaining |
+|---|---|---|
+| C1 — Government Tourism Strategies & Policies | 80% (4/5) | Course Feedback Survey |
+| C2 — Tourism SME Management | 83% (5/6) | Course Feedback Survey |
+| C3 — Experiential Tourism Tour Operations | 0% (0/6) | M1 SCORM rendering blocker; remaining learning not completed |
+| C4 — Events Planning & Design | 83% (5/6) | Course Feedback Survey; M1–M5 complete |
+
+The 83% C4 dashboard is consistent with all five instructional modules complete and one feedback step pending. It is not a certificate or a claim of full course completion.
