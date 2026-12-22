@@ -370,3 +370,47 @@ The documentation update for M2 was committed as 8032e0306e48ffdcac7f31366147a0f
 | C4 | 0% (0/6) | Not started in latest verified dashboard. |
 
 - 2026-12-22: Completed C1 M4, confirmed 80% (4/5) by a subsequent dashboard read, inspected C3 M1 and documented the SCORM rendering blocker without marking it complete.
+
+## 15. C4 M1 completion — Events Planning & Design foundation — 2026-12-22
+
+### Verified platform outcome
+
+- C4 M1 — Introduction to Tourism Industry: Tourism Fundamentals — Articulate Rise SCORM rendered successfully.
+- All 8 SCORM sections were inspected and showed 100% completion.
+- Lesson-level Mark Complete was used after reviewing all required sections and activities.
+- C4 dashboard moved to 16% (1/6 steps). Course-level completion was not used.
+- No course feedback, demographic fields, NPS/self-rating or subjective survey was submitted.
+
+### Course content captured
+
+1. **The Concept & Classification of Tourism:** tourism types and classification by purpose, seasonality, destination, mode of travel, duration, activities, demographics, travel arrangement and special interest; trends include personalization, technology, sustainability, health and safety.
+2. **Tourism & Economic Development:** social, cultural, environmental, technological and economic impacts; direct vs indirect economic impact drag-and-drop check.
+3. **Tourism Products & Services:** natural attractions, recreational activities, cultural attractions, accommodation, hotels and resorts.
+4. **Tourism Markets in the World:** destination arrival/spending comparisons; geographic, demographic, psychographic and behavioral segmentation; top-destinations PDF.
+5. **Tourism Ecosystem:** government bodies (strategic level), professional organizations (intermediate level) and operators (operational level); supporting PDF.
+6. **Market & Segments: Supply and Demand:** digital, social, email and paid marketing channels; market-analysis PDF and destination examples.
+7. **Motivations & Consumption Behavior:** domestic travel benefits, travel trends and the “Meet Rima” travel-agent scenario.
+8. **Ethical & Sustainable Tourism:** cultural heritage, host-country benefits, sustainability challenges, policy formulation, business practices and Global Code of Ethics for Tourism; drag-and-drop knowledge check on sustainability, protection, conservation, preservation and impacts.
+
+### C4 M1 → SENSE product flashback
+
+- **Event taxonomy:** classify event products by purpose, seasonality, destination, mode of travel, duration, activities and target segment. This becomes structured data for SENSE Events, not a free-text tag list.
+- **Event economic-impact measurement:** separate direct spend from indirect effects and avoid treating projected local benefit as measured impact. Define source, method, time period and confidence for each metric.
+- **Venue and experience design:** combine natural, recreational and cultural assets with accommodation, hospitality and local services; verify permissions, capacity, accessibility and safety.
+- **Stakeholder operations:** map government/regulatory bodies, professional organizations, operators, venue owners, suppliers and community partners with explicit roles and approval evidence.
+- **Campaign distribution:** coordinate digital, social, email and paid campaigns; retain content rights, consent, campaign attribution and spend evidence.
+- **Audience segmentation:** use geographic, demographic, psychographic and behavioral segments only when relevant, lawful and transparently collected; do not infer sensitive traits.
+- **Sustainability and ethics:** include conservation, cultural heritage, host-community benefit, waste, transport, accessibility and visitor conduct in event briefs and post-event evaluation.
+- **3D event/destination advertising:** build event overlays and temporary installations on the physical-style regional maquette system in #71; show venue, access, routes and nearby attractions in a shared geographic scene. Mark conceptual renders as proposals, not existing facilities.
+- **Competitions and initiatives:** use the lifecycle, consent, moderation, judging and verified-impact rules in #74 for photo challenges, discovery tasks and event competitions.
+
+### Current course dashboard states (latest verified per course)
+
+| Course | Latest confirmed progress | Notes |
+|---|---|---|
+| C1 — Government Tourism Strategies & Policies | 80% (4/5) | M1–M4 complete; feedback survey pending; 0 course certificates. |
+| C2 — Tourism SME Management | 83% (5/6) | M1–M5 complete; feedback survey pending. |
+| C3 — Experiential Tourism Tour Operations | 0% (0/6) | M1 opened and now In Progress, but SCORM rendered blank in browser automation; no completion claimed. |
+| C4 — Events Planning & Design | 16% (1/6) | M1 complete; feedback survey and M2–M5 remain. |
+
+- 2026-12-22: Completed C4 M1 after 8/8 SCORM sections and objective activities were inspected; dashboard showed 16% (1/6).
