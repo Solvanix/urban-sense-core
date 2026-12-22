@@ -1,8 +1,8 @@
 # SENSE Idea Vault — Initial Idea & Concept Register
 
-**Status:** Initial capture / not a prioritised delivery backlog  
-**Capture date:** 2026-12-23  
-**Canonical portfolio:** GitHub account `Solvanix`  
+**Status:** Initial capture / not a prioritised delivery backlog
+**Capture date:** 2026-12-23
+**Canonical portfolio:** GitHub account `Solvanix`
 **Purpose:** Preserve the origin, intent, evolution, relationships and future options of ideas across SENSE conversations, repositories, prototypes and research.
 
 > This register is deliberately broader than the current codebase. An idea is not discarded because it has no repository, no budget, no implementation, or because a related prototype was paused. Entries below are first-pass captures from the project context and inspected repository documentation. Exact ChatGPT conversation links and full provenance are pending the ChatGPT browser connection and a conversation-by-conversation review.
