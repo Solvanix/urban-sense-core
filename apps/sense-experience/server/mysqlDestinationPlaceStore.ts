@@ -99,8 +99,13 @@ export function createMysqlDestinationPlaceStore(): DestinationPlaceStore {
           .where(and(eq(sxDestinationPlace.id, place.id), eq(sxDestinationPlace.status, expectedStatus)))
           .limit(1);
         if (!current) throw new Error("Destination place changed during review; reload before retrying.");
-        await transaction.update(sxDestinationPlace).set(placeValues(place))
+        const [updateResult] = await transaction.update(sxDestinationPlace).set(placeValues(place))
           .where(and(eq(sxDestinationPlace.id, place.id), eq(sxDestinationPlace.status, expectedStatus)));
+        // The conditional UPDATE is the concurrency gate: only the reviewer that
+        // changes exactly one row may append the corresponding audit event.
+        if (updateResult.affectedRows !== 1) {
+          throw new Error("Destination place changed during review; reload before retrying.");
+        }
         await transaction.insert(sxDestinationPlaceReviewEvent).values(eventValues(event));
       });
     },
