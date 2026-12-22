@@ -98,7 +98,7 @@ The following classification combines the signed-in GitHub inventory with the cu
 |---|---|---|---|
 | STEAM Forge / plant recognition | `Solvanix/STEAM_Forge` | Education / AI experiment | Notebook repository; inspect data, license and reproducibility |
 | Switchers Lab | `Solvanix/Switchers_Lab` | Education / ML experiment | Description identifies flower classification; validate model, dataset and deployment |
-| Switchers Hub | `Solvanix/Switchers_Hub` | Learning / community workspace | Purpose and current state need audit |
+| Switchers Hub | `Solvanix/Switchers_Hub` | STEAM Nexus learning / portfolio hub | README describes an earlier STEAM Nexus ecosystem and links to legacy repository names; current repository is private. Preserve references and reconcile missing historical names before retiring or recreating anything. |
 | Switchers Urban-Sense materials | `Solvanix/switchers-urban-sense` | Learning-to-product bridge | Documentation repository; not a standalone deployed product |
 | Digital Media Capstone Review | `Solvanix/digital-media-capstone-review-2026` | Internal education/editorial archive | Private archive; preserve access restrictions |
 | Civibot | `MABAVira/Civibot` | Related robotics initiative | Public repository description identifies AI/IoT/embedded mobility and sustainability |
@@ -160,6 +160,9 @@ A first code inspection changes the earlier provisional classification:
 - `server/routers/providerDrafts.ts` uses protected procedures and requires processing consent; `drizzle/schema.ts` stores private provider drafts. `server/routers/publications.ts` exposes a narrow publication manifest with explicit excluded fields. These are useful product-boundary patterns to review and test.
 - `Solvanix/sense-experience-platform` is a small specification/foundation repository: its README defines the destination model, provenance, rights and verification requirements; no application package manifest was found. The implementation candidate is `urban-sense-core/apps/sense-experience`, whose package manifest and README describe the application, API, schema and tests.
 - **Architecture decision (provisional, evidence-based):** keep `sense-hub` as the public-facing SENSE portfolio and commerce entry point; keep Operations Home as a separate internal read-only control plane. Keep the tourism specification linked to, not confused with, the implementation app. No code or repositories are merged by this decision.
+
+- The README in `Solvanix/Switchers_Hub` names four legacy repository references (`STEAM_Nexus_Hub`, `STEAM_Nexus_Switchers_Lab`, `STEAM_Data_Manager`, `my-online-store`) plus `STEAM-Forge`. The current exact-name lookups returned 404 for four names, while `Solvanix/STEAM_Forge` exists. Treat this as an unresolved historical trail, not deletion evidence; retain it in the Idea Vault until other accounts and conversation provenance are checked.
+
 
 Still required: inspect and run the test suites; verify responsive behaviour and WCAG 2.2 AA manually; inspect Shopify adapter configuration without exposing secrets; verify deployment environment and a safe end-to-end test purchase using test mode only.
 
