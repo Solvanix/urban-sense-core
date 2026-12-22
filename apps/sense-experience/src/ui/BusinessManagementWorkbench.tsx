@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { calculateBusinessMetrics, type BudgetLine, type FundingLine } from "../businessManagement.js";
-import { readJsonArray, writeJson } from "../storage/safeJsonStorage.js";
+import { readJsonArrayResult, writeJson } from "../storage/safeJsonStorage.js";
 
 type OutsourceItem = { task: string; reason: string; deliverable: string; safeguards: string; status: "considering" | "scoped" | "contracted" | "completed" };
 type DigitalItem = { process: string; problem: string; proposedTool: string; accessibility: string; status: "not_started" | "mapping" | "pilot" | "integrated" };
@@ -25,46 +25,83 @@ const empty: BusinessPlan = {
   ], cashOnHand: 0, monthlyIncome: 0, monthlyOperatingCosts: 0,
   digital: [], integrationNotes: "", updatedAt: ""
 };
-function readPlans(): BusinessPlan[] {
-  try { return readJsonArray<BusinessPlan>(window.localStorage, storageKey); }
-  catch { return []; }
+function readPlans(): { plans: BusinessPlan[]; notice: string; storageStatus: "ok" | "missing" | "invalid" | "unavailable" } {
+  try {
+    const result = readJsonArrayResult<BusinessPlan>(window.localStorage, storageKey);
+    if (result.status === "invalid") {
+      return { plans: [], storageStatus: result.status, notice: "تعذر قراءة الخطط السابقة بسبب بيانات تالفة أو بصيغة غير متوقعة. لم تُحذف البيانات؛ تم إيقاف الحفظ والحذف لحماية البيانات الأصلية." };
+    }
+    if (result.status === "unavailable") {
+      return { plans: [], storageStatus: result.status, notice: "تخزين المتصفح غير متاح حالياً. يمكنك العمل مؤقتاً، لكن لا تعتمد على الحفظ المحلي." };
+    }
+    return { plans: result.value, storageStatus: result.status, notice: "حوّل مبادئ الإدارة إلى قرارات وخطط قابلة للمراجعة، دون خلط التوقعات بالنتائج الفعلية." };
+  } catch {
+    return { plans: [], storageStatus: "unavailable", notice: "تخزين المتصفح غير متاح حالياً. يمكنك العمل مؤقتاً، لكن لا تعتمد على الحفظ المحلي." };
+  }
 }
 const money = (value: number | null) => value === null ? "غير محسوب" : value.toLocaleString("en-US", { maximumFractionDigits: 2 });
 
 export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href: string) => void }) {
-  const [plans, setPlans] = useState<BusinessPlan[]>(readPlans);
+  const [initial] = useState(readPlans);
+  const [plans, setPlans] = useState<BusinessPlan[]>(initial.plans);
+  const [storageCorrupt] = useState(initial.storageStatus === "invalid");
   const [draft, setDraft] = useState<BusinessPlan>(empty);
   const [editing, setEditing] = useState(false);
-  const [notice, setNotice] = useState("حوّل مبادئ الإدارة إلى قرارات وخطط قابلة للمراجعة، دون خلط التوقعات بالنتائج الفعلية.");
+  const [notice, setNotice] = useState(initial.notice);
   const metrics = useMemo(() => calculateBusinessMetrics(draft), [draft]);
   function set<K extends keyof BusinessPlan>(field: K, value: BusinessPlan[K]) {
     setDraft(current => ({ ...current, [field]: value }));
   }
   function persist(next: BusinessPlan[]): boolean {
-    setPlans(next);
-    try { return writeJson(window.localStorage, storageKey, next); }
-    catch { return false; }
+    if (storageCorrupt) {
+      setNotice("أوقفنا الحفظ والحذف لأن بيانات التخزين السابقة غير صالحة. استعد نسخة البيانات أو افحصها قبل أي كتابة جديدة.");
+      return false;
+    }
+    try {
+      const stored = writeJson(window.localStorage, storageKey, next);
+      if (stored) setPlans(next);
+      return stored;
+    } catch {
+      return false;
+    }
   }
   function save() {
+    if (storageCorrupt) {
+      setNotice("لم نحفظ الخطة حتى لا نستبدل بيانات سابقة قد تكون قابلة للاسترداد. احتفظ بمحتوى النموذج وانسخه خارج الصفحة قبل المتابعة.");
+      return;
+    }
     if (!draft.name.trim() || !draft.purpose.trim() || !draft.ownerRole.trim()) {
       setNotice("أدخل اسم الخطة والغرض منها والدور المسؤول قبل الحفظ.");
       return;
     }
     const item = { ...draft, id: draft.id || `BIZ-${Date.now()}`, updatedAt: new Date().toISOString() };
     const stored = persist([item, ...plans.filter(plan => plan.id !== item.id)]);
-    setDraft(empty); setEditing(false);
-    setNotice(stored
-      ? "حُفظت الخطة محلياً على هذا الجهاز فقط. لم تُرسل إلى خادم أو جهة تمويل."
-      : "تم تحديث العرض الحالي، لكن تعذر الحفظ في تخزين المتصفح. صدّر نسخة JSON قبل مغادرة الصفحة.");
+    if (stored) {
+      setDraft(empty); setEditing(false);
+      setNotice("حُفظت الخطة محلياً على هذا الجهاز فقط. لم تُرسل إلى خادم أو جهة تمويل.");
+    } else {
+      setNotice("تعذر الحفظ في تخزين المتصفح؛ أبقينا بياناتك في النموذج ولم نفرغه. انسخ محتوى الخطة خارج الصفحة قبل مغادرتها؛ التصدير معطل لأن القائمة المقروءة لا تحتوي البيانات التالفة.");
+    }
   }
   function edit(plan: BusinessPlan) { setDraft(plan); setEditing(true); setNotice("تعديل الخطة المختارة."); }
+  function discardDraft(action: "new" | "cancel") {
+    const hasContent = JSON.stringify(draft) !== JSON.stringify(empty);
+    if (hasContent && !window.confirm("لديك بيانات في النموذج لم تُحفظ. هل تريد التخلص منها؟ يمكنك إلغاء العملية والعودة إلى المسودة.")) return;
+    setDraft(empty);
+    setEditing(false);
+    setNotice(action === "new" ? "بدأت خطة جديدة." : "أُلغي التعديل وعاد النموذج إلى حالته الفارغة.");
+  }
   function remove(id: string) {
     const stored = persist(plans.filter(plan => plan.id !== id));
     setNotice(stored
       ? "حُذفت الخطة من التخزين المحلي لهذا المتصفح."
-      : "حُذفت من العرض الحالي، لكن تعذر تحديث التخزين المحلي.");
+      : "تعذر تحديث التخزين؛ أبقينا الخطة في القائمة ولم نعتبرها محذوفة.");
   }
   function exportData() {
+    if (storageCorrupt) {
+      setNotice("التصدير متوقف لأن القائمة المعروضة فارغة نتيجة تعذر قراءة البيانات الأصلية؛ لن ننشئ نسخة احتياطية مضللة.");
+      return;
+    }
     const blob = new Blob([JSON.stringify({ schemaVersion: 1, scope: "SENSE internal planning", exportedAt: new Date().toISOString(), plans }, null, 2)], { type: "application/json;charset=utf-8" });
     const url = URL.createObjectURL(blob); const anchor = document.createElement("a");
     anchor.href = url; anchor.download = "sense-business-management-plans.json"; anchor.click(); URL.revokeObjectURL(url);
@@ -122,8 +159,8 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
       <p className="biz-muted">مساحة عمل داخلية تساعد فريق SENSE على تحويل الحوكمة والرؤية والاستراتيجية والاستعانة بمصادر خارجية والتمويل والتخطيط المالي والتحول الرقمي إلى قرارات قابلة للتتبع.</p>
       <div className="biz-note"><b>حدود النسخة:</b> أداة تخطيط محلية فقط. لا تمثل نظاماً محاسبياً، ولا طلب تمويل، ولا عقداً، ولا تكاملاً حياً. افصل المنحة عن الإيراد، والتمويل المطلوب أو الموافق عليه عن المبلغ المستلم فعلياً. لا تدخل بيانات شخصية أو أسراراً أو بيانات مصرفية.</div>
       <div className="biz-actions">
-        <button className="primary" onClick={() => { setDraft(empty); setEditing(false); setNotice("بدأت خطة جديدة."); }}>+ خطة جديدة</button>
-        <button onClick={exportData}>تصدير الخطط JSON</button>
+        <button className="primary" onClick={() => discardDraft("new")}>+ خطة جديدة</button>
+        <button onClick={exportData} disabled={storageCorrupt} title={storageCorrupt ? "التصدير متوقف لحماية البيانات غير المقروءة" : undefined}>تصدير الخطط JSON</button>
       </div>
       <section className="biz-panel">
         <h2>{editing ? "تعديل خطة العمل" : "تعريف الخطة"}</h2>
@@ -203,7 +240,7 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
         <button onClick={addDigital}>+ إضافة عملية للتحول الرقمي</button>
         <label className="biz-field" style={{marginTop:14}}><span>ملاحظات التكامل والملكية ومصدر الحقيقة</span><textarea value={draft.integrationNotes} onChange={e => set("integrationNotes",e.target.value)} placeholder="من يملك البيانات؟ ما النظام المرجعي؟ ما الذي لا نربطه؟" /></label>
       </section>
-      <div className="biz-actions"><button className="primary" onClick={save}>حفظ الخطة محلياً</button><button onClick={() => { setDraft(empty); setEditing(false); }}>إلغاء التعديل</button></div>
+      <div className="biz-actions"><button className="primary" onClick={save}>حفظ الخطة محلياً</button><button onClick={() => discardDraft("cancel")}>إلغاء التعديل</button></div>
       <p className="biz-notice" role="status" aria-live="polite">{notice}</p>
       <section className="biz-panel">
         <h2>الخطط المحفوظة على هذا الجهاز</h2>
