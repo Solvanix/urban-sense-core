@@ -3,8 +3,9 @@ import { CommunityValidationPage } from "./CommunityValidationPage.js";
 import { SurveyFeatureGuidePage } from "./SurveyFeatureGuidePage.js";
 import { LiveVisitStatus } from "./LiveVisitStatus.js";
 import { SeminarBookingCard } from "./SeminarBookingCard.js";
+import { JourneyStoryExperience } from "./JourneyStoryExperience.js";
 
-type PublicPage = "home" | "discover" | "booking" | "partners" | "vision" | "readiness" | "survey-guide" | "community";
+type PublicPage = "home" | "discover" | "booking" | "partners" | "vision" | "readiness" | "survey-guide" | "community" | "journey";
 type Category = "الكل" | "تراث" | "طعام" | "طبيعة" | "حرفة";
 export type ExperienceScope = "al-eizariya" | "palestine";
 
@@ -93,12 +94,14 @@ export function getPublicPage(pathname: string): PublicPage {
   if (["/جاهزية-المزود", "/provider-readiness"].includes(decodedPath)) return "readiness";
   if (["/دليل-الميزات", "/feature-guide"].includes(decodedPath)) return "survey-guide";
   if (["/تحقق-مجتمعي", "/community-validation"].includes(decodedPath)) return "community";
+  if (["/عش-الحكاية", "/عِش-الحكاية", "/story-journey"].includes(decodedPath)) return "journey";
   return "home";
 }
 
 const publicLinks = [
   { href: "/", label: "الرئيسية" },
   { href: "/اكتشف", label: "اكتشف" },
+  { href: "/عش-الحكاية", label: "عِش الحكاية" },
   { href: "/حجزي", label: "خطة يومي" },
   { href: "/للشركاء", label: "للشركاء" },
   { href: "/تحقق-مجتمعي", label: "نختبر معًا" },
@@ -146,6 +149,7 @@ export function TourismPublicSite({ pathname, onNavigate }: { pathname: string; 
       {page === "readiness" && <ReadinessPage onNavigate={onNavigate} />}
       {page === "survey-guide" && <SurveyFeatureGuidePage onNavigate={onNavigate} />}
       {page === "community" && <CommunityValidationPage onNavigate={onNavigate} />}
+      {page === "journey" && <JourneyStoryExperience onNavigate={onNavigate} />}
 
       <footer className="sense-footer">
         <div><span className="sense-footer-mark">س</span><div><strong>SENSE Experience</strong><p>العيزرية تُعاش، لا تُستهلك.</p></div></div>
@@ -162,7 +166,7 @@ function HomePage({ onNavigate, plan, updatePlan, scope, onScopeChange }: { onNa
         <p className="sense-kicker"><span className="sense-kicker-dot" /> SENSE / {scopeLabel(scope)}</p>
         <h1>أنت لا تزور المكان.<br /><em>المكان يزورك.</em></h1>
         <p className="sense-hero-lead">منصة سياحة شاملة تساعدك على اكتشاف المكان والتخطيط للوصول إليه بوضوح وكرامة — مع قصص محلية، مسارات هادئة، ومعلومات تقول ما نعرفه وما لم نتحقق منه بعد.</p>
-        <div className="sense-hero-actions"><button className="sense-primary" onClick={() => onNavigate("/اكتشف")}>ابدأ من هنا <span>←</span></button><button className="sense-text-button" onClick={() => onNavigate("/رؤية-مسؤولة")}>كيف نبني التجربة؟ <span>↗</span></button></div>
+        <div className="sense-hero-actions"><button className="sense-primary" onClick={() => onNavigate("/اكتشف")}>ابدأ من هنا <span>←</span></button><button className="sense-text-button" onClick={() => onNavigate("/عش-الحكاية")}>عِش الحكاية <span>↗</span></button><button className="sense-text-button" onClick={() => onNavigate("/رؤية-مسؤولة")}>كيف نبني التجربة؟ <span>↗</span></button></div>
         <div className="sense-hero-proof"><div><strong>4</strong><span>مسارات أولية</span></div><div><strong>{scope === "al-eizariya" ? "1" : "1+"}</strong><span>{scope === "al-eizariya" ? "بلدة، طبقات" : "فلسطين، بداية محلية"}</span></div><div><strong>0</strong><span>وعود مصطنعة</span></div></div>
       </div>
       <div className="sense-hero-media"><img src="/media/hero.jpg" alt="ممر حجري في البلدة القديمة" /><div className="sense-image-note"><span>01</span><strong>المشهد الأول</strong><small>بين الظل والنور تبدأ الحكاية</small></div><div className="sense-image-stamp">AL<br /><b>EIZARIYA</b></div></div>
