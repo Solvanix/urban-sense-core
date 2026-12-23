@@ -57,6 +57,13 @@
 - [دليل SENSE لتحويل التعلّم إلى منتجات رقمية](learning/SENSE-LEARNING-TO-DIGITAL-PRODUCTS-PLAYBOOK-AR.md): من مصدر التعلم إلى المشكلة والاختبار والمواصفة وIssue وPR والقياس.
 - [قالب بطاقة المنتج](learning/templates/PRODUCT-BRIEF-TEMPLATE-AR.md): بطاقة موحدة لتوثيق الفرضية والتحقق ونطاق MVP والبيانات والإتاحة والتنفيذ.
 
+### التعلّم وتحويله إلى منتجات رقمية
+
+- [دليل SENSE لتحويل التعلّم إلى منتجات رقمية](learning/SENSE-LEARNING-TO-DIGITAL-PRODUCTS-PLAYBOOK-AR.md)
+- [قالب بطاقة المنتج](learning/templates/PRODUCT-BRIEF-TEMPLATE-AR.md)
+- [خريطة معرفة دورات Maharat وتطبيقاتها](learning/MAHARAT-COURSE-KNOWLEDGE-MAP-2026-12-23-AR.md) — المفاهيم المستخرجة وحدود الثقة ومقترحات تحويلها.
+- [مخطط SENSE للسياحة والتجارب والعمليات](products/SENSE-TOURISM-EXPERIENCE-OPERATIONS-BLUEPRINT-AR.md) — حدود المنتجات ودورات التشغيل والأدلة والموردون والحملات والفعاليات.
+
 ### البحث والسجل
 
 يضم [`research/`](research/) تحليلات مقيدة بالمصادر عن التحديات، والتعلّم، والرؤية الحاسوبية، والمراجع العامة. أما سجل المصادر والأرشيف فيبدأ من [`LEGACY-SOURCE-REGISTER.md`](LEGACY-SOURCE-REGISTER.md) و[`ARCHIVE-INTAKE-2026-08-19.md`](ARCHIVE-INTAKE-2026-08-19.md).
