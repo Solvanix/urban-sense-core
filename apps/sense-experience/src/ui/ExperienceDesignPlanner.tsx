@@ -15,7 +15,23 @@ const emptyDraft: ExperiencePlanDraft = {
 function loadDraft(): ExperiencePlanDraft {
   try {
     const saved = window.localStorage.getItem(storageKey);
-    return saved ? createExperiencePlanDraft(JSON.parse(saved) as ExperiencePlanDraft) : emptyDraft;
+    if (!saved) return emptyDraft;
+    const parsed = JSON.parse(saved) as Partial<ExperiencePlanDraft>;
+    const migrated = {
+      ...emptyDraft,
+      ...parsed,
+      marketTestStatus: parsed.marketTestStatus ?? "not_started",
+      marketTestTargetSegment: parsed.marketTestTargetSegment ?? "",
+      marketTestObjective: parsed.marketTestObjective ?? "",
+      marketTestSuccessMetrics: parsed.marketTestSuccessMetrics ?? "",
+      marketTestDesign: parsed.marketTestDesign ?? "",
+      marketTestPrototype: parsed.marketTestPrototype ?? "",
+      marketTestArea: parsed.marketTestArea ?? "",
+      marketTestExecutionSummary: parsed.marketTestExecutionSummary ?? "",
+      marketTestEvidenceSummary: parsed.marketTestEvidenceSummary ?? "",
+      marketTestDecision: parsed.marketTestDecision ?? "pending"
+    };
+    return createExperiencePlanDraft(migrated);
   } catch {
     return emptyDraft;
   }
@@ -58,7 +74,7 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
     } catch {
       setSaved(false);
       setMessage("راجع الحقول المطلوبة وحدودها قبل الحفظ.");
-      setErrors(["تحقق من الحقول المطلوبة: الاسم والموضوع والهدف والجمهور والمنطقة وخطة الوصول والسلامة ودليل السوق والاستدامة والتغذية الراجعة. راجع أيضاً حدود المدة والعدد والميزانية."]);
+      setErrors(["تحقق من الحقول المطلوبة: الاسم والموضوع والهدف والجمهور والمنطقة وخطة الوصول والسلامة ودليل السوق والاستدامة والتغذية الراجعة. راجع أيضاً حدود المدة والعدد والميزانية. إذا اخترت حالة اختبار مخطط أو منفذ أو مقيّم، أكمل أدلتها المطلوبة."]);
     }
   }
 
