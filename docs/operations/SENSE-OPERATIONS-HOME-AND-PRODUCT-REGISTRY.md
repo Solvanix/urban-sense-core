@@ -1,6 +1,6 @@
 # SENSE Operations Home & Product Registry
-**Status:** Architecture proposal / initial inventory  
-**Inventory date:** 2026-12-23  
+**Status:** Architecture proposal / initial inventory
+**Inventory date:** 2026-12-23
 **Source of truth:** This document is a navigational registry, not a claim that every listed repository is production-ready.
 
 ## 1. Purpose
