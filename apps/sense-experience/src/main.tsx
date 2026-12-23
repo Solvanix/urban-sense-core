@@ -3,10 +3,12 @@ import { createRoot } from "react-dom/client";
 import "./styles.css";
 import "./accessibility.css";
 import "./inclusive-tourism.css";
+import "./experience-plan.css";
 import { AccessibilityControls } from "./ui/AccessibilityControls.js";
 import { AccessPlanner } from "./ui/AccessPlanner.js";
 import { ClaimRegistryWorkspace } from "./ui/ClaimRegistryWorkspace.js";
 import { ExperienceStudio } from "./ui/ExperienceStudio.js";
+import { ExperienceDesignPlanner } from "./ui/ExperienceDesignPlanner.js";
 import { ProviderOnboardingApp } from "./ui/ProviderOnboardingApp.js";
 import { TourismPublicSite } from "./ui/TourismPublicSite.js";
 import { TourismReadinessPage } from "./ui/TourismReadinessPage.js";
@@ -36,6 +38,7 @@ function AppRouter() {
   const content = route === "reviewer-queue" ? <ProviderOnboardingApp initialScreen="reviewer" />
     : route === "provider-onboarding" ? <ProviderOnboardingApp />
       : route === "experience-studio" ? <ExperienceStudio onNavigate={navigate} />
+        : route === "experience-design-planner" ? <ExperienceDesignPlanner onNavigate={navigate} />
         : route === "access-planner" ? <AccessPlanner onNavigate={navigate} />
             : route === "claim-registry" ? <ClaimRegistryWorkspace onNavigate={navigate} />
               : route === "tourism-readiness" ? <TourismReadinessPage onNavigate={navigate} />
