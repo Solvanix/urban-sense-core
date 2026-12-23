@@ -1,0 +1,28 @@
+
+/* SENSE Experience Design Planner — local-only MVP */
+.experience-plan-shell{width:min(1180px,calc(100% - 40px));margin:0 auto;padding:34px 0 90px;color:#203e36}
+.experience-plan-header{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:34px;border-radius:22px;color:#f6faf5;background:#174e49}
+.experience-plan-header h1{max-width:760px;margin:10px 0;font-size:clamp(30px,4vw,48px);line-height:1.15}
+.experience-plan-header p:not(.eyebrow){max-width:720px;color:#d1e2d7;line-height:1.9}
+.experience-plan-boundary{margin:18px 0;padding:16px 18px;border:1px solid #dfc98e;border-radius:12px;color:#614b1f;background:#fff9e9;line-height:1.8}
+.experience-plan-form{display:grid;gap:18px}
+.experience-plan-section{padding:26px;border:1px solid #d8e4dc;border-radius:16px;background:#fbfcf9}
+.experience-plan-section h2{margin:6px 0 20px;color:#204a42;font-size:24px}
+.experience-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.experience-plan-section label,.experience-plan-budget label{display:grid;gap:7px;color:#355d51;font-size:13px;font-weight:800}
+.experience-plan-section input,.experience-plan-section textarea,.experience-plan-section select,.experience-plan-budget input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #cbdcd3;border-radius:9px;color:#173b35;background:#fff;font:inherit;font-weight:500}
+.experience-plan-section textarea{resize:vertical;line-height:1.7}
+.experience-plan-wide{grid-column:1/-1}
+.experience-plan-section fieldset{display:grid;gap:12px;margin:20px 0 0;padding:18px;border:1px solid #d4e0d8;border-radius:12px}
+.experience-plan-section legend{padding:0 7px;color:#204a42;font-weight:800}
+.experience-plan-section fieldset p{margin:0;color:#72857b;font-size:12px;line-height:1.7}
+.experience-plan-budget{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.experience-plan-total{grid-column:1/-1;display:grid;gap:5px;padding:16px;border-radius:12px;color:#eff8ef;background:#20564c}
+.experience-plan-total strong{font-size:25px}
+.experience-plan-total small{color:#c8ded1;line-height:1.6}
+.experience-plan-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:18px;border:1px solid #d8e4dc;border-radius:14px;background:#fff}
+.experience-plan-actions p{flex-basis:100%;margin:0;color:#315c4f;line-height:1.7}
+.experience-plan-actions ul{flex-basis:100%;margin:0;color:#8a3e32}
+.experience-plan-actions button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:760px){.experience-plan-shell{width:calc(100% - 24px);padding-top:16px}.experience-plan-header{display:grid;padding:22px}.experience-plan-grid{grid-template-columns:1fr}.experience-plan-budget{grid-template-columns:repeat(2,minmax(0,1fr))}.experience-plan-section{padding:18px}.experience-plan-actions{display:grid}.experience-plan-actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){.experience-plan-shell *{scroll-behavior:auto!important;transition:none!important}}
