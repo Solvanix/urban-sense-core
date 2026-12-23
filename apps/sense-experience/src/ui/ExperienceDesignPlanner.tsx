@@ -146,7 +146,6 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
             <label><span>القرار بعد التقييم</span><select value={draft.marketTestDecision} onChange={(e) => update("marketTestDecision", e.target.value as ExperiencePlanDraft["marketTestDecision"])}><option value="pending">لم يُحسم</option><option value="launch">الإطلاق</option><option value="iterate">تكرار وتحسين الاختبار</option><option value="pivot">تغيير الاتجاه</option></select></label>
           </div>
         </fieldset>
-        </div>
         <div className="experience-plan-budget">
           <label><span>تطوير التجربة</span><input type="number" min={0} max={1000000} value={draft.developmentBudget} onChange={(e) => update("developmentBudget", Number(e.target.value))} /></label>
           <label><span>التسويق</span><input type="number" min={0} max={1000000} value={draft.marketingBudget} onChange={(e) => update("marketingBudget", Number(e.target.value))} /></label>
