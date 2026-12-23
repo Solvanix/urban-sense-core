@@ -29,6 +29,20 @@ export function JourneyStoryExperience({ onNavigate }: { onNavigate: (href: stri
   const active = chapters[activeIndex] ?? chapters[0];
   const progress = useMemo(() => getJourneyProgress(completed), [completed]);
   const modeDescription = modes.find((item) => item.id === mode)?.description;
+  const storyCard = (
+    <div className="journey-story-card">
+      <span>حكاية مرئية / صوتية</span><h3>مشهد يُروى، لا شريحة تُقرأ</h3><p>{active.story}</p>
+      <small>مساحة إنتاج مخصصة لفيلم قصير أو حلقة وثائقية أو سرد صوتي عند توفر المادة والحقوق والمراجعة.</small>
+    </div>
+  );
+  const missionCard = (
+    <div className="journey-mission-card">
+      <span>دعوة للاستكشاف</span><h3>{active.mission}</h3><p>{active.prompt}</p>
+      <label htmlFor="journey-reflection">ملاحظة شخصية اختيارية</label>
+      <textarea id="journey-reflection" rows={2} value={reflection} onChange={(event) => setReflection(event.target.value)} placeholder="اكتب لنفسك ما تريد تذكره..." />
+      <small>هذه الملاحظة لا تُحفظ ولا تُرسل.</small>
+    </div>
+  );
 
   function toggleComplete(id: string) {
     setCompleted((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
@@ -91,16 +105,9 @@ export function JourneyStoryExperience({ onNavigate }: { onNavigate: (href: stri
             <span className="journey-label">{active.status}</span>
             <h2>{active.title}</h2>
             <p className="journey-chapter-description">{active.description}</p>
-            <div className="journey-story-card">
-              <span>حكاية مرئية / صوتية</span><h3>مشهد يُروى، لا شريحة تُقرأ</h3><p>{active.story}</p>
-              <small>مساحة إنتاج مخصصة لفيلم قصير أو حلقة وثائقية أو سرد صوتي عند توفر المادة والحقوق والمراجعة.</small>
-            </div>
-            <div className="journey-mission-card">
-              <span>دعوة للاستكشاف</span><h3>{active.mission}</h3><p>{active.prompt}</p>
-              <label htmlFor="journey-reflection">ملاحظة شخصية اختيارية</label>
-              <textarea id="journey-reflection" rows={2} value={reflection} onChange={(event) => setReflection(event.target.value)} placeholder="اكتب لنفسك ما تريد تذكره..." />
-              <small>هذه الملاحظة لا تُحفظ ولا تُرسل.</small>
-            </div>
+            {mode === "explore" ? missionCard : storyCard}
+            {mode === "explore" ? storyCard : missionCard}
+            {mode === "calm" && <p className="journey-calm-note">خذ وقتك. يمكنك الاكتفاء بمحطة واحدة، والعودة لاحقًا دون ترتيب إلزامي أو سباق لإكمال الرحلة.</p>}
             <div className="journey-chapter-actions">
               <button type="button" className={completed.includes(active.id) ? "journey-complete done" : "journey-complete"} onClick={() => toggleComplete(active.id)}>{completed.includes(active.id) ? "أُنجز استكشاف هذه المحطة ✓" : "أنهيت استكشاف المحطة"}</button>
               <div><button type="button" className="journey-step-button" disabled={activeIndex === 0} onClick={() => moveTo(activeIndex - 1)}>السابق</button><button type="button" className="journey-step-button next" disabled={activeIndex === chapters.length - 1} onClick={() => moveTo(activeIndex + 1)}>المحطة التالية ←</button></div>
