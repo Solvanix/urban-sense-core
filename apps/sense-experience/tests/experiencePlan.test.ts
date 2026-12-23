@@ -15,6 +15,16 @@ const validDraft: ExperiencePlanDraft = {
   accessibilityPlan: "التحقق ميدانياً من المدخل والسطح والجلوس ودورات المياه والبدائل قبل الإعلان.",
   safetyRisks: "تحديد المخاطر المرتبطة بالأدوات والمواد وتعيين مسؤول وإجراء إيقاف آمن.",
   marketEvidence: "مقابلات أولية مع زوار محتملين ومراجعة عروض مشابهة بتاريخ محدد.",
+  marketTestStatus: "not_started",
+  marketTestTargetSegment: "",
+  marketTestObjective: "",
+  marketTestSuccessMetrics: "",
+  marketTestDesign: "",
+  marketTestPrototype: "",
+  marketTestArea: "",
+  marketTestExecutionSummary: "",
+  marketTestEvidenceSummary: "",
+  marketTestDecision: "pending",
   feedbackMethod: "سؤال ختامي وملاحظة اختيارية بعد التجربة.",
   sustainabilityActions: "شراء مدخلات محلية وتقليل النفايات وتوضيح الأثر للمضيف.",
   developmentBudget: 100,
@@ -36,6 +46,41 @@ describe("experience design planner", () => {
   it("limits group size to a practical bounded range", () => {
     expect(() => createExperiencePlanDraft({ ...validDraft, groupSize: 0 })).toThrow();
     expect(() => createExperiencePlanDraft({ ...validDraft, groupSize: 101 })).toThrow();
+  });
+
+
+  it("requires the nine-step test plan fields before a test can be marked planned", () => {
+    expect(() => createExperiencePlanDraft({ ...validDraft, marketTestStatus: "planned" })).toThrow();
+    expect(createExperiencePlanDraft({
+      ...validDraft,
+      marketTestStatus: "planned",
+      marketTestTargetSegment: "زوار مهتمون بالطعام والثقافة",
+      marketTestObjective: "قياس وضوح القيمة واستعداد الشريحة لطلب التجربة.",
+      marketTestSuccessMetrics: "عدد الاستفسارات المؤهلة ونسبة إكمال التجربة.",
+      marketTestDesign: "اختبار محدود لمدة أسبوع مع مقابلة ختامية وموافقة المشاركين.",
+      marketTestPrototype: "جلسة نموذجية واحدة ببرنامج محدد.",
+      marketTestArea: "منطقة تجريبية معلومة"
+    }).marketTestStatus).toBe("planned");
+  });
+
+  it("does not allow an evaluated market test without execution evidence and a decision", () => {
+    const planned = {
+      ...validDraft,
+      marketTestStatus: "evaluated" as const,
+      marketTestTargetSegment: "زوار مهتمون بالطعام والثقافة",
+      marketTestObjective: "قياس وضوح القيمة واستعداد الشريحة لطلب التجربة.",
+      marketTestSuccessMetrics: "عدد الاستفسارات المؤهلة ونسبة إكمال التجربة.",
+      marketTestDesign: "اختبار محدود لمدة أسبوع مع مقابلة ختامية وموافقة المشاركين.",
+      marketTestPrototype: "جلسة نموذجية واحدة ببرنامج محدد.",
+      marketTestArea: "منطقة تجريبية معلومة"
+    };
+    expect(() => createExperiencePlanDraft(planned)).toThrow();
+    expect(createExperiencePlanDraft({
+      ...planned,
+      marketTestExecutionSummary: "نُفذت جلسة واحدة بموافقة المشاركين وسجلنا ملاحظات دون بيانات تعريفية.",
+      marketTestEvidenceSummary: "ثلاث ملاحظات مكتوبة؛ العينة صغيرة ولا تمثل السوق كله.",
+      marketTestDecision: "iterate"
+    }).marketTestDecision).toBe("iterate");
   });
 
   it("calculates budget totals without inventing revenue", () => {
