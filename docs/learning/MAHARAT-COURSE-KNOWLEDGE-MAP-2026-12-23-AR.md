@@ -24,6 +24,9 @@
 - [Issue #74 — الحملات والمسابقات والتوصية](https://github.com/Solvanix/urban-sense-core/issues/74).
 - [Issue #76 — تخطيط الفعاليات وتشغيلها](https://github.com/Solvanix/urban-sense-core/issues/76).
 - [Issue #65 — حدود مكتب السفر والصلاحيات](https://github.com/Solvanix/urban-sense-core/issues/65).
+- [Issue #37 — C2/M5: الحوكمة والتمويل والميزانية](https://github.com/Solvanix/urban-sense-core/issues/37).
+- [Issue #75 — استراتيجية الوجهة والحوكمة والأصول والمؤشرات والمخاطر](https://github.com/Solvanix/urban-sense-core/issues/75).
+- [Issue #77 — محرك الجمهور إلى الإيراد والاقتصاديات الوحدوية](https://github.com/Solvanix/urban-sense-core/issues/77).
 
 لا تنشئ هذه الوثيقة نسخاً جديدة من هذه الأعمال؛ أضيفت تفاصيل C3 M4/M5 لتكميل السجل.
 
