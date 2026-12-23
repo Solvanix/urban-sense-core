@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { createExperiencePlanDraft, totalExperiencePlanBudget, type ExperiencePlanDraft } from "../onboarding/experiencePlan.js";
 
 const storageKey = "sense-experience-design-plan-v1";
@@ -45,7 +45,7 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
     setSaved(false);
   }
 
-  function save(event: React.FormEvent<HTMLFormElement>) {
+  function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     try {
       const valid = createExperiencePlanDraft({ ...draft, activities: draft.activities.filter((item) => item.trim()) });
@@ -57,7 +57,7 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
     } catch (error) {
       setSaved(false);
       setMessage("راجع الحقول المطلوبة وحدودها قبل الحفظ.");
-      setErrors(error instanceof Error ? [error.message] : ["البيانات غير مكتملة."]);
+      setErrors(["تحقق من الحقول المطلوبة: الاسم والموضوع والهدف والجمهور والمنطقة وخطة الوصول والسلامة ودليل السوق والاستدامة والتغذية الراجعة. راجع أيضاً حدود المدة والعدد والميزانية."]);
     }
   }
 
