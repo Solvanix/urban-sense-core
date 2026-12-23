@@ -1,0 +1,134 @@
+import { useState } from "react";
+import { createExperiencePlanDraft, totalExperiencePlanBudget, type ExperiencePlanDraft } from "../onboarding/experiencePlan.js";
+
+const storageKey = "sense-experience-design-plan-v1";
+
+const emptyDraft: ExperiencePlanDraft = {
+  title: "", theme: "", objective: "", targetAudience: "", locationArea: "",
+  durationMinutes: 90, groupSize: 10, format: "guided_walk", activities: ["", ""],
+  equipment: "", accessibilityPlan: "", safetyRisks: "", marketEvidence: "",
+  feedbackMethod: "", sustainabilityActions: "", developmentBudget: 0,
+  marketingBudget: 0, operatingBudget: 0, contingencyBudget: 0, privateNotes: ""
+};
+
+function loadDraft(): ExperiencePlanDraft {
+  try {
+    const saved = window.localStorage.getItem(storageKey);
+    return saved ? createExperiencePlanDraft(JSON.parse(saved) as ExperiencePlanDraft) : emptyDraft;
+  } catch {
+    return emptyDraft;
+  }
+}
+
+const formatLabels: Record<ExperiencePlanDraft["format"], string> = {
+  guided_walk: "جولة إرشادية",
+  workshop: "ورشة عملية",
+  tasting: "تذوق وطعام",
+  farm_visit: "زيارة زراعية",
+  cultural_activity: "نشاط ثقافي",
+  mixed: "تجربة متعددة الأنشطة"
+};
+
+export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: string) => void }) {
+  const [draft, setDraft] = useState<ExperiencePlanDraft>(loadDraft);
+  const [message, setMessage] = useState("");
+  const [saved, setSaved] = useState(false);
+  const [errors, setErrors] = useState<string[]>([]);
+
+  function update<K extends keyof ExperiencePlanDraft>(field: K, value: ExperiencePlanDraft[K]) {
+    setDraft((current) => ({ ...current, [field]: value }));
+    setSaved(false);
+  }
+
+  function updateActivity(index: number, value: string) {
+    setDraft((current) => ({ ...current, activities: current.activities.map((item, i) => i === index ? value : item) }));
+    setSaved(false);
+  }
+
+  function save(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    try {
+      const valid = createExperiencePlanDraft({ ...draft, activities: draft.activities.filter((item) => item.trim()) });
+      window.localStorage.setItem(storageKey, JSON.stringify(valid));
+      setDraft(valid);
+      setErrors([]);
+      setSaved(true);
+      setMessage("حُفظ مخطط التجربة محلياً على هذا الجهاز. لم يُرسل إلى خادم أو مزوّد ولم يُنشر.");
+    } catch (error) {
+      setSaved(false);
+      setMessage("راجع الحقول المطلوبة وحدودها قبل الحفظ.");
+      setErrors(error instanceof Error ? [error.message] : ["البيانات غير مكتملة."]);
+    }
+  }
+
+  function clearDraft() {
+    window.localStorage.removeItem(storageKey);
+    setDraft(emptyDraft);
+    setErrors([]);
+    setSaved(false);
+    setMessage("حُذفت المسودة المحلية من هذا الجهاز.");
+  }
+
+  const budgetTotal = totalExperiencePlanBudget(draft);
+
+  return <main id="main-content" tabIndex={-1} className="experience-plan-shell" dir="rtl">
+    <header className="experience-plan-header">
+      <div><p className="eyebrow">SENSE EXPERIENCE DESIGN</p><h1>من فكرة التجربة إلى خطة قابلة للاختبار</h1><p>حوّل الموضوع والهدف والجمهور إلى أنشطة واحتياجات وصول وسلامة وميزانية ودليل سوق. هذه مساحة تخطيط داخلية وليست أداة حجز أو نشر.</p></div>
+      <button type="button" className="secondary" onClick={() => onNavigate("/استديو-التجربة")}>العودة إلى استديو التجربة</button>
+    </header>
+
+    <section className="experience-plan-boundary" role="note">
+      <strong>مسودة محلية فقط:</strong> لا تُرسل البيانات إلى SENSE أو إلى أي مزوّد. لا تؤكد الترخيص أو السلامة أو الإتاحة أو السعر أو توافر التجربة. يلزم تحقق ومراجعة بشرية قبل أي استخدام تشغيلي أو نشر.
+    </section>
+
+    <form className="experience-plan-form" onSubmit={save} noValidate>
+      <section className="experience-plan-section">
+        <p className="eyebrow">01 · الفكرة والتصميم</p><h2>ما التجربة التي نصممها؟</h2>
+        <div className="experience-plan-grid">
+          <label><span>اسم مبدئي للتجربة *</span><input required maxLength={120} value={draft.title} onChange={(e) => update("title", e.target.value)} /></label>
+          <label><span>الموضوع / الفكرة الأساسية *</span><input required maxLength={160} value={draft.theme} onChange={(e) => update("theme", e.target.value)} placeholder="مثلاً: الزيتون والذاكرة المحلية" /></label>
+          <label className="experience-plan-wide"><span>هدف الضيف وما الذي سيتعلمه أو يعيشه؟ *</span><textarea required rows={3} maxLength={400} value={draft.objective} onChange={(e) => update("objective", e.target.value)} /></label>
+          <label><span>الجمهور المستهدف *</span><input required maxLength={180} value={draft.targetAudience} onChange={(e) => update("targetAudience", e.target.value)} placeholder="لا تفترض خصائص حساسة" /></label>
+          <label><span>المنطقة العامة *</span><input required maxLength={120} value={draft.locationArea} onChange={(e) => update("locationArea", e.target.value)} placeholder="منطقة عامة فقط؛ لا عنوان خاص" /></label>
+          <label><span>صيغة التجربة</span><select value={draft.format} onChange={(e) => update("format", e.target.value as ExperiencePlanDraft["format"])}>{Object.entries(formatLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+          <label><span>المدة بالدقائق</span><input type="number" min={15} max={1440} value={draft.durationMinutes} onChange={(e) => update("durationMinutes", Number(e.target.value))} /></label>
+          <label><span>العدد المستهدف للمشاركين</span><input type="number" min={1} max={100} value={draft.groupSize} onChange={(e) => update("groupSize", Number(e.target.value))} /></label>
+        </div>
+        <fieldset><legend>الأنشطة ومراحل التجربة *</legend><p>أضف ما يحدث فعلياً، لا عبارات ترويجية عامة.</p>{draft.activities.map((activity, index) => <label key={index}><span>النشاط {index + 1}</span><input value={activity} maxLength={220} onChange={(e) => updateActivity(index, e.target.value)} /></label>)}<button type="button" className="quiet" disabled={draft.activities.length >= 8} onClick={() => update("activities", [...draft.activities, ""])}>إضافة نشاط</button></fieldset>
+      </section>
+
+      <section className="experience-plan-section">
+        <p className="eyebrow">02 · المشاركون والتشغيل</p><h2>ما الذي يحتاجه المشاركون؟</h2>
+        <div className="experience-plan-grid">
+          <label className="experience-plan-wide"><span>المعدات والتقنيات والمهارات المطلوبة</span><textarea rows={3} maxLength={500} value={draft.equipment} onChange={(e) => update("equipment", e.target.value)} /></label>
+          <label className="experience-plan-wide"><span>خطة الوصول الشامل والبدائل *</span><textarea required rows={3} maxLength={700} value={draft.accessibilityPlan} onChange={(e) => update("accessibilityPlan", e.target.value)} placeholder="افحص المسار والسطح والدرج والجلوس ودورات المياه واللغة والبدائل. اكتب المجهول بوضوح." /></label>
+          <label className="experience-plan-wide"><span>المخاطر وإجراءات السلامة والمسؤول *</span><textarea required rows={3} maxLength={700} value={draft.safetyRisks} onChange={(e) => update("safetyRisks", e.target.value)} placeholder="حدد المخاطر، المسؤول، الإجراء الوقائي، وخطة الإيقاف أو الطوارئ." /></label>
+          <label className="experience-plan-wide"><span>التغذية الراجعة: كيف سنسمع صوت المشارك؟ *</span><textarea required rows={2} maxLength={400} value={draft.feedbackMethod} onChange={(e) => update("feedbackMethod", e.target.value)} /></label>
+        </div>
+      </section>
+
+      <section className="experience-plan-section">
+        <p className="eyebrow">03 · السوق والاستدامة والميزانية</p><h2>هل يمكن اختبارها بمسؤولية؟</h2>
+        <div className="experience-plan-grid">
+          <label className="experience-plan-wide"><span>دليل السوق أو فرضية تحتاج اختباراً *</span><textarea required rows={3} maxLength={700} value={draft.marketEvidence} onChange={(e) => update("marketEvidence", e.target.value)} placeholder="مصدر الدليل، تاريخ جمعه، العينة أو طريقة التحقق، وما لا نعرفه بعد." /></label>
+          <label className="experience-plan-wide"><span>إجراءات الاستدامة والأثر المحلي *</span><textarea required rows={3} maxLength={700} value={draft.sustainabilityActions} onChange={(e) => update("sustainabilityActions", e.target.value)} placeholder="المنافع المحلية، التراث، البيئة، الطاقة والمياه والنفايات. لا تدّع أثراً رقمياً بلا بيانات." /></label>
+        </div>
+        <div className="experience-plan-budget">
+          <label><span>تطوير التجربة</span><input type="number" min={0} max={1000000} value={draft.developmentBudget} onChange={(e) => update("developmentBudget", Number(e.target.value))} /></label>
+          <label><span>التسويق</span><input type="number" min={0} max={1000000} value={draft.marketingBudget} onChange={(e) => update("marketingBudget", Number(e.target.value))} /></label>
+          <label><span>التشغيل</span><input type="number" min={0} max={1000000} value={draft.operatingBudget} onChange={(e) => update("operatingBudget", Number(e.target.value))} /></label>
+          <label><span>الاحتياطي</span><input type="number" min={0} max={1000000} value={draft.contingencyBudget} onChange={(e) => update("contingencyBudget", Number(e.target.value))} /></label>
+          <div className="experience-plan-total"><span>إجمالي التكاليف المخططة</span><strong>{budgetTotal.toLocaleString("ar")} </strong><small>بلا عملة محددة؛ أضف العملة في ملاحظاتك. هذا مجموع تقديري وليس إيراداً أو ربحاً.</small></div>
+        </div>
+        <label className="experience-plan-wide"><span>ملاحظات داخلية خاصة</span><textarea rows={3} maxLength={1200} value={draft.privateNotes} onChange={(e) => update("privateNotes", e.target.value)} /></label>
+      </section>
+
+      <footer className="experience-plan-actions">
+        <button type="submit" className="primary">{saved ? "تم حفظ المسودة" : "حفظ مخطط التجربة محلياً"}</button>
+        <button type="button" className="quiet" onClick={clearDraft}>حذف المسودة من هذا الجهاز</button>
+        <p role="status" aria-live="polite">{message}</p>
+        {errors.length > 0 && <ul aria-label="أخطاء التحقق">{errors.map((error, index) => <li key={index}>{error}</li>)}</ul>}
+      </footer>
+    </form>
+  </main>;
+}
