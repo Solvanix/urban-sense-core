@@ -54,7 +54,7 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
       setErrors([]);
       setSaved(true);
       setMessage("حُفظ مخطط التجربة محلياً على هذا الجهاز. لم يُرسل إلى خادم أو مزوّد ولم يُنشر.");
-    } catch (error) {
+    } catch {
       setSaved(false);
       setMessage("راجع الحقول المطلوبة وحدودها قبل الحفظ.");
       setErrors(["تحقق من الحقول المطلوبة: الاسم والموضوع والهدف والجمهور والمنطقة وخطة الوصول والسلامة ودليل السوق والاستدامة والتغذية الراجعة. راجع أيضاً حدود المدة والعدد والميزانية."]);
