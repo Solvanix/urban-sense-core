@@ -59,6 +59,10 @@
 - [خريطة معرفة دورات Maharat وتطبيقاتها](learning/MAHARAT-COURSE-KNOWLEDGE-MAP-2026-12-23-AR.md) — المفاهيم المستخرجة وحدود الثقة ومقترحات تحويلها.
 - [مخطط SENSE للسياحة والتجارب والعمليات](products/SENSE-TOURISM-EXPERIENCE-OPERATIONS-BLUEPRINT-AR.md) — حدود المنتجات ودورات التشغيل والأدلة والموردون والحملات والفعاليات.
 
+- [مواصفة C3 M4 — تصميم وإدارة التجارب](learning/SENSE-C3-M4-EXPERIENCE-DESIGN-AND-MANAGEMENT-SPEC-AR.md)
+- [مواصفة C3 M5 — تسويق السياحة التجريبية](learning/SENSE-C3-M5-EXPERIENTIAL-TOURISM-MARKETING-SPEC-AR.md)
+- [سجل التغطية والفجوات لدورات Maharat الأربع](learning/MAHARAT-FOUR-COURSES-COVERAGE-AND-REMAINING-GAPS-AR-2026-12-24.md)
+
 ### البحث والسجل
 
 يضم [`research/`](research/) تحليلات مقيدة بالمصادر عن التحديات، والتعلّم، والرؤية الحاسوبية، والمراجع العامة. أما سجل المصادر والأرشيف فيبدأ من [`LEGACY-SOURCE-REGISTER.md`](LEGACY-SOURCE-REGISTER.md) و[`ARCHIVE-INTAKE-2026-08-19.md`](ARCHIVE-INTAKE-2026-08-19.md).
