@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 export const experienceFormats = ["guided_walk", "workshop", "tasting", "farm_visit", "cultural_activity", "mixed"] as const;
+export const marketTestStatuses = ["not_started", "planned", "executed", "evaluated"] as const;
+export const marketTestDecisions = ["pending", "launch", "iterate", "pivot"] as const;
 
 export const experiencePlanSchema = z.object({
   title: z.string().trim().min(4).max(120),
@@ -16,6 +18,16 @@ export const experiencePlanSchema = z.object({
   accessibilityPlan: z.string().trim().min(10).max(700),
   safetyRisks: z.string().trim().min(10).max(700),
   marketEvidence: z.string().trim().min(10).max(700),
+  marketTestStatus: z.enum(marketTestStatuses),
+  marketTestTargetSegment: z.string().trim().max(180),
+  marketTestObjective: z.string().trim().max(400),
+  marketTestSuccessMetrics: z.string().trim().max(400),
+  marketTestDesign: z.string().trim().max(500),
+  marketTestPrototype: z.string().trim().max(500),
+  marketTestArea: z.string().trim().max(180),
+  marketTestExecutionSummary: z.string().trim().max(700),
+  marketTestEvidenceSummary: z.string().trim().max(700),
+  marketTestDecision: z.enum(marketTestDecisions),
   feedbackMethod: z.string().trim().min(5).max(400),
   sustainabilityActions: z.string().trim().min(10).max(700),
   developmentBudget: z.number().min(0).max(1000000),
@@ -23,6 +35,34 @@ export const experiencePlanSchema = z.object({
   operatingBudget: z.number().min(0).max(1000000),
   contingencyBudget: z.number().min(0).max(1000000),
   privateNotes: z.string().trim().max(1200)
+}).superRefine((value, context) => {
+  if (value.marketTestStatus === "not_started") return;
+  const plannedFields: Array<[keyof typeof value, string]> = [
+    ["marketTestTargetSegment", "الشريحة المستهدفة"],
+    ["marketTestObjective", "هدف الاختبار"],
+    ["marketTestSuccessMetrics", "مقاييس النجاح"],
+    ["marketTestDesign", "تصميم الاختبار ومدته وطريقة التغذية الراجعة"],
+    ["marketTestPrototype", "النموذج أو العينة"],
+    ["marketTestArea", "سوق الاختبار"]
+  ];
+  for (const [field, label] of plannedFields) {
+    if (String(value[field]).trim().length < 3) {
+      context.addIssue({ code: "custom", path: [field], message: `أكمل ${label} قبل إعلان الاختبار مخططاً.` });
+    }
+  }
+  if (value.marketTestStatus === "executed" || value.marketTestStatus === "evaluated") {
+    if (value.marketTestExecutionSummary.trim().length < 10) {
+      context.addIssue({ code: "custom", path: ["marketTestExecutionSummary"], message: "سجل ما نُفذ فعلياً قبل تغيير الحالة إلى منفذ." });
+    }
+  }
+  if (value.marketTestStatus === "evaluated") {
+    if (value.marketTestEvidenceSummary.trim().length < 10) {
+      context.addIssue({ code: "custom", path: ["marketTestEvidenceSummary"], message: "أضف ملخص الأدلة والقيود قبل التقييم." });
+    }
+    if (value.marketTestDecision === "pending") {
+      context.addIssue({ code: "custom", path: ["marketTestDecision"], message: "اختر قراراً موثقاً: إطلاق أو تكرار الاختبار أو تغيير الاتجاه." });
+    }
+  }
 });
 
 export type ExperiencePlanDraft = z.infer<typeof experiencePlanSchema>;
