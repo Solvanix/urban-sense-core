@@ -110,3 +110,12 @@ Before any production pilot:
 - SENSE commerce schema: https://github.com/Solvanix/urban_symbolic_city/blob/b97e7e3255dbd24c003d3c192bdba53c7faffa47/apps/sense-platform/drizzle/schema.ts
 - SENSE provider access: https://github.com/Solvanix/urban_symbolic_city/blob/b97e7e3255dbd24c003d3c192bdba53c7faffa47/apps/sense-platform/server/routers/providers.ts
 - SENSE commerce tests: https://github.com/Solvanix/urban_symbolic_city/blob/b97e7e3255dbd24c003d3c192bdba53c7faffa47/apps/sense-platform/server/commerce.router.test.ts
+
+
+## Clarification: external platform references are repository archaeology, not product direction
+
+The Shopify name above appears only because an inspected legacy adapter/smoke-test file in `urban_symbolic_city/apps/sense-platform` contains that integration name. The review used it to establish whether the old adapter is active; the source indicates the internal catalog is the current source of truth and the Shopify smoke test is skipped. This is **not** a recommendation to adopt Shopify, evidence of a commercial relationship, or a dependency decision.
+
+The product direction is separately recorded in [SENSE Palestinian Marketplace Product Charter](../product/SENSE-PALESTINIAN-MARKETPLACE-PRODUCT-CHARTER-2026-12-23.md): a Palestinian-centred, globally open marketplace for Palestinian products and businesses inside Palestine and in the diaspora, serving customers in Palestine and internationally, with accessibility for disabled users built into every buyer and seller journey. SENSE should own its canonical commerce data and domain rules; external providers, if selected after evaluation, are replaceable adapters only.
+
+This distinction matters: repository audits describe historical code found in repositories; they do not decide the product's mission or authorize an external platform as its foundation.
