@@ -4,7 +4,7 @@
 
 ## 1. Product purpose
 
-SENSE Palestinian Marketplace is a globally accessible marketplace whose central purpose is to connect Palestinian products, makers, brands, businesses, and cultural production with customers in Palestine and worldwide. Eligible sellers may operate inside Palestine or in the Palestinian diaspora. Customers may be located in Palestine or anywhere the marketplace can lawfully and operationally serve.
+SENSE Palestinian Marketplace is a globally accessible marketplace whose central purpose is to connect Palestinian products, makers, brands, businesses, and cultural production with customers in Palestine and worldwide. Eligible sellers may operate inside Palestine or in the Palestinian diaspora. Customers may be located in Palestine or anywhere the marketplace can lawfully and operationally serve. The intended model is a network of country-level markets, not merely a Palestine-to-overseas export storefront. Germany, Mexico, Switzerland, and other countries named by the founder are examples of markets to investigate and activate; they are not claims of current shipping, payment, legal, or partner coverage.
 
 The marketplace is open and non-exclusionary. Its Palestinian identity defines its mission and focus; it does not imply a blanket exclusion of non-Palestinian customers, partners, service providers, or other complementary products. Seller/product origin and provenance must be described accurately rather than inferred from a name, location, or marketing claim.
 
@@ -26,10 +26,15 @@ The marketplace is open and non-exclusionary. Its Palestinian identity defines i
 - International supporters, collectors, retailers, and consumers interested in Palestinian products.
 - Buyers with disabilities using assistive technology, alternative input, captions, magnification, or simplified interaction.
 
-### Sellers
+### Sellers and local market operators
 - Palestinian producers, farmers, artisans, workshops, cooperatives, SMEs, and brands inside Palestine.
 - Palestinian-owned or Palestinian-founded diaspora businesses and makers.
+- Palestinian entrepreneurs and community members in destination countries who can operate local storefronts, distribution, wholesale, fulfilment, partnerships, events, or market-development initiatives.
+- Diaspora communities and Palestinian associations acting as connectors, campaign partners, curators, or community-market builders, under transparent role and governance rules.
+- Local distributors, retailers, logistics partners, and service providers in each market, including non-Palestinian partners where their role is compatible with the marketplace's mission.
 - Other sellers or partners where their role is compatible with the marketplace's mission and transparent participation rules.
+
+A country market may have local operators and partners while remaining connected to the shared SENSE marketplace. Participation by diaspora members or community organizations must be voluntary, clearly scoped, and governed by transparent commercial and data-access rules.
 
 Seller eligibility and verification must be policy-based, reviewable, and appealable. Do not infer nationality, ethnicity, or ownership from names or appearance.
 
@@ -60,6 +65,9 @@ This taxonomy is proposed, not a confirmed supplier inventory.
 - Low-bandwidth and mobile-first workflows suitable for small producers.
 
 ### Marketplace operations
+- Country-market profiles with market status (researching, validating, pilot-ready, active, paused), local language/currency/time/address formats, responsible operators, and verified capabilities.
+- Local market operators, diaspora partners, distributors, retailers, and community organizations with scoped roles and auditable permissions.
+- Market-specific catalog visibility, fulfilment origins, shipping lanes, taxes/duties disclosures, returns routes, customer support coverage, and payment/payout eligibility.
 - Moderation, seller verification, product provenance review, prohibited/restricted goods policy, fraud and dispute handling, returns/refunds, tax and compliance workflow, support tools, and auditable decisions.
 - Multi-vendor order orchestration, split fulfilment, seller settlement and reconciliation.
 - Logistics adapters that can represent domestic, cross-border, diaspora-origin, pickup, and digital fulfilment without promising unsupported routes.
@@ -140,7 +148,8 @@ Launch countries, payment providers, shipping lanes, and seller eligibility rema
 
 ## 12. Open decisions — not to be guessed
 
-- Initial launch destinations and languages beyond Arabic/English.
+- Initial launch destinations and languages beyond Arabic/English; Germany, Mexico, and Switzerland are candidate markets to validate, not approved launch countries.
+- Country-market operating model, local operator selection, diaspora/community partner criteria, distributor/retailer agreements, local responsibilities, and revenue-sharing rules.
 - Seller eligibility and acceptable evidence for Palestinian identity/origin claims.
 - Initial categories and regulated-product exclusions.
 - Marketplace commission, subscriptions, listing fees, and payout policy.
@@ -164,3 +173,17 @@ Measure by cohort, country, category, seller type, and accessibility task comple
 - Share of orders reaching supported Palestinian sellers and diaspora businesses, with transparent methodology.
 
 **Current maturity:** product direction and proposed requirements only. No marketplace launch, supplier network, payment coverage, shipping coverage, accessibility certification, or legal clearance is asserted by this document.
+
+
+## 14. Diaspora-led country-market network
+
+The marketplace is intended to be activated through Palestinian entrepreneurs, diaspora communities, community organizations, and business owners in destination countries. They are not merely an audience or a marketing channel; where appropriately verified and contracted, they may be local sellers, market operators, curators, wholesale buyers, distributors, fulfilment partners, event organizers, and business-development partners.
+
+Each country market should be represented as a governed operating context connected to the shared SENSE platform. A country market record should eventually be able to describe:
+- Country and supported regions; languages, locale, currency, time zone, and local contact/support coverage.
+- Market lead/operator and participating organizations or businesses, with role, authorization scope, status, and agreement records.
+- Seller cohorts and product categories; local versus Palestine-origin versus diaspora-origin fulfilment.
+- Verified payment collection and seller payout capabilities; supported shipping lanes, customs constraints, returns address/process, and consumer disclosures.
+- Market validation evidence, launch gates, operating metrics, risks, and last review date.
+
+Country-market lifecycle must be explicit: **researching → validating → pilot-ready → active**, with **paused** and **closed** states. A country must not be described as active or serviceable merely because a community or prospective partner exists there. Germany, Mexico, and Switzerland are initial examples for structured discovery, alongside further markets identified through evidence and founder direction. No country is pre-approved by this charter.
