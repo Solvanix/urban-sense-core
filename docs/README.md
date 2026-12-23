@@ -62,6 +62,7 @@
 - [مواصفة C3 M4 — تصميم وإدارة التجارب](learning/SENSE-C3-M4-EXPERIENCE-DESIGN-AND-MANAGEMENT-SPEC-AR.md)
 - [مواصفة C3 M5 — تسويق السياحة التجريبية](learning/SENSE-C3-M5-EXPERIENTIAL-TOURISM-MARKETING-SPEC-AR.md)
 - [خطة التطبيق الختامية لـ C3 — التحقق من تجربة SENSE](products/SENSE-EXPERIENCE-C3-CAPSTONE-VALIDATION-PLAN-AR.md)
+- [مواصفة SENSE Events Operations — تطبيق C4 M5](products/SENSE-EVENTS-OPERATIONS-C4-M5-IMPLEMENTATION-SPEC-AR.md)
 - [سجل التغطية والفجوات لدورات Maharat الأربع](learning/MAHARAT-FOUR-COURSES-COVERAGE-AND-REMAINING-GAPS-AR-2026-12-24.md)
 
 ### البحث والسجل
