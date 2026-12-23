@@ -7,7 +7,7 @@ const emptyDraft: ExperiencePlanDraft = {
   title: "", theme: "", objective: "", targetAudience: "", locationArea: "",
   durationMinutes: 90, groupSize: 10, format: "guided_walk", activities: ["", ""],
   equipment: "", accessibilityPlan: "", safetyRisks: "", marketEvidence: "",
-  marketTestStatus: "not_started", marketTestTargetSegment: "", marketTestObjective: "", marketTestSuccessMetrics: "", marketTestDesign: "", marketTestPrototype: "", marketTestArea: "", marketTestExecutionSummary: "", marketTestEvidenceSummary: "", marketTestDecision: "pending",
+  marketTestStatus: "not_started", marketTestTargetSegment: "", marketTestObjective: "", marketTestSuccessMetrics: "", marketTestDesign: "", marketTestPrototype: "", marketTestArea: "", marketTestExecutionSummary: "", marketTestEvidenceSummary: "", marketTestImprovements: "", marketTestDecision: "pending",
   feedbackMethod: "", sustainabilityActions: "", developmentBudget: 0,
   marketingBudget: 0, operatingBudget: 0, contingencyBudget: 0, privateNotes: ""
 };
@@ -29,6 +29,7 @@ function loadDraft(): ExperiencePlanDraft {
       marketTestArea: parsed.marketTestArea ?? "",
       marketTestExecutionSummary: parsed.marketTestExecutionSummary ?? "",
       marketTestEvidenceSummary: parsed.marketTestEvidenceSummary ?? "",
+      marketTestImprovements: parsed.marketTestImprovements ?? "",
       marketTestDecision: parsed.marketTestDecision ?? "pending"
     };
     return createExperiencePlanDraft(migrated);
@@ -143,6 +144,7 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
             <label className="experience-plan-wide"><span>النموذج الأولي أو العينة</span><textarea rows={2} maxLength={500} value={draft.marketTestPrototype} onChange={(e) => update("marketTestPrototype", e.target.value)} /></label>
             <label className="experience-plan-wide"><span>ملخص ما نُفذ فعلياً</span><textarea rows={2} maxLength={700} value={draft.marketTestExecutionSummary} onChange={(e) => update("marketTestExecutionSummary", e.target.value)} /></label>
             <label className="experience-plan-wide"><span>ملخص الأدلة والقيود وما لا نعرفه</span><textarea rows={2} maxLength={700} value={draft.marketTestEvidenceSummary} onChange={(e) => update("marketTestEvidenceSummary", e.target.value)} /></label>
+            <label className="experience-plan-wide"><span>التحسينات التي نُفذت بعد تحليل النتائج</span><textarea rows={2} maxLength={700} value={draft.marketTestImprovements} onChange={(e) => update("marketTestImprovements", e.target.value)} /></label>
             <label><span>القرار بعد التقييم</span><select value={draft.marketTestDecision} onChange={(e) => update("marketTestDecision", e.target.value as ExperiencePlanDraft["marketTestDecision"])}><option value="pending">لم يُحسم</option><option value="launch">الإطلاق</option><option value="iterate">تكرار وتحسين الاختبار</option><option value="pivot">تغيير الاتجاه</option></select></label>
           </div>
         </fieldset>
