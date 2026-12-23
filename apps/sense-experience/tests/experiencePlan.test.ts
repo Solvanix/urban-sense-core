@@ -24,6 +24,7 @@ const validDraft: ExperiencePlanDraft = {
   marketTestArea: "",
   marketTestExecutionSummary: "",
   marketTestEvidenceSummary: "",
+  marketTestImprovements: "",
   marketTestDecision: "pending",
   feedbackMethod: "سؤال ختامي وملاحظة اختيارية بعد التجربة.",
   sustainabilityActions: "شراء مدخلات محلية وتقليل النفايات وتوضيح الأثر للمضيف.",
@@ -79,6 +80,7 @@ describe("experience design planner", () => {
       ...planned,
       marketTestExecutionSummary: "نُفذت جلسة واحدة بموافقة المشاركين وسجلنا ملاحظات دون بيانات تعريفية.",
       marketTestEvidenceSummary: "ثلاث ملاحظات مكتوبة؛ العينة صغيرة ولا تمثل السوق كله.",
+      marketTestImprovements: "اختصرنا زمن الانتظار وأضفنا شرحاً تمهيدياً بناءً على الملاحظات.",
       marketTestDecision: "iterate"
     }).marketTestDecision).toBe("iterate");
   });
