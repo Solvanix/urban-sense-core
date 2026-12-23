@@ -27,6 +27,7 @@ export const experiencePlanSchema = z.object({
   marketTestArea: z.string().trim().max(180),
   marketTestExecutionSummary: z.string().trim().max(700),
   marketTestEvidenceSummary: z.string().trim().max(700),
+  marketTestImprovements: z.string().trim().max(700),
   marketTestDecision: z.enum(marketTestDecisions),
   feedbackMethod: z.string().trim().min(5).max(400),
   sustainabilityActions: z.string().trim().min(10).max(700),
@@ -58,6 +59,9 @@ export const experiencePlanSchema = z.object({
   if (value.marketTestStatus === "evaluated") {
     if (value.marketTestEvidenceSummary.trim().length < 10) {
       context.addIssue({ code: "custom", path: ["marketTestEvidenceSummary"], message: "أضف ملخص الأدلة والقيود قبل التقييم." });
+    }
+    if (value.marketTestImprovements.trim().length < 5) {
+      context.addIssue({ code: "custom", path: ["marketTestImprovements"], message: "سجل التحسينات التي أجريتها أو سبب عدم التغيير." });
     }
     if (value.marketTestDecision === "pending") {
       context.addIssue({ code: "custom", path: ["marketTestDecision"], message: "اختر قراراً موثقاً: إطلاق أو تكرار الاختبار أو تغيير الاتجاه." });
