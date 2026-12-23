@@ -65,8 +65,16 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
 
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    let valid: ExperiencePlanDraft;
     try {
-      const valid = createExperiencePlanDraft({ ...draft, activities: draft.activities.filter((item) => item.trim()) });
+      valid = createExperiencePlanDraft({ ...draft, activities: draft.activities.filter((item) => item.trim()) });
+    } catch {
+      setSaved(false);
+      setMessage("راجع الحقول المطلوبة وحدودها قبل الحفظ.");
+      setErrors(["تحقق من الحقول المطلوبة: الاسم والموضوع والهدف والجمهور والمنطقة وخطة الوصول والسلامة ودليل السوق والاستدامة والتغذية الراجعة. راجع أيضاً حدود المدة والعدد والميزانية. إذا اخترت حالة اختبار مخطط أو منفذ أو مقيّم، أكمل أدلتها المطلوبة."]);
+      return;
+    }
+    try {
       window.localStorage.setItem(storageKey, JSON.stringify(valid));
       setDraft(valid);
       setErrors([]);
@@ -74,17 +82,20 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
       setMessage("حُفظ مخطط التجربة محلياً على هذا الجهاز. لم يُرسل إلى خادم أو مزوّد ولم يُنشر.");
     } catch {
       setSaved(false);
-      setMessage("راجع الحقول المطلوبة وحدودها قبل الحفظ.");
-      setErrors(["تحقق من الحقول المطلوبة: الاسم والموضوع والهدف والجمهور والمنطقة وخطة الوصول والسلامة ودليل السوق والاستدامة والتغذية الراجعة. راجع أيضاً حدود المدة والعدد والميزانية. إذا اخترت حالة اختبار مخطط أو منفذ أو مقيّم، أكمل أدلتها المطلوبة."]);
+      setMessage("تعذر الحفظ في مساحة التخزين المحلية لهذا المتصفح. انسخ ملاحظاتك قبل إغلاق الصفحة.");
     }
   }
 
   function clearDraft() {
-    window.localStorage.removeItem(storageKey);
-    setDraft(emptyDraft);
-    setErrors([]);
-    setSaved(false);
-    setMessage("حُذفت المسودة المحلية من هذا الجهاز.");
+    try {
+      window.localStorage.removeItem(storageKey);
+      setDraft(emptyDraft);
+      setErrors([]);
+      setSaved(false);
+      setMessage("حُذفت المسودة المحلية من هذا الجهاز.");
+    } catch {
+      setMessage("تعذر حذف المسودة من مساحة التخزين المحلية لهذا المتصفح.");
+    }
   }
 
   const budgetTotal = totalExperiencePlanBudget(draft);
