@@ -52,7 +52,7 @@ A reusable story chapter should support:
 
 The current feature branch adds an interactive Al-Eizariya story-journey prototype:
 - Four chapters: pre-arrival, Saint Lazarus story stop, connected heritage layers, and local people/experiences.
-- Three visitor modes: story-led, interactive discovery, and calm-paced exploration.
+- Three visitor modes: story-led (narrative first), interactive discovery (mission first), and calm-paced exploration (flexible, no-pressure progress).
 - Chapter navigation, progress, optional reflection and previous/next actions.
 - No user account, no backend writes, no analytics, no personal-data collection and no server persistence.
 - Arabic RTL content, responsive layouts, visible focus states and reduced-motion support.
