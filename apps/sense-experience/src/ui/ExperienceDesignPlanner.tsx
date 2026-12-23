@@ -7,6 +7,7 @@ const emptyDraft: ExperiencePlanDraft = {
   title: "", theme: "", objective: "", targetAudience: "", locationArea: "",
   durationMinutes: 90, groupSize: 10, format: "guided_walk", activities: ["", ""],
   equipment: "", accessibilityPlan: "", safetyRisks: "", marketEvidence: "",
+  marketTestStatus: "not_started", marketTestTargetSegment: "", marketTestObjective: "", marketTestSuccessMetrics: "", marketTestDesign: "", marketTestPrototype: "", marketTestArea: "", marketTestExecutionSummary: "", marketTestEvidenceSummary: "", marketTestDecision: "pending",
   feedbackMethod: "", sustainabilityActions: "", developmentBudget: 0,
   marketingBudget: 0, operatingBudget: 0, contingencyBudget: 0, privateNotes: ""
 };
@@ -112,6 +113,23 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
         <div className="experience-plan-grid">
           <label className="experience-plan-wide"><span>دليل السوق أو فرضية تحتاج اختباراً *</span><textarea required rows={3} maxLength={700} value={draft.marketEvidence} onChange={(e) => update("marketEvidence", e.target.value)} placeholder="مصدر الدليل، تاريخ جمعه، العينة أو طريقة التحقق، وما لا نعرفه بعد." /></label>
           <label className="experience-plan-wide"><span>إجراءات الاستدامة والأثر المحلي *</span><textarea required rows={3} maxLength={700} value={draft.sustainabilityActions} onChange={(e) => update("sustainabilityActions", e.target.value)} placeholder="المنافع المحلية، التراث، البيئة، الطاقة والمياه والنفايات. لا تدّع أثراً رقمياً بلا بيانات." /></label>
+        </div>
+        <fieldset className="experience-plan-market-test">
+          <legend>اختبار السوق — تسع خطوات قبل قرار الإطلاق</legend>
+          <p>الحالة لا تعني أن الاختبار حدث فعلاً؛ وثّق ما خُطط وما نُفذ والأدلة والقيود كلٌّ على حدة.</p>
+          <label><span>حالة الاختبار</span><select value={draft.marketTestStatus} onChange={(e) => update("marketTestStatus", e.target.value as ExperiencePlanDraft["marketTestStatus"])}><option value="not_started">لم يبدأ</option><option value="planned">مخطط</option><option value="executed">نُفذ</option><option value="evaluated">تم تقييمه</option></select></label>
+          <div className="experience-plan-grid">
+            <label><span>الشريحة المستهدفة</span><input value={draft.marketTestTargetSegment} maxLength={180} onChange={(e) => update("marketTestTargetSegment", e.target.value)} /></label>
+            <label><span>سوق الاختبار / المنطقة</span><input value={draft.marketTestArea} maxLength={180} onChange={(e) => update("marketTestArea", e.target.value)} /></label>
+            <label className="experience-plan-wide"><span>هدف الاختبار</span><textarea rows={2} maxLength={400} value={draft.marketTestObjective} onChange={(e) => update("marketTestObjective", e.target.value)} /></label>
+            <label className="experience-plan-wide"><span>مقاييس النجاح ومعايير القرار</span><textarea rows={2} maxLength={400} value={draft.marketTestSuccessMetrics} onChange={(e) => update("marketTestSuccessMetrics", e.target.value)} /></label>
+            <label className="experience-plan-wide"><span>تصميم الاختبار ومدته وطريقة التغذية الراجعة</span><textarea rows={2} maxLength={500} value={draft.marketTestDesign} onChange={(e) => update("marketTestDesign", e.target.value)} /></label>
+            <label className="experience-plan-wide"><span>النموذج الأولي أو العينة</span><textarea rows={2} maxLength={500} value={draft.marketTestPrototype} onChange={(e) => update("marketTestPrototype", e.target.value)} /></label>
+            <label className="experience-plan-wide"><span>ملخص ما نُفذ فعلياً</span><textarea rows={2} maxLength={700} value={draft.marketTestExecutionSummary} onChange={(e) => update("marketTestExecutionSummary", e.target.value)} /></label>
+            <label className="experience-plan-wide"><span>ملخص الأدلة والقيود وما لا نعرفه</span><textarea rows={2} maxLength={700} value={draft.marketTestEvidenceSummary} onChange={(e) => update("marketTestEvidenceSummary", e.target.value)} /></label>
+            <label><span>القرار بعد التقييم</span><select value={draft.marketTestDecision} onChange={(e) => update("marketTestDecision", e.target.value as ExperiencePlanDraft["marketTestDecision"])}><option value="pending">لم يُحسم</option><option value="launch">الإطلاق</option><option value="iterate">تكرار وتحسين الاختبار</option><option value="pivot">تغيير الاتجاه</option></select></label>
+          </div>
+        </fieldset>
         </div>
         <div className="experience-plan-budget">
           <label><span>تطوير التجربة</span><input type="number" min={0} max={1000000} value={draft.developmentBudget} onChange={(e) => update("developmentBudget", Number(e.target.value))} /></label>
