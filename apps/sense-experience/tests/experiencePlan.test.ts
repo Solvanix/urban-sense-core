@@ -64,6 +64,24 @@ describe("experience design planner", () => {
     }).marketTestStatus).toBe("planned");
   });
 
+  it("requires an execution record before a market test can be marked executed", () => {
+    const planned = {
+      ...validDraft,
+      marketTestStatus: "executed" as const,
+      marketTestTargetSegment: "زوار مهتمون بالطعام والثقافة",
+      marketTestObjective: "قياس وضوح القيمة واستعداد الشريحة لطلب التجربة.",
+      marketTestSuccessMetrics: "عدد الاستفسارات المؤهلة ونسبة إكمال التجربة.",
+      marketTestDesign: "اختبار محدود لمدة أسبوع مع مقابلة ختامية وموافقة المشاركين.",
+      marketTestPrototype: "جلسة نموذجية واحدة ببرنامج محدد.",
+      marketTestArea: "منطقة تجريبية معلومة"
+    };
+    expect(() => createExperiencePlanDraft(planned)).toThrow();
+    expect(createExperiencePlanDraft({
+      ...planned,
+      marketTestExecutionSummary: "نُفذت جلسة اختبار واحدة وسُجلت النتائج التشغيلية."
+    }).marketTestStatus).toBe("executed");
+  });
+
   it("does not allow an evaluated market test without execution evidence and a decision", () => {
     const planned = {
       ...validDraft,
