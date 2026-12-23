@@ -89,22 +89,22 @@ The following classification combines the signed-in GitHub inventory with the cu
 | Pizza Hot showcase / menu | `Solvanix/urban-sense-core/apps/pizza-hot` and `Solvanix/pizza_hot` | Demo and historical reference | Local cart / catalog; not proof of production orders or payments |
 | Pizza Hot operations store | `pizza-hot-ps/store` | Separate business operations repository | Catalog / discount / operational scripts; backend, auth and data controls must be validated before real customer data |
 | Pizza Hot website | `pizza-hot-ps/Website` | Business front end | Public repository; inspect before deciding whether it is current |
-| E-commerce migration | `Solvanix/sense-ecommerce-migration` | Shared migration/tooling candidate | Private repository; needs code-level audit |
-| Product Store / portfolio | `Solvanix/Product_Store` | Developer/portfolio or catalog candidate | Private repository; purpose needs validation before product classification |
+| E-commerce migration | `Solvanix/sense-ecommerce-migration` | Legacy ASP.NET Core MVC commerce implementation / migration candidate | Private repository; source audit found order, pricing, transaction, identity and guest-checkout blockers; PR #1 is a Draft patch, not tested or deployed |
+| Product Store / portfolio | `Solvanix/Product_Store` | Legacy static Fitra/Product Store portal | 12-file HTML/CSS/JS portal on `clean-start` (also `mine`); links to other projects, but no backend, product catalogue service or application manifest found |
 
 ### D. Education, STEAM, robotics and reusable assets
 
 | Product / asset | Repository | Relationship | Evidence / current boundary |
 |---|---|---|---|
-| STEAM Forge / plant recognition | `Solvanix/STEAM_Forge` | Education / AI experiment | Notebook repository; inspect data, license and reproducibility |
-| Switchers Lab | `Solvanix/Switchers_Lab` | Education / ML experiment | Description identifies flower classification; validate model, dataset and deployment |
+| STEAM Forge / plant recognition | `Solvanix/STEAM_Forge` | STEAM learning/experiment hub; ColorBloom concept and historical data-manager submodule | 17-file tree includes a static Arabic prototype page, ColorBloom README and `.gitmodules` pointer to legacy `Ali-Khateb-1/STEAM_Data_Manager`; no model inference runtime verified |
+| Switchers Lab | `Solvanix/Switchers_Lab` | Historical STEAM Nexus tool hub | 10-file static HTML collection; links reference legacy paths not present in the current tree; no package manifest or deployed model verified |
 | Switchers Hub | `Solvanix/Switchers_Hub` | STEAM Nexus learning / portfolio hub | README describes an earlier STEAM Nexus ecosystem and links to legacy repository names; current repository is private. Preserve references and reconcile missing historical names before retiring or recreating anything. |
 | Switchers Urban-Sense materials | `Solvanix/switchers-urban-sense` | Learning-to-product bridge | Documentation repository; not a standalone deployed product |
 | Digital Media Capstone Review | `Solvanix/digital-media-capstone-review-2026` | Internal education/editorial archive | Private archive; preserve access restrictions |
 | Civibot | `MABAVira/Civibot` | Related robotics initiative | Public repository description identifies AI/IoT/embedded mobility and sustainability |
-| Shared Resources | `Solvanix/Shared_Resources` | Shared internal assets | Private; audit contents and secrets before reuse |
-| Data Core | `Solvanix/Data_Core` | Data/analytics asset candidate | Public notebook repository; inspect governance, provenance and licenses |
-| System Gate | `Solvanix/System_Gate` | Infrastructure / access-gateway candidate | Private; purpose and security posture need code-level audit |
+| Shared Resources | `Solvanix/Shared_Resources` | Shared internal assets / flower-classifier experiment | 33 files; includes a 127-cell image-classification notebook, label map for 102 flower classes, helper scripts and visual assets; no packaged inference service verified |
+| Data Core | `Solvanix/Data_Core` | Public archive of SolvaGrid business-model materials and NirdCore digitization assets | 953 tracked paths; public executive HTML has an open personal-contact exposure review (Issue #1); NirdCore pages include a book reproduction notice, so rights must be cleared before reuse |
+| System Gate | `Solvanix/System_Gate` | Static visual identity / GitHub Pages artifact (provisional) | Current tree contains one HTML page with an embedded image and a Jekyll Pages workflow; no access-gateway software or authentication system verified |
 | SENSE Hub | `Solvanix/sense-hub` | Public-facing SENSE portfolio website and commerce entry point | Code inspection confirms React/Vite + Express/tRPC, Arabic public pages, governance/privacy pages, provider-draft flow and Shopify-backed catalogue/cart/checkout integration. Runtime, credentials, live Shopify configuration and end-to-end purchase remain unverified. Keep as public hub; do not repurpose as the internal Operations Home. |
 
 ## 4. Organization map and ownership boundaries
@@ -285,3 +285,33 @@ No repository has been deleted, moved, renamed, merged or deployed as part of th
 ## 12. Idea recovery
 
 See [SENSE Idea Vault](../ideas/SENSE-IDEA-VAULT-REGISTER.md). Conversation-level provenance and full idea extraction remain in progress.
+
+
+## 13. Source-level inspection addendum — 2026-12-23
+
+This is a **partial, evidence-based inspection** of the current default branches and selected files. It supplements, rather than replaces, the remaining repository-by-repository audit. Repository names and legacy READMEs are not treated as proof of runtime capability.
+
+| Repository | What the inspected source actually contains | Classification / guardrail |
+|---|---|---|
+| `Solvanix/urban_symbolic_city` | 304 tracked paths, including 244 under `apps/sense-platform/`; a separate React/Express/tRPC SENSE application, package manifest, schema, tests and product documentation. Its integration note records a prior local check/build/test result (4 test files, 10 passed, 1 skipped), but also says that historical merged copy was preparatory and not pushed at that time. | Preserve as an earlier/parallel SENSE implementation and evidence source. The current `urban-sense-core/apps/sense-experience` has a separate 109-file subtree and a leaner package manifest. Do not assume they are identical or select one by README alone; build a requirements-to-code and history comparison before any consolidation. The root repository declares MIT, but check all nested assets and third-party notices before reuse. |
+| `Solvanix/pizza_hot` | 285 tracked paths, including a mobile Expo/React Native app. Its mobile README describes a local AsyncStorage cart/loyalty prototype and WhatsApp order handoff; it explicitly says server-side order/loyalty persistence is still needed. | Keep Pizza Hot as its own business product. Do not treat local points or WhatsApp handoff as verified order fulfilment, secure loyalty accounting, or online payment. |
+| `Solvanix/Product_Store` | Two branches (`clean-start` default and `mine`) with 12–13 static HTML/CSS/JS files; the portal is branded Fitra/Product Store and links to STEAM Nexus, Pizza Hot and other external projects. | Preserve as a legacy portal/prototype and historical product-navigation idea. It is not currently evidenced as a commerce backend or SENSE's canonical store. |
+| `Solvanix/STEAM_Forge` / `Solvanix/Switchers_Hub` / `Solvanix/Switchers_Lab` | Static HTML entry points, old STEAM Nexus naming, a ColorBloom project description and a Git submodule reference to `Ali-Khateb-1/STEAM_Data_Manager`. Switchers Hub README lists several historical repository names; their present locations remain unresolved. | Retain the complete historical trail. Do not recreate, delete or overwrite legacy repositories solely because an old URL returns 404. Inspect the referenced submodule and historical branches before deciding whether to revive or replace any module. |
+| `Solvanix/Shared_Resources` | 33 tracked paths, including a 127-cell flower image-classification notebook, 102-class label map, helper scripts and image assets. The helper scripts import a broad set of ML/data libraries; no reproducible packaged inference endpoint was found in the inspected tree. | Classify as a reusable experiment/data asset, not a deployed classifier. Before reuse, record dataset provenance/licensing, environment versions, model artefacts, notebook execution results and data rights. |
+| `Solvanix/Data_Core` | 953 tracked paths (including HTML, TXT, PNG, notebook, PDF, JSON and DB assets); includes SolvaGrid business-model/operations material and NirdCore digitized pages. | Preserve as a separate archive/knowledge asset until its contents, source rights and data model are mapped. **Security action pending:** public `SolvaGrid_Executive_Interface.html` contains contact-like fields; Issue #1 is open and no values are reproduced here. Confirm authorization before removal or retention; rotate anything that proves to be a credential. **Rights action pending:** NirdCore page material includes a publication notice prohibiting reproduction without written permission; obtain rights clearance before copying, publishing or training on it. |
+| `Solvanix/System_Gate` | The current tree contains a single HTML page with an embedded image and a Jekyll GitHub Pages workflow. | Treat as a visual/branding artifact unless further branches or history establish a real access-control product. No authentication, authorization or gateway service was verified. |
+| `Solvanix/switchers-urban-sense` | A private, 170-path research/evidence archive with phase/task histories, municipal evidence, research and Maharat-to-SENSE notes. Its archive policy explicitly protects prior versions and prohibits public release of the internal archive. | Keep private and preserve history. Convert only reviewed, non-sensitive learning into product requirements; do not publish raw evidence or partner/student material. |
+| `Solvanix/digital-media-capstone-review-2026` | A private 29-path editorial archive with a supplied rubric, WordPress snapshots, capstone comparisons and editorial decisions. | Keep private. Reuse only abstract workflow patterns; do not move student/project records or editorial snapshots into public SENSE repositories. |
+
+### Immediate audit actions surfaced
+
+1. Resolve the open `Data_Core` Issue #1 through an authorization decision and a tracked security review; do not expose the contact values in issues, logs or reports.
+2. Complete a rights/provenance review of NirdCore source material before any SENSE reuse.
+3. Compare the earlier `urban_symbolic_city/apps/sense-platform` implementation with `urban-sense-core/apps/sense-experience` at requirements, routes, API contracts, schemas, tests and commit-history level.
+4. Reconcile the legacy STEAM Nexus submodule and repository references by immutable repository identity and historical refs; do not treat 404 as proof of deletion.
+5. Verify mobile/server architecture for Pizza Hot and the commerce candidates before choosing a canonical commerce product.
+6. Continue inspecting the remaining owned repositories and all organization/collaborator repositories; this addendum is not a completed ecosystem audit.
+
+### CI note for this registry PR
+
+The initial GitHub Actions baseline check failed only because of trailing whitespace in the two new Markdown documents. The whitespace was removed on this PR branch. The subsequent `Repository Baseline` run completed successfully on 2026-12-23. The PR remains Draft/open and has not been merged; `main` is unchanged.
