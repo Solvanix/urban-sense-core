@@ -63,6 +63,7 @@
 - [مواصفة C3 M5 — تسويق السياحة التجريبية](learning/SENSE-C3-M5-EXPERIENTIAL-TOURISM-MARKETING-SPEC-AR.md)
 - [خطة التطبيق الختامية لـ C3 — التحقق من تجربة SENSE](products/SENSE-EXPERIENCE-C3-CAPSTONE-VALIDATION-PLAN-AR.md)
 - [مواصفة SENSE Events Operations — تطبيق C4 M5](products/SENSE-EVENTS-OPERATIONS-C4-M5-IMPLEMENTATION-SPEC-AR.md)
+- [التدقيق المعماري المرحلي لمحفظة SENSE — 24 ديسمبر 2026](architecture/SENSE-PORTFOLIO-ARCHITECTURE-AUDIT-2026-12-24-AR.md)
 - [سجل التغطية والفجوات لدورات Maharat الأربع](learning/MAHARAT-FOUR-COURSES-COVERAGE-AND-REMAINING-GAPS-AR-2026-12-24.md)
 
 ### البحث والسجل
