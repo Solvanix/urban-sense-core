@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./styles.css";
 import "./accessibility.css";
 import "./inclusive-tourism.css";
+import "./journey-experience.css";
 import { AccessibilityControls } from "./ui/AccessibilityControls.js";
 import { AccessPlanner } from "./ui/AccessPlanner.js";
 import { ClaimRegistryWorkspace } from "./ui/ClaimRegistryWorkspace.js";
