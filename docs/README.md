@@ -42,6 +42,8 @@
 
 توجد وثائق الجاهزية وبيانات الخدمة والمراجعين ودعوة المزودين في [`sense-experience/`](sense-experience/). وهي تشرح بوضوح لماذا تبقى الخدمة مقفلة أمام البيانات الحقيقية إلى أن تتحقق بوابات التشغيل المستقل.
 
+- [قرار حدود مجال عمليات السياحة](sense-experience/TOURISM-OPERATIONS-DOMAIN-BOUNDARY-ADR.md): ما هو موجود في التطبيق اليوم، وما يجب فصله قبل بناء المكتب والشركة وشبكة الشركاء.
+
 ### الحوكمة والهوية
 
 - [`SENSE-PHASED-GOVERNANCE-FRAMEWORK-2026-08-20.md`](SENSE-PHASED-GOVERNANCE-FRAMEWORK-2026-08-20.md)
