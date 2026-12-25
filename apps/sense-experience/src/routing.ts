@@ -1,4 +1,4 @@
-export type SenseRoute = "provider-onboarding" | "reviewer-queue" | "experience-studio" | "access-planner" | "claim-registry" | "tourism-readiness" | "tourism-launchpad" | "tourism-campaign-lab" | "ecosystem-atlas" | "public-site";
+export type SenseRoute = "marketing-plan" | "market-test" | "destination-ops" | "provider-onboarding" | "reviewer-queue" | "experience-studio" | "access-planner" | "claim-registry" | "tourism-readiness" | "tourism-launchpad" | "tourism-campaign-lab" | "ecosystem-atlas" | "public-site";
 
 export function normalizePathname(pathname: string) {
   try {
@@ -10,6 +10,9 @@ export function normalizePathname(pathname: string) {
 
 export function resolveSenseRoute(pathname: string): SenseRoute {
   const normalized = normalizePathname(pathname);
+  if (normalized === "/خطة-التسويق-360" || normalized === "/marketing-plan") return "marketing-plan";
+  if (normalized === "/مختبر-اختبار-السوق" || normalized === "/market-test") return "market-test";
+  if (normalized === "/إدارة-الوجهة" || normalized === "/destination-ops") return "destination-ops";
   if (normalized === "/مراجعة") return "reviewer-queue";
   if (normalized === "/انضم" || normalized === "/providers") return "provider-onboarding";
   if (normalized === "/استديو-التجربة" || normalized === "/experience-studio") return "experience-studio";
