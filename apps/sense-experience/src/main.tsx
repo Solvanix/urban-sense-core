@@ -14,6 +14,8 @@ import { TourismLaunchpadPage } from "./ui/TourismLaunchpadPage.js";
 import { TourismCampaignLabPage } from "./ui/TourismCampaignLabPage.js";
 import { EcosystemAtlasPage } from "./ui/EcosystemAtlasPage.js";
 import { normalizePathname, resolveSenseRoute } from "./routing.js";
+import { LocaleProvider } from "./i18n/LocaleProvider.js";
+import { LocaleSwitcher } from "./ui/LocaleSwitcher.js";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing root element.");
@@ -44,11 +46,11 @@ function AppRouter() {
               : route === "ecosystem-atlas" ? <EcosystemAtlasPage onNavigate={navigate} />
               : <TourismPublicSite pathname={pathname} onNavigate={navigate} />;
 
-  return <><a className="skip-link" href="#main-content">انتقل إلى المحتوى الرئيسي</a><AccessibilityControls />{content}</>;
+  return <><a className="skip-link" href="#main-content">انتقل إلى المحتوى الرئيسي</a><div className="sense-global-tools"><LocaleSwitcher /><AccessibilityControls /></div>{content}</>;
 }
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => { void navigator.serviceWorker.register("/service-worker.js"); });
 }
 
-createRoot(root).render(<StrictMode><AppRouter /></StrictMode>);
+createRoot(root).render(<StrictMode><LocaleProvider><AppRouter /></LocaleProvider></StrictMode>);
