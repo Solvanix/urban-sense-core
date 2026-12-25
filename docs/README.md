@@ -18,6 +18,7 @@
 | تشغيل واختبار نسخة SENSE Routes العامة | [دليل SENSE Routes](../tourism/README.md) |
 | معرفة حالة تسليم مشروع Digital Marketing | [سجل حالة التسليم](delivery/DIGITAL-MARKETING-DELIVERY-STATUS-2026-09-16.md) |
 | تشغيل SENSE Experience بأمان | [بوابة جاهزية البيانات الحقيقية](sense-experience/REAL-DATA-READINESS.md) |
+| تحويل تعلم Maharat إلى مواصفات منتج وقاعدة بيانات وUX | [خريطة التطبيق العملي](sense-experience/MAHARAT-TO-SENSE-PRODUCT-APPLICATION-AR.md) |
 | مراجعة حوكمة SENSE المرحلية | [إطار الحوكمة](SENSE-PHASED-GOVERNANCE-FRAMEWORK-2026-08-20.md) |
 | مراجعة اسم «عَنان | ANAN» المقترح | [حزمة الرسائل](ANAN-PROPOSED-BRAND-MESSAGING-2026-08-20.md) |
 | مراجعة فحص اسم نطاق قصير | [مسودة فحص الدومين](DOMAIN-SHORT-NAME-RESEARCH-2026-08-20.md) |
@@ -39,6 +40,8 @@
 - [`decision-records/`](decision-records/): قرارات المصدر، الاختبارات، وحدود التطبيقات.
 
 ### SENSE Experience
+
+- [خريطة تحويل Maharat إلى SENSE](sense-experience/MAHARAT-TO-SENSE-PRODUCT-APPLICATION-AR.md): تربط وحدات C2 التي تمت مراجعتها بقرارات المنتج ونموذج البيانات وتجربة المستخدم والإتاحة، وتفصل القائم عن المقترح.
 
 توجد وثائق الجاهزية وبيانات الخدمة والمراجعين ودعوة المزودين في [`sense-experience/`](sense-experience/). وهي تشرح بوضوح لماذا تبقى الخدمة مقفلة أمام البيانات الحقيقية إلى أن تتحقق بوابات التشغيل المستقل.
 
