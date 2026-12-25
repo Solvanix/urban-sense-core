@@ -149,3 +149,22 @@ The catalog records seven prices from the Stunning prompt and leaves other produ
 - Existing GitHub app: https://github.com/Solvanix/urban-sense-core/tree/main/apps/pizza-hot
 - Existing audit: https://github.com/Solvanix/urban-sense-core/blob/main/docs/PIZZA-HOT-GITHUB-AUDIT-2026-10.md
 - SENSE Store provider record: https://sense.runasp.net/Providers/Details/10
+
+
+## 8. Second read-only inspection — Code, Database, AI, Media
+
+A follow-up inspection of the project workbench confirmed the access boundary:
+
+- **Code tab:** locked as a Premium feature. File names in the chat activity are not source contents; no actual TypeScript/React/Convex code could be read on Trial.
+- **Database tab:** locked as a Premium feature. Schema and records could not be inspected.
+- **Media tab:** locked behind a paid plan. The chat shows one generic “Added Video” and eleven generic “Added Image” artifacts, but no filenames, file types, direct asset URLs, or download controls.
+- **AI tab:** readable but only exposes generic built-in AI credit pricing. It does not expose the assistant's model, prompt, system instructions, or configuration.
+- **Integrations tab:** locked behind the Hobby feature; GitHub project sync is unavailable on the current Trial plan.
+- **SEO tab:** Title, Description, and Meta Tags were empty.
+- **Site settings:** exposed a preview image URL and upload controls for logo/favicon, but these are not a source export.
+
+The preview image URL visible in Site settings was:
+`https://polished-pony-114.convex.cloud/api/storage/f7963cc0-0cfb-4382-8738-2171eacae8a9`
+It is not yet verified whether this asset is the generated video, one of the eleven images, or a thumbnail. Do not label it as a recovered source asset until inspected.
+
+**Conclusion:** The Trial account provides usable requirements and activity history, but does not expose the original source code, database, media library, or assistant configuration. The next practical route is to reconstruct and improve the GitHub implementation from the recovered requirements, and only consider a Stunning upgrade if a verified feature-access test demonstrates that it unlocks specific source/assets we actually need.
