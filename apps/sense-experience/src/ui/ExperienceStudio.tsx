@@ -81,7 +81,7 @@ export function ExperienceStudio({ onNavigate }: { onNavigate: (href: string) =>
       <aside className="studio-preview" aria-label="معاينة ملخص الزائر">
         <p className="eyebrow">إسقاط زائر بالقائمة البيضاء</p><h2>ما الذي يمكن أن يراه الزائر؟</h2>
         {publicPreview ? <article><span>تجربة قيد المراجعة</span><h3>{publicPreview.title}</h3><p>{publicPreview.category} · {publicPreview.publicArea}</p><b>هدف التجربة</b><p>{publicPreview.guestGoal}</p><ol>{publicPreview.stages.map((stage) => <li key={stage}>{stage}</li>)}</ol><div className="preview-warning">لا توجد معلومات وصول «مؤكدة» بعد؛ ستظهر فقط ادعاءات وصول تم التحقق منها لاحقًا.</div></article> : <article className="preview-empty"><h3>لا توجد معاينة عامة بعد</h3><p>أكمل الحقول الأساسية ووافق على معاينة الملخص. تبقى الملاحظات التشغيلية وخيارات الوصول الخاصة خارج هذه البطاقة.</p></article>}
-        <button className="secondary" onClick={() => onNavigate("/خطة-الوصول")}>افتح خطة الوصول الشخصية</button>
+        <button className="secondary" onClick={() => onNavigate("/مخطط-التجربة")}>افتح مخطط تصميم التجربة</button><button className="secondary" onClick={() => onNavigate("/خطة-الوصول")}>افتح خطة الوصول الشخصية</button>
       </aside>
     </div>
   </main>;
