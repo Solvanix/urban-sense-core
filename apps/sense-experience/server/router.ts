@@ -16,7 +16,13 @@ const reviewerRoleAssignmentInput = z.object({
   provider: z.enum(["external_oidc", "manus_oauth"]),
   subject: z.string().trim().min(1).max(191),
   displayName: z.string().trim().min(1).max(160).optional(),
-  role: z.enum(["reviewer", "administrator"]),
+  // Administrator grants require controlled out-of-band provisioning and cannot be self-service.
+  role: z.literal("reviewer"),
+  reason: z.string().trim().min(8).max(1200)
+});
+
+const reviewerRoleRevocationInput = z.object({
+  reviewerIdentityId: z.string().trim().min(1).max(64),
   reason: z.string().trim().min(8).max(1200)
 });
 
@@ -92,6 +98,9 @@ export const appRouter = router({
   reviewerAdministration: router({
     assignRole: administratorProcedure.input(reviewerRoleAssignmentInput).mutation(async ({ ctx, input }) =>
       ctx.reviewerStore.assignActiveRole({ ...input, assignedByIdentityId: ctx.reviewer!.id, assignedAt: new Date().toISOString() })
+    ),
+    revokeRole: administratorProcedure.input(reviewerRoleRevocationInput).mutation(async ({ ctx, input }) =>
+      ctx.reviewerStore.revokeActiveRole(input.reviewerIdentityId, ctx.reviewer!.id, input.reason, new Date().toISOString())
     )
   })
 });

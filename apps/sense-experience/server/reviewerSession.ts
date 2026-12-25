@@ -1,7 +1,7 @@
 import { jwtVerify, SignJWT } from "jose";
 import type { ReviewerSubjectResolver, ValidatedReviewerSubject } from "./reviewerIdentityService.js";
 
-const SESSION_COOKIE = "sense_experience_reviewer";
+const SESSION_COOKIE = "__Host-sense_experience_reviewer";
 const SESSION_ISSUER = "sense-experience";
 const SESSION_AUDIENCE = "reviewer-session";
 const MINIMUM_SECRET_LENGTH = 32;
