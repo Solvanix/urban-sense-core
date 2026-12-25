@@ -52,14 +52,14 @@ function filteredRoutes() {
 
 function routeCard(route, index) {
   const image = routeImageClass(activeDataset.routes.indexOf(route));
-  const source = route.confidence?.basis?.length ? route.confidence.basis.join(" · ") : "مصدر قيد الإضافة";
-  const evidence = route.nextEvidence?.slice(0, 2).join(" · ") || "تحتاج مراجعة محلية";
+  const sourceCount = route.confidence?.basis?.length || 0;
+  const source = sourceCount ? "تعرّف إلى المراجع المرتبطة بهذه التجربة" : "هذه فكرة مقترحة لم تُضف إليها مراجع بعد";
   const tags = [route.difficulty, route.experienceType, route.duration?.label].filter(Boolean).map(escapeHTML).join(" · ");
   return `<article class="route-card ${index === 0 ? "featured" : ""}" data-route-id="${escapeHTML(route.id)}">
     <div class="route-photo ${image}">${image === "route-text" ? `<span class="route-icon">✦</span>` : ""}</div>
     <div class="route-body"><span class="route-tag">${String(index + 1).padStart(2, "0")} · ${escapeHTML(route.kicker)}</span><h3>${escapeHTML(route.title)}</h3><p>${escapeHTML(route.description)}</p>
     <div class="route-meta"><span>◷ ${tags}</span></div>
-    <div class="route-trust"><span>${escapeHTML(route.access.label)}</span><small>المصدر: ${escapeHTML(source)}</small><small>التالي: ${escapeHTML(evidence)}</small></div>
+    <div class="route-trust"><span>${escapeHTML(route.access.label)}</span><small>${escapeHTML(source)}</small></div>
     <div class="route-actions"><button class="route-details" data-details="${escapeHTML(route.id)}">التفاصيل ↗</button><button class="add-route" data-add="${escapeHTML(route.title)}">أضف إلى خطتي +</button></div></div></article>`;
 }
 
@@ -88,8 +88,8 @@ function showRouteDetails(routeId) {
   drawer.querySelector("h3").textContent = route.title;
   drawer.querySelector(".route-drawer-description").textContent = route.description;
   drawer.querySelector(".route-drawer-facts").innerHTML = `<div><b>الوصول</b><span>${escapeHTML(route.access.label)}</span></div><div><b>الحجز</b><span>${escapeHTML(route.booking.label)}</span></div><div><b>الصعوبة</b><span>${escapeHTML(route.difficulty || "قيد التحديد")}</span></div>`;
-  drawer.querySelector(".route-drawer-source").innerHTML = `<b>المصادر</b>${sourceLinks || "<span>لا يوجد مصدر مضاف بعد</span>"}`;
-  drawer.querySelector(".route-drawer-evidence").innerHTML = `<b>الخطوة التالية</b><span>${escapeHTML((route.nextEvidence || []).join(" · ") || "تحتاج مراجعة محلية")}</span>`;
+  drawer.querySelector(".route-drawer-source").innerHTML = `<b>اقرأ المزيد عن هذه التجربة</b>${sourceLinks || "<span>لا تتوفر مراجع منشورة لهذه الفكرة بعد.</span>"}`;
+  drawer.querySelector(".route-drawer-evidence").innerHTML = `<b>قبل الزيارة</b><span>${escapeHTML(route.access.details || "تأكد من تفاصيل الوصول مع الجهة المحلية قبل الانطلاق.")} ${escapeHTML(route.booking?.label || "")}</span>`;
   const story = drawer.querySelector("[data-route-story]");
   story.href = route.storyUrl || "#";
   story.hidden = !route.storyUrl;
@@ -109,7 +109,7 @@ function renderPassport(dataset) {
   const show = (index) => {
     const stop = dataset.passportStops[index];
     document.querySelectorAll("[data-passport-index]").forEach((item) => item.classList.toggle("active", Number(item.dataset.passportIndex) === index));
-    detail.innerHTML = `<span class="passport-detail-index">المحطة 0${index + 1}</span><h3>${escapeHTML(stop.title)}</h3><p>${escapeHTML(stop.summary)}</p><div class="passport-check"><b>ما الذي نتحقق منه؟</b><span>${escapeHTML(stop.evidenceNeeded.join(" · "))}</span></div>`;
+    detail.innerHTML = `<span class="passport-detail-index">المحطة 0${index + 1}</span><h3>${escapeHTML(stop.title)}</h3><p>${escapeHTML(stop.summary)}</p>`;
   };
   grid.querySelectorAll("[data-passport-index]").forEach((button) => button.addEventListener("click", () => show(Number(button.dataset.passportIndex))));
 }
@@ -183,7 +183,7 @@ function attachStaticInteractions() {
     const result = document.querySelector("#booking-result");
     const formatted = new Date(`${date}T12:00:00`).toLocaleDateString("ar", { dateStyle: "full" });
     result.hidden = false;
-    result.innerHTML = `<strong>مسودة جاهزة للمراجعة</strong><br>${escapeHTML(choice)}<br>${escapeHTML(formatted)} · ${escapeHTML(people)} أشخاص<br>التواصل: ${escapeHTML(contact)}<br><small>انسخ هذه المسودة وتحقق من الشريك المحلي قبل الدفع أو الوصول.</small>`;
+    result.innerHTML = `<strong>رسالة استفسار جاهزة</strong><br>${escapeHTML(choice)}<br>${escapeHTML(formatted)} · ${escapeHTML(people)} أشخاص<br>التواصل: ${escapeHTML(contact)}<br><small>انسخ هذه المسودة وتحقق من الشريك المحلي قبل الدفع أو الوصول.</small>`;
     result.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 }
