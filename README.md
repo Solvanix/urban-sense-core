@@ -2,6 +2,10 @@
 
 > **هذا هو المستودع المركزي الحاكم لمنظومة SENSE.** يجمع تطبيقات مستقلة في الكود والحوكمة، لا تطبيقًا واحدًا يخلط الهويات أو الصلاحيات أو قواعد البيانات.
 
+## مدخل المنظومة والتشغيل
+
+- **[SENSE Public Product Architecture Overview](docs/operations/SENSE-PUBLIC-PRODUCT-ARCHITECTURE-OVERVIEW.md)** — نظرة عامة على عائلات المنتجات وحدود البيانات ومعايير الإثبات وإمكانية الوصول. السجلات التشغيلية والأفكار الداخلية محفوظة في مساحة خاصة.
+
 ## ما الذي يعمل عليه هذا المستودع الآن؟
 
 أصبحت تجربة السياحة في هذا المستودع منتجًا فعليًا قابلًا للتطوير، لا مجرد فهرس أو صفحة عرض:
@@ -36,7 +40,7 @@ pnpm start
 
 ## قواعد الفصل
 
-لا تقرأ منصة السياحة بلاغات Urban‑Sense أو مرفقاته أو مستخدميه، ولا العكس. لا يُنشر ملف مزود أو وسيلة اتصال عامة قبل موافقته ومراجعة بشرية مستقلة. تبقى التجارة والدفع والمتجر مسارات منفصلة حتى اعتمادها تشغيليًا.
+لا تقرأ منصة السياحة بلاغات Urban-Sense أو مرفقاته أو مستخدميه، ولا العكس. لا يُنشر ملف مزود أو وسيلة اتصال عامة قبل موافقته ومراجعة بشرية مستقلة. تبقى التجارة والدفع والمتجر مسارات منفصلة حتى اعتمادها تشغيليًا.
 
 ## الوثائق
 
@@ -49,8 +53,7 @@ pnpm start
 - [`apps/sense-experience/README.md`](apps/sense-experience/README.md)
 - [`apps/sense-go/README.md`](apps/sense-go/README.md)
 - [`docs/sense-experience/TOURISM-PROJECT-PROFILE-REFERENCE.md`](docs/sense-experience/TOURISM-PROJECT-PROFILE-REFERENCE.md)
-- [`docs/sense-experience/مرجع-الاستبيان-السياحي-للهاتف.txt`](docs/sense-experience/%D9%85%D8%B1%D8%AC%D8%B9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A8%D9%8A%D8%A7%D9%86-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A-%D9%84%D9%84%D9%87%D8%A7%D8%AA%D9%81.txt)
-- [`docs/sense-experience/تدقيق-الاستبيان-السياحي-وخطة-التوظيف.md`](docs/sense-experience/%D8%AA%D8%AF%D9%82%D9%8A%D9%82-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A8%D9%8A%D8%A7%D9%86-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A-%D9%88%D8%AE%D8%B7%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%B8%D9%8A%D9%81.md)
+- [`docs/sense-experience/مرجع-الاستبيان-السياحي-للهاتف.txt`](docs/sense-experience/%D9%85%D8%B1%D8%AC%D8%B9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A8%D9%8A%D8%A7%D9%86-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A-%D9%88%D8%AE%D8%B7%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%B8%D9%8A%D9%81.md)
 - [`docs/GITHUB-ECOSYSTEM-ARCHITECTURE-2026-10.md`](docs/GITHUB-ECOSYSTEM-ARCHITECTURE-2026-10.md)
 - [`docs/PIZZA-HOT-GITHUB-AUDIT-2026-10.md`](docs/PIZZA-HOT-GITHUB-AUDIT-2026-10.md)
 
