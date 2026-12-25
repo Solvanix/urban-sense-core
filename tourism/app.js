@@ -53,8 +53,7 @@ function filteredRoutes() {
 function routeCard(route, index) {
   const image = routeImageClass(activeDataset.routes.indexOf(route));
   const sourceCount = route.confidence?.basis?.length || 0;
-  const source = sourceCount ? `تستند هذه المعلومات إلى ${sourceCount} مرجع/مراجع يمكن الاطلاع عليها` : "لم يُضف مرجع لهذه القصة بعد";
-  const accessNote = route.access?.details || "تحقق من تفاصيل الوصول قبل الزيارة.";
+  const source = sourceCount ? "تعرّف إلى المراجع المرتبطة بهذه التجربة" : "هذه فكرة مقترحة لم تُضف إليها مراجع بعد";
   const tags = [route.difficulty, route.experienceType, route.duration?.label].filter(Boolean).map(escapeHTML).join(" · ");
   return `<article class="route-card ${index === 0 ? "featured" : ""}" data-route-id="${escapeHTML(route.id)}">
     <div class="route-photo ${image}">${image === "route-text" ? `<span class="route-icon">✦</span>` : ""}</div>
@@ -110,7 +109,7 @@ function renderPassport(dataset) {
   const show = (index) => {
     const stop = dataset.passportStops[index];
     document.querySelectorAll("[data-passport-index]").forEach((item) => item.classList.toggle("active", Number(item.dataset.passportIndex) === index));
-    detail.innerHTML = `<span class="passport-detail-index">المحطة 0${index + 1}</span><h3>${escapeHTML(stop.title)}</h3><p>${escapeHTML(stop.summary)}</p><div class="passport-check"><b>تفاصيل الرحلة</b><span>${escapeHTML(stop.evidenceNeeded.join(" · "))}</span></div>`;
+    detail.innerHTML = `<span class="passport-detail-index">المحطة 0${index + 1}</span><h3>${escapeHTML(stop.title)}</h3><p>${escapeHTML(stop.summary)}</p>`;
   };
   grid.querySelectorAll("[data-passport-index]").forEach((button) => button.addEventListener("click", () => show(Number(button.dataset.passportIndex))));
 }
