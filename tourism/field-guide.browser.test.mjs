@@ -26,7 +26,7 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
   const base = "http://127.0.0.1:" + server.address().port;
   let browser;
   try {
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({ headless: true, ...(process.env.SENSE_CHROMIUM_PATH ? { executablePath: process.env.SENSE_CHROMIUM_PATH } : {}), args: ['--no-sandbox'] });
     if (snapshotDir) await fs.mkdir(snapshotDir, { recursive: true });
     for (const viewport of [{width: 1440,height: 900}, {width: 390,height: 844}]) {
       const context = await browser.newContext({ viewport, acceptDownloads: true });
@@ -50,6 +50,16 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         assert.equal(await page.locator("html").getAttribute("dir"), "ltr");
         assert.equal(await page.locator(".route").count(), 2);
         assert.equal(await value(page, "#totalStops"), "1");
+        await page.selectOption("#journeyTime", "120");
+        await page.selectOption("#journeyGoal", "learning");
+        assert.match(await value(page, "#journeySummary"), /75 min/);
+        assert.match(await value(page, "#journeySuggestion"), /Draw your human map/);
+        await page.locator("#journeyAdd").click();
+        assert.equal(await value(page, "#totalStops"), "2");
+        assert.match(await value(page, "#journeySummary"), /15 min/);
+        assert.equal(await page.locator("#journeyAdd").isVisible(), false);
+        await page.locator("#planList button").last().click();
+        assert.equal(await value(page, "#totalStops"), "1");
         await page.locator("#checklist input").first().check();
         assert.equal(await value(page, "#checkCount"), "1 / 6");
         const downloadPromise = page.waitForEvent("download");
@@ -58,6 +68,7 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         const exported = await fs.readFile(await download.path(), "utf8");
         assert.match(exported, /draft itinerary/i);
         assert.match(exported, /1\/6/);
+        assert.match(exported, /Intended cultural and learning value/);
         await page.reload();
         assert.equal(await value(page, "#totalStops"), "1");
         assert.equal(await value(page, "#checkCount"), "1 / 6");
