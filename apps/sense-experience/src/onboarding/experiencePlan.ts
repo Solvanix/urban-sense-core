@@ -3,6 +3,7 @@ import { z } from "zod";
 export const experienceFormats = ["guided_walk", "workshop", "tasting", "farm_visit", "cultural_activity", "mixed"] as const;
 export const marketTestStatuses = ["not_started", "planned", "executed", "evaluated"] as const;
 export const marketTestDecisions = ["pending", "launch", "iterate", "pivot"] as const;
+export const budgetCurrencies = ["ILS", "USD", "EUR", "JOD"] as const;
 
 const experiencePlanBaseSchema = z.object({
   title: z.string().trim().min(4).max(120),
@@ -31,6 +32,7 @@ const experiencePlanBaseSchema = z.object({
   marketTestDecision: z.enum(marketTestDecisions),
   feedbackMethod: z.string().trim().min(5).max(400),
   sustainabilityActions: z.string().trim().min(10).max(700),
+  budgetCurrency: z.enum(budgetCurrencies).nullable(),
   developmentBudget: z.number().min(0).max(1000000),
   marketingBudget: z.number().min(0).max(1000000),
   operatingBudget: z.number().min(0).max(1000000),
@@ -46,6 +48,9 @@ const editableExperiencePlanSchema = experiencePlanBaseSchema.extend({
   objective: z.string().max(400),
   targetAudience: z.string().max(180),
   locationArea: z.string().max(120),
+  durationMinutes: z.number().int().min(15).max(1440).nullable(),
+  groupSize: z.number().int().min(1).max(100).nullable(),
+  budgetCurrency: z.enum(budgetCurrencies).nullable().default(null),
   activities: z.array(z.string().max(220)).max(8),
   accessibilityPlan: z.string().max(700),
   safetyRisks: z.string().max(700),
@@ -55,6 +60,9 @@ const editableExperiencePlanSchema = experiencePlanBaseSchema.extend({
 });
 
 export const experiencePlanSchema = experiencePlanBaseSchema.superRefine((value, context) => {
+  if (totalExperiencePlanBudget(value) > 0 && value.budgetCurrency === null) {
+    context.addIssue({ code: "custom", path: ["budgetCurrency"], message: "حدد عملة الميزانية قبل تصدير خطة تتضمن تكاليف." });
+  }
   if (value.marketTestStatus !== "evaluated" && value.marketTestDecision !== "pending") {
     context.addIssue({ code: "custom", path: ["marketTestDecision"], message: "قرار الإطلاق أو التعديل أو تغيير الاتجاه يتطلب اختباراً مقيّماً." });
   }
@@ -91,25 +99,27 @@ export const experiencePlanSchema = experiencePlanBaseSchema.superRefine((value,
 });
 
 export type ExperiencePlanDraft = z.infer<typeof experiencePlanSchema>;
+export type EditableExperiencePlanDraft = z.infer<typeof editableExperiencePlanSchema>;
 
-export function createExperiencePlanDraft(input: ExperiencePlanDraft): ExperiencePlanDraft {
+export function createExperiencePlanDraft(input: unknown): ExperiencePlanDraft {
   return experiencePlanSchema.parse(input);
 }
-export function createEditableExperiencePlanDraft(input: unknown): ExperiencePlanDraft {
+export function createEditableExperiencePlanDraft(input: unknown): EditableExperiencePlanDraft {
   const draft = editableExperiencePlanSchema.parse(input);
   return { ...draft, marketTestDecision: draft.marketTestStatus === "evaluated" ? draft.marketTestDecision : "pending" };
 }
 
 /** Explicit local download only. Private notes never enter the shareable export;
  * all other fields should be reviewed by the author before sharing the file. */
-export function createExperiencePlanExport(input: ExperiencePlanDraft) {
+export function createExperiencePlanExport(input: unknown) {
   const { privateNotes: _privateNotes, ...plan } = createExperiencePlanDraft(input);
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     kind: "sense-experience-design-plan",
     status: "validated-local-planning-draft",
     notice: "Planning only. Not a booking, verified access or safety claim, approval or publication. Review before sharing.",
     plan,
+    plannedBudgetCurrency: plan.budgetCurrency,
     plannedBudgetTotal: totalExperiencePlanBudget(plan)
   } as const;
 }

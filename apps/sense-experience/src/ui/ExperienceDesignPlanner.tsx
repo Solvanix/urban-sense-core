@@ -1,22 +1,22 @@
 import { useState, type FormEvent } from "react";
-import { createEditableExperiencePlanDraft, createExperiencePlanDraft, createExperiencePlanExport, totalExperiencePlanBudget, type ExperiencePlanDraft } from "../onboarding/experiencePlan.js";
+import { createEditableExperiencePlanDraft, createExperiencePlanDraft, createExperiencePlanExport, totalExperiencePlanBudget, budgetCurrencies, type EditableExperiencePlanDraft, type ExperiencePlanDraft } from "../onboarding/experiencePlan.js";
 
 const storageKey = "sense-experience-design-plan-v1";
 
-const emptyDraft: ExperiencePlanDraft = {
+const emptyDraft: EditableExperiencePlanDraft = {
   title: "", theme: "", objective: "", targetAudience: "", locationArea: "",
   durationMinutes: 90, groupSize: 10, format: "guided_walk", activities: ["", ""],
   equipment: "", accessibilityPlan: "", safetyRisks: "", marketEvidence: "",
   marketTestStatus: "not_started", marketTestTargetSegment: "", marketTestObjective: "", marketTestSuccessMetrics: "", marketTestDesign: "", marketTestPrototype: "", marketTestArea: "", marketTestExecutionSummary: "", marketTestEvidenceSummary: "", marketTestImprovements: "", marketTestDecision: "pending",
-  feedbackMethod: "", sustainabilityActions: "", developmentBudget: 0,
+  feedbackMethod: "", sustainabilityActions: "", budgetCurrency: null, developmentBudget: 0,
   marketingBudget: 0, operatingBudget: 0, contingencyBudget: 0, privateNotes: ""
 };
 
-function loadDraft(): ExperiencePlanDraft {
+function loadDraft(): EditableExperiencePlanDraft {
   try {
     const saved = window.localStorage.getItem(storageKey);
     if (!saved) return emptyDraft;
-    const parsed = JSON.parse(saved) as Partial<ExperiencePlanDraft>;
+    const parsed = JSON.parse(saved) as Partial<EditableExperiencePlanDraft>;
     const migrated = {
       ...emptyDraft,
       ...parsed,
@@ -48,12 +48,12 @@ const formatLabels: Record<ExperiencePlanDraft["format"], string> = {
 };
 
 export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: string) => void }) {
-  const [draft, setDraft] = useState<ExperiencePlanDraft>(loadDraft);
+  const [draft, setDraft] = useState<EditableExperiencePlanDraft>(loadDraft);
   const [message, setMessage] = useState("");
   const [saved, setSaved] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
 
-  function update<K extends keyof ExperiencePlanDraft>(field: K, value: ExperiencePlanDraft[K]) {
+  function update<K extends keyof EditableExperiencePlanDraft>(field: K, value: EditableExperiencePlanDraft[K]) {
     setDraft((current) => {
       const next = { ...current, [field]: value };
       return field === "marketTestStatus" && next.marketTestStatus !== "evaluated" ? { ...next, marketTestDecision: "pending" } : next;
@@ -74,7 +74,7 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
     } catch {
       setSaved(false);
       setMessage("راجع الحقول المطلوبة وحدودها قبل الحفظ.");
-      setErrors(["تحقق من الحقول المطلوبة: الاسم والموضوع والهدف والجمهور والمنطقة وخطة الوصول والسلامة ودليل السوق والاستدامة والتغذية الراجعة. راجع أيضاً حدود المدة والعدد والميزانية. إذا اخترت حالة اختبار مخطط أو منفذ أو مقيّم، أكمل أدلتها المطلوبة."]);
+      setErrors(["تحقق من الحقول المطلوبة: الاسم والموضوع والهدف والجمهور والمنطقة وخطة الوصول والسلامة ودليل السوق والاستدامة والتغذية الراجعة. راجع أيضاً المدة والعدد وحدود الميزانية وعملتها. إذا اخترت حالة اختبار مخطط أو منفذ أو مقيّم، أكمل أدلتها المطلوبة."]);
       return;
     }
     try {
@@ -155,8 +155,8 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
           <label><span>الجمهور المستهدف *</span><input required maxLength={180} value={draft.targetAudience} onChange={(e) => update("targetAudience", e.target.value)} placeholder="لا تفترض خصائص حساسة" /></label>
           <label><span>المنطقة العامة *</span><input required maxLength={120} value={draft.locationArea} onChange={(e) => update("locationArea", e.target.value)} placeholder="منطقة عامة فقط؛ لا عنوان خاص" /></label>
           <label><span>صيغة التجربة</span><select value={draft.format} onChange={(e) => update("format", e.target.value as ExperiencePlanDraft["format"])}>{Object.entries(formatLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-          <label><span>المدة بالدقائق</span><input type="number" min={15} max={1440} value={draft.durationMinutes} onChange={(e) => update("durationMinutes", Number(e.target.value))} /></label>
-          <label><span>العدد المستهدف للمشاركين</span><input type="number" min={1} max={100} value={draft.groupSize} onChange={(e) => update("groupSize", Number(e.target.value))} /></label>
+          <label><span>المدة بالدقائق</span><input type="number" min={15} max={1440} value={draft.durationMinutes ?? ""} onChange={(e) => update("durationMinutes", e.target.value === "" ? null : Number(e.target.value))} /></label>
+          <label><span>العدد المستهدف للمشاركين</span><input type="number" min={1} max={100} value={draft.groupSize ?? ""} onChange={(e) => update("groupSize", e.target.value === "" ? null : Number(e.target.value))} /></label>
         </div>
         <fieldset><legend>الأنشطة ومراحل التجربة *</legend><p>أضف ما يحدث فعلياً، لا عبارات ترويجية عامة.</p>{draft.activities.map((activity, index) => <label key={index}><span>النشاط {index + 1}</span><input value={activity} maxLength={220} onChange={(e) => updateActivity(index, e.target.value)} /></label>)}<button type="button" className="quiet" disabled={draft.activities.length >= 8} onClick={() => update("activities", [...draft.activities, ""])}>إضافة نشاط</button></fieldset>
       </section>
@@ -195,11 +195,12 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
           </div>
         </fieldset>
         <div className="experience-plan-budget">
+          <label><span>عملة الميزانية</span><select value={draft.budgetCurrency ?? ""} onChange={(e) => update("budgetCurrency", (e.target.value || null) as EditableExperiencePlanDraft["budgetCurrency"])}><option value="">غير محددة</option>{budgetCurrencies.map((currency) => <option key={currency} value={currency}>{currency}</option>)}</select></label>
           <label><span>تطوير التجربة</span><input type="number" min={0} max={1000000} value={draft.developmentBudget} onChange={(e) => update("developmentBudget", Number(e.target.value))} /></label>
           <label><span>التسويق</span><input type="number" min={0} max={1000000} value={draft.marketingBudget} onChange={(e) => update("marketingBudget", Number(e.target.value))} /></label>
           <label><span>التشغيل</span><input type="number" min={0} max={1000000} value={draft.operatingBudget} onChange={(e) => update("operatingBudget", Number(e.target.value))} /></label>
           <label><span>الاحتياطي</span><input type="number" min={0} max={1000000} value={draft.contingencyBudget} onChange={(e) => update("contingencyBudget", Number(e.target.value))} /></label>
-          <div className="experience-plan-total"><span>إجمالي التكاليف المخططة</span><strong>{budgetTotal.toLocaleString("ar")} </strong><small>بلا عملة محددة؛ أضف العملة في ملاحظاتك. هذا مجموع تقديري وليس إيراداً أو ربحاً.</small></div>
+          <div className="experience-plan-total"><span>إجمالي التكاليف المخططة</span><strong>{budgetTotal.toLocaleString("ar")} {draft.budgetCurrency ?? ""}</strong><small>هذا مجموع تقديري للتكاليف، وليس إيرادًا أو ربحًا. اختر العملة إن أضفت تكاليف.</small></div>
         </div>
         <label className="experience-plan-wide"><span>ملاحظات داخلية خاصة</span><textarea rows={3} maxLength={1200} value={draft.privateNotes} onChange={(e) => update("privateNotes", e.target.value)} /></label>
       </section>

@@ -26,3 +26,7 @@
 .experience-plan-actions button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:760px){.experience-plan-shell{width:calc(100% - 24px);padding-top:16px}.experience-plan-header{display:grid;padding:22px}.experience-plan-grid{grid-template-columns:1fr}.experience-plan-budget{grid-template-columns:repeat(2,minmax(0,1fr))}.experience-plan-section{padding:18px}.experience-plan-actions{display:grid}.experience-plan-actions button{width:100%}}
 @media(prefers-reduced-motion:reduce){.experience-plan-shell *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Accessible input and action targets on mobile. */
+.experience-plan-shell button,.experience-plan-budget select{min-height:44px;touch-action:manipulation}
+.experience-plan-budget select{width:100%;padding:10px 12px;border:1px solid #cbdcd3;border-radius:9px;color:#173b35;background:#fff;font:inherit}

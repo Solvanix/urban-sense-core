@@ -28,6 +28,7 @@ const validDraft: ExperiencePlanDraft = {
   marketTestDecision: "pending",
   feedbackMethod: "سؤال ختامي وملاحظة اختيارية بعد التجربة.",
   sustainabilityActions: "شراء مدخلات محلية وتقليل النفايات وتوضيح الأثر للمضيف.",
+  budgetCurrency: "ILS",
   developmentBudget: 100,
   marketingBudget: 50,
   operatingBudget: 200,
@@ -123,7 +124,8 @@ describe("experience design planner", () => {
 
   it("creates versioned local export after validation, without private notes", () => {
     const exported = createExperiencePlanExport(validDraft);
-    expect(exported.schemaVersion).toBe(1);
+    expect(exported.schemaVersion).toBe(2);
+    expect(exported.plannedBudgetCurrency).toBe("ILS");
     expect(exported.status).toBe("validated-local-planning-draft");
     expect(exported.plannedBudgetTotal).toBe(385);
     expect(exported.plan.title).toBe(validDraft.title);
@@ -131,6 +133,20 @@ describe("experience design planner", () => {
     expect(JSON.stringify(exported)).not.toContain(validDraft.privateNotes);
     expect(() => createExperiencePlanExport({ ...validDraft, title: "" })).toThrow();
     expect(() => createExperiencePlanExport({ ...validDraft, marketTestDecision: "launch" })).toThrow();
+  });
+
+  it("preserves empty numeric fields in local drafts and requires them for export", () => {
+    const partial = { ...validDraft, durationMinutes: null, groupSize: null };
+    expect(createEditableExperiencePlanDraft(partial).durationMinutes).toBeNull();
+    expect(createEditableExperiencePlanDraft(partial).groupSize).toBeNull();
+    expect(() => createExperiencePlanDraft(partial)).toThrow();
+  });
+
+  it("does not guess the currency of legacy drafts and requires it for nonzero budget exports", () => {
+    const { budgetCurrency: _oldCurrency, ...legacy } = validDraft;
+    expect(createEditableExperiencePlanDraft(legacy).budgetCurrency).toBeNull();
+    expect(() => createExperiencePlanExport({ ...validDraft, budgetCurrency: null })).toThrow();
+    expect(createExperiencePlanExport({ ...validDraft, budgetCurrency: "JOD" }).plannedBudgetCurrency).toBe("JOD");
   });
 
   it("calculates budget totals without inventing revenue", () => {

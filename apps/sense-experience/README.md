@@ -77,3 +77,9 @@ pnpm dev:api
 - [خارطة منصة SENSE للمدن والبلديات الفلسطينية](../../docs/sense-experience/PALESTINE-SENSE-PLATFORM-ROADMAP.md)
 - [دليل التسليم الهندسي الحي](../../docs/sense-experience/ENGINEERING-HANDOFF.md)
 - [مدخل وثائق المنظومة](../../docs/README.md)
+
+### Cache isolation and draft budget
+The service worker retires legacy SENSE Experience runtime caches and never intercepts requests. A fresh offline reload is not supported; this is intentional until an audited public-static-asset-only offline strategy exists. Draft storage remains local on the device (do not enter confidential information on shared devices). Budget currency is explicit in the version 2 local export; legacy drafts have no assumed currency. Blank duration and group size can be saved as incomplete drafts, but are required for validated exports.
+
+### Visitor-facing boundary
+The public home and itinerary now omit the operations atlas/launchpad, community test navigation, demo-only visit signals, unconnected seminar and booking forms, and provider onboarding CTA. The source components and direct internal routes remain available for development; hiding links is not authentication or authorization. Public registration, booking, live status, and operational launch require separate end-to-end verification and access controls.
