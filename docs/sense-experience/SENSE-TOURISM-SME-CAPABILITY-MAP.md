@@ -71,3 +71,18 @@ The following records preserve the learning-source inspection and interface find
 - `docs/sense-experience/MAHARAT-C2-M5-DEEP-AUDIT-2026-12-21.md`
 
 These are source-audit records. New SENSE specifications and implementation tasks should use SENSE capability/domain names.
+
+
+## 8. Provider guidance vertical slice (December 28, 2026)
+
+The existing Business Management Workbench in draft PR #33 now includes an original SENSE provider-development and market-evidence panel. It is an internal local-first planning capability, not a new standalone product, an AI/LLM service, a public provider portal, or a commerce publication path.
+
+- Sector, launch country, stage and multiple target markets are independently selected. Initial sectors cover rural tourism, green solutions/biogas, crafts/CNC, apparel, digital/media/STEAM and other ventures.
+- Shared checks cover need, differentiation, offer, costs, demand testing, inclusion/impact and positioning. Sector checks differ by the selected industry. Each distinct origin-to-target route has a separate review prompt (including local routes); no trade eligibility, regulatory approval, safety or customer demand is inferred.
+- The next three open checks are selected deterministically by priority, with human review of risks ahead of promotion. A self-documented check counts only when a reference/note is also entered. Neither the count nor the list is a readiness certificate.
+- Legacy plans continue to work. The optional `providerReadiness` property is an additive part of the existing browser-local plan and JSON export. Notes from inactive sectors and markets remain in that plan but are not counted in the active scope; changing the origin does not reuse the prior route's review note.
+- Tourism points to the existing Routes and Experience Studio concepts (#83, #94); other sectors point toward Commerce catalog preparation. These are planning recommendations only: there is no record transfer, authentication, sharing, submission, public listing, or live integration. Biogas prompts are commercial/evidence and qualified-review guidance, not engineering or installation instructions.
+- The source interpretation derives from the Maharat learning mapping (market testing, positioning, governance, budgeting, access) and original SENSE product decisions; it does not reproduce a third-party platform, content or design.
+- User-entered notes must not include confidential records or personal data. The current PR's authentication and publication gates remain in force.
+
+Implementation: `apps/sense-experience/src/providerReadiness.ts`, `apps/sense-experience/src/ui/ProviderReadinessPanel.tsx`, integrated in `BusinessManagementWorkbench.tsx`; tests: `apps/sense-experience/tests/providerReadiness.test.ts`. Full CI and practical browser checks must precede release. No deployment, paid API or server was added.
