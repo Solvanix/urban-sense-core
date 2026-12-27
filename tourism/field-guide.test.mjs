@@ -21,3 +21,26 @@ test('total unique selected minutes, invalid IDs ignored',()=>{assert.deepEqual(
 test('export follows itinerary order and preserves caveat',()=>{const w={notice:'draft only',stops:'stops',minutes:'min',evidence:'check',checkTitle:'prep',checkWarning:'not safe',privacy:'local'};const s=model.exportPlan(routes,[ids[2],ids[0]],'en',['host'],w);assert.ok(s.includes('draft only'));assert.ok(s.indexOf(routes[2].title.en)<s.indexOf(routes[0].title.en));assert.ok(s.includes('150'));assert.ok(s.includes('not safe'));assert.ok(s.includes('1/6'))});
 test('source IDs refer to archived sources and review date',()=>{const sourceIds=data.sources.map(s=>s.id);assert.equal(data.reviewed,'2026-09-15');for(const r of routes)assert.ok(r.sourceIds.every(id=>sourceIds.includes(id)))});
 test('guide uses local image and code; no scripts, style or API remote loads',()=>{assert.match(html,/src="media\/hero\.jpg"/);assert.doesNotMatch(html,/<script[^>]*src=|<link[^>]*rel="stylesheet"|\bfetch\s*\(/);assert.match(html,/beforeprint/);assert.match(html,/afterprint/)});
+
+test('guide snapshot matches the canonical routes data on trust, identity and duration',()=>{
+ const canonical=JSON.parse(fs.readFileSync(new URL('./data/routes.json',import.meta.url),'utf8'));
+ assert.deepEqual(ids,canonical.routes.map(r=>r.id));
+ assert.equal(data.reviewed,canonical.lastReviewed.slice(0,10));
+ for(const r of routes){
+  const source=canonical.routes.find(x=>x.id===r.id);
+  assert.equal(r.title.ar,source.title);
+  assert.equal(r.minutes,source.duration.value);
+  assert.equal(r.accessStatus,source.access.status);
+  assert.equal(r.bookingStatus,source.booking.status);
+ }
+});
+test('visitor can discover field guide and return to Routes',()=>{
+ const index=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
+ assert.match(index,/href="\.\/field-guide\.html"/);
+ assert.match(html,/href="\.\/index\.html" class="wordmark"/);
+});
+test('persistent fallback warning survives itinerary updates',()=>{
+ assert.match(html,/id="storageNotice"[^>]*role="status"/);
+ assert.match(html,/function save\(\)[\s\S]*?updateStorageNotice\(\)/);
+ assert.match(html,/function render\(\)[^\n]*updateStorageNotice\(\)/);
+});
