@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { createExperiencePlanDraft, totalExperiencePlanBudget, type ExperiencePlanDraft } from "../onboarding/experiencePlan.js";
+import { createEditableExperiencePlanDraft, createExperiencePlanDraft, createExperiencePlanExport, totalExperiencePlanBudget, type ExperiencePlanDraft } from "../onboarding/experiencePlan.js";
 
 const storageKey = "sense-experience-design-plan-v1";
 
@@ -32,7 +32,7 @@ function loadDraft(): ExperiencePlanDraft {
       marketTestImprovements: parsed.marketTestImprovements ?? "",
       marketTestDecision: parsed.marketTestDecision ?? "pending"
     };
-    return createExperiencePlanDraft(migrated);
+    return createEditableExperiencePlanDraft(migrated);
   } catch {
     return emptyDraft;
   }
@@ -54,7 +54,10 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
   const [errors, setErrors] = useState<string[]>([]);
 
   function update<K extends keyof ExperiencePlanDraft>(field: K, value: ExperiencePlanDraft[K]) {
-    setDraft((current) => ({ ...current, [field]: value }));
+    setDraft((current) => {
+      const next = { ...current, [field]: value };
+      return field === "marketTestStatus" && next.marketTestStatus !== "evaluated" ? { ...next, marketTestDecision: "pending" } : next;
+    });
     setSaved(false);
   }
 
@@ -83,6 +86,38 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
     } catch {
       setSaved(false);
       setMessage("تعذر الحفظ في مساحة التخزين المحلية لهذا المتصفح. انسخ ملاحظاتك قبل إغلاق الصفحة.");
+    }
+  }
+
+  function saveIncomplete() {
+    try {
+      const editable = createEditableExperiencePlanDraft(draft);
+      window.localStorage.setItem(storageKey, JSON.stringify(editable));
+      setDraft(editable);
+      setErrors([]);
+      setSaved(false);
+      setMessage("حُفظت مسودة العمل المحلية. قد تكون غير مكتملة؛ لا تمثل تقييماً أو خطة معتمدة.");
+    } catch {
+      setSaved(false);
+      setMessage("تعذر حفظ المسودة. راجع حدود الحقول والتخزين المحلي؛ لم تُحذف بياناتك من الصفحة.");
+    }
+  }
+
+  function downloadPlan() {
+    try {
+      const portable = createExperiencePlanExport({ ...draft, activities: draft.activities.filter((item) => item.trim()) });
+      const url = URL.createObjectURL(new Blob([JSON.stringify(portable, null, 2)], { type: "application/json;charset=utf-8" }));
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = "sense-experience-plan.json";
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setErrors([]);
+      setMessage("تم تجهيز ملف الخطة للتنزيل محلياً دون الملاحظات الخاصة. راجع بقية النصوص قبل مشاركتها.");
+    } catch {
+      setMessage("لم يُنشأ ملف. أكمل الحقول المطلوبة وأدلة حالة اختبار السوق قبل التنزيل.");
     }
   }
 
@@ -156,7 +191,7 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
             <label className="experience-plan-wide"><span>ملخص ما نُفذ فعلياً</span><textarea rows={2} maxLength={700} value={draft.marketTestExecutionSummary} onChange={(e) => update("marketTestExecutionSummary", e.target.value)} /></label>
             <label className="experience-plan-wide"><span>ملخص الأدلة والقيود وما لا نعرفه</span><textarea rows={2} maxLength={700} value={draft.marketTestEvidenceSummary} onChange={(e) => update("marketTestEvidenceSummary", e.target.value)} /></label>
             <label className="experience-plan-wide"><span>التحسينات التي نُفذت بعد تحليل النتائج</span><textarea rows={2} maxLength={700} value={draft.marketTestImprovements} onChange={(e) => update("marketTestImprovements", e.target.value)} /></label>
-            <label><span>القرار بعد التقييم</span><select value={draft.marketTestDecision} onChange={(e) => update("marketTestDecision", e.target.value as ExperiencePlanDraft["marketTestDecision"])}><option value="pending">لم يُحسم</option><option value="launch">الإطلاق</option><option value="iterate">تكرار وتحسين الاختبار</option><option value="pivot">تغيير الاتجاه</option></select></label>
+            <label><span>القرار بعد التقييم</span><select disabled={draft.marketTestStatus !== "evaluated"} value={draft.marketTestDecision} onChange={(e) => update("marketTestDecision", e.target.value as ExperiencePlanDraft["marketTestDecision"])}><option value="pending">لم يُحسم</option><option value="launch">الإطلاق</option><option value="iterate">تكرار وتحسين الاختبار</option><option value="pivot">تغيير الاتجاه</option></select></label>
           </div>
         </fieldset>
         <div className="experience-plan-budget">
@@ -170,8 +205,11 @@ export function ExperienceDesignPlanner({ onNavigate }: { onNavigate: (href: str
       </section>
 
       <footer className="experience-plan-actions">
-        <button type="submit" className="primary">{saved ? "تم حفظ المسودة" : "حفظ مخطط التجربة محلياً"}</button>
+        <button type="submit" className="primary">{saved ? "تم حفظ الخطة المراجعة" : "التحقق وحفظ الخطة محلياً"}</button>
+        <button type="button" className="secondary" onClick={saveIncomplete}>حفظ مسودة عمل غير مكتملة</button>
+        <button type="button" className="secondary" onClick={downloadPlan}>تنزيل الخطة بعد التحقق (JSON)</button>
         <button type="button" className="quiet" onClick={clearDraft}>حذف المسودة من هذا الجهاز</button>
+        <p>تنزيل الخطة ينشئ ملفاً على جهازك بعد التحقق من الحقول؛ لا يرسل الملف إلى أحد، ويستبعد الملاحظات الخاصة. راجع النصوص المتبقية قبل مشاركتها.</p>
         <p role="status" aria-live="polite">{message}</p>
         {errors.length > 0 && <ul aria-label="أخطاء التحقق">{errors.map((error, index) => <li key={index}>{error}</li>)}</ul>}
       </footer>

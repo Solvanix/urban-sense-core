@@ -4,7 +4,7 @@ export const experienceFormats = ["guided_walk", "workshop", "tasting", "farm_vi
 export const marketTestStatuses = ["not_started", "planned", "executed", "evaluated"] as const;
 export const marketTestDecisions = ["pending", "launch", "iterate", "pivot"] as const;
 
-export const experiencePlanSchema = z.object({
+const experiencePlanBaseSchema = z.object({
   title: z.string().trim().min(4).max(120),
   theme: z.string().trim().min(3).max(160),
   objective: z.string().trim().min(12).max(400),
@@ -36,7 +36,28 @@ export const experiencePlanSchema = z.object({
   operatingBudget: z.number().min(0).max(1000000),
   contingencyBudget: z.number().min(0).max(1000000),
   privateNotes: z.string().trim().max(1200)
-}).superRefine((value, context) => {
+});
+
+// Editable local drafts may be incomplete. Bounds and field types still apply;
+// the complete schema below is the only gate for a validated plan/export.
+const editableExperiencePlanSchema = experiencePlanBaseSchema.extend({
+  title: z.string().max(120),
+  theme: z.string().max(160),
+  objective: z.string().max(400),
+  targetAudience: z.string().max(180),
+  locationArea: z.string().max(120),
+  activities: z.array(z.string().max(220)).max(8),
+  accessibilityPlan: z.string().max(700),
+  safetyRisks: z.string().max(700),
+  marketEvidence: z.string().max(700),
+  feedbackMethod: z.string().max(400),
+  sustainabilityActions: z.string().max(700)
+});
+
+export const experiencePlanSchema = experiencePlanBaseSchema.superRefine((value, context) => {
+  if (value.marketTestStatus !== "evaluated" && value.marketTestDecision !== "pending") {
+    context.addIssue({ code: "custom", path: ["marketTestDecision"], message: "قرار الإطلاق أو التعديل أو تغيير الاتجاه يتطلب اختباراً مقيّماً." });
+  }
   if (value.marketTestStatus === "not_started") return;
   const plannedFields: Array<[keyof typeof value, string]> = [
     ["marketTestTargetSegment", "الشريحة المستهدفة"],
@@ -73,6 +94,24 @@ export type ExperiencePlanDraft = z.infer<typeof experiencePlanSchema>;
 
 export function createExperiencePlanDraft(input: ExperiencePlanDraft): ExperiencePlanDraft {
   return experiencePlanSchema.parse(input);
+}
+export function createEditableExperiencePlanDraft(input: unknown): ExperiencePlanDraft {
+  const draft = editableExperiencePlanSchema.parse(input);
+  return { ...draft, marketTestDecision: draft.marketTestStatus === "evaluated" ? draft.marketTestDecision : "pending" };
+}
+
+/** Explicit local download only. Private notes never enter the shareable export;
+ * all other fields should be reviewed by the author before sharing the file. */
+export function createExperiencePlanExport(input: ExperiencePlanDraft) {
+  const { privateNotes: _privateNotes, ...plan } = createExperiencePlanDraft(input);
+  return {
+    schemaVersion: 1,
+    kind: "sense-experience-design-plan",
+    status: "validated-local-planning-draft",
+    notice: "Planning only. Not a booking, verified access or safety claim, approval or publication. Review before sharing.",
+    plan,
+    plannedBudgetTotal: totalExperiencePlanBudget(plan)
+  } as const;
 }
 
 export function totalExperiencePlanBudget(draft: Pick<ExperiencePlanDraft, "developmentBudget" | "marketingBudget" | "operatingBudget" | "contingencyBudget">): number {

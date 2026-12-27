@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createExperiencePlanDraft, totalExperiencePlanBudget, type ExperiencePlanDraft } from "../src/onboarding/experiencePlan.js";
+import { createEditableExperiencePlanDraft, createExperiencePlanDraft, createExperiencePlanExport, totalExperiencePlanBudget, type ExperiencePlanDraft } from "../src/onboarding/experiencePlan.js";
 
 const validDraft: ExperiencePlanDraft = {
   title: "ورشة زيتون وحكاية",
@@ -101,6 +101,36 @@ describe("experience design planner", () => {
       marketTestImprovements: "اختصرنا زمن الانتظار وأضفنا شرحاً تمهيدياً بناءً على الملاحظات.",
       marketTestDecision: "iterate"
     }).marketTestDecision).toBe("iterate");
+  });
+
+  it("saves incomplete editable drafts while preserving bounded fields", () => {
+    const incomplete = { ...validDraft, title: "", objective: "", activities: ["", "فكرة"] };
+    expect(createEditableExperiencePlanDraft(incomplete).activities).toEqual(["", "فكرة"]);
+    expect(() => createExperiencePlanDraft(incomplete)).toThrow();
+    expect(() => createEditableExperiencePlanDraft({ ...incomplete, activities: Array(9).fill("نشاط") })).toThrow();
+    expect(() => createEditableExperiencePlanDraft({ ...incomplete, groupSize: 101 })).toThrow();
+  });
+
+  it("never validates a launch or other decision before market evaluation", () => {
+    for (const marketTestStatus of ["not_started", "planned", "executed"] as const) {
+      for (const marketTestDecision of ["launch", "iterate", "pivot"] as const) {
+        const pending = { ...validDraft, marketTestStatus, marketTestDecision };
+        expect(() => createExperiencePlanDraft(pending)).toThrow();
+        expect(createEditableExperiencePlanDraft(pending).marketTestDecision).toBe("pending");
+      }
+    }
+  });
+
+  it("creates versioned local export after validation, without private notes", () => {
+    const exported = createExperiencePlanExport(validDraft);
+    expect(exported.schemaVersion).toBe(1);
+    expect(exported.status).toBe("validated-local-planning-draft");
+    expect(exported.plannedBudgetTotal).toBe(385);
+    expect(exported.plan.title).toBe(validDraft.title);
+    expect(exported.plan).not.toHaveProperty("privateNotes");
+    expect(JSON.stringify(exported)).not.toContain(validDraft.privateNotes);
+    expect(() => createExperiencePlanExport({ ...validDraft, title: "" })).toThrow();
+    expect(() => createExperiencePlanExport({ ...validDraft, marketTestDecision: "launch" })).toThrow();
   });
 
   it("calculates budget totals without inventing revenue", () => {
