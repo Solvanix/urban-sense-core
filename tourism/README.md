@@ -85,3 +85,14 @@ node --test tourism/field-guide.test.mjs
 
 ### Public visitor surface / operations boundary
 The visitor entry no longer exposes the unconnected booking and quest prototypes, development-navigation widget, or internal build status. The source dataset and prior implementation remain in Git history; do not present those prototypes as live services. The guide exposes source links for each concept and clears the itinerary and checklist together. Image publication rights remain unverified; this branch must not be merged or released until they are cleared. The downloadable folder works offline; a hosted visit does not imply offline availability after closing the browser.
+
+## Journey value and composition — draft (28 December 2026)
+
+The field guide now includes a bilingual **journey value assistant** within its existing itinerary. It is an independent SENSE editorial/rule-based implementation, informed by the previously reviewed Maharat C2 product-design objectives and continual-improvement principles in The Switchers. It is not a copy of either platform, and does not call a language model/API.
+
+- Discover (story), Explore (walk/nature), Experience (workshop/food/family): editorial classification of the existing six archived concepts, not new field-verified offerings.
+- User picks a primary interest and activity-only time budget, then sees the intended value of selected concepts, stage coverage, time remaining/overrun, evidence-required count and one complementary candidate based on declared categories, time and missing stages.
+- Only the existing canonical IDs in the guide can be selected, and unknown/paused records are ignored. A family-specific idea is not suggested automatically unless family is the explicit selected interest or already part of the itinerary. A suggestion is not a recommendation to set out: all present concepts require local checks. Clicking Add is explicit; the assistant does not replace the visitor's existing selections.
+- Export includes activity time, intended values, and limits. Transfers, price, available capacity/host, accessibility suitability, route conditions, scheduling and actual outcomes are not calculated or guaranteed. Selected experience IDs are local-only as before; new time and interest preferences are session-only. No account, tracking, payment, booking, remote service, or external model invocation.
+
+Validation: 34 combined Node tests passed, including 8 additional journey/value tests alongside existing guide and passport coverage. Browser tests extended for Arabic/English, selecting an interest and time, adding/removing a suggested component, updating total and downloading the explanation. Local browser tests could not launch because the Chromium executable was absent; the existing GitHub Actions pipeline must run the real browser checks. No deployment, merger or operational claim.
