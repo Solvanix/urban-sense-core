@@ -1,0 +1,102 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import http from "node:http";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+
+const { chromium } = createRequire(import.meta.url)("playwright");
+const root = path.dirname(fileURLToPath(import.meta.url));
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".jpg": "image/jpeg" };
+const server = http.createServer(async (request, response) => {
+  try {
+    const url = new URL(request.url, "http://127.0.0.1");
+    const filename = path.resolve(root, "." + decodeURIComponent(url.pathname));
+    if (!filename.startsWith(root + path.sep)) { response.writeHead(403).end(); return; }
+    const data = await fs.readFile(filename);
+    response.writeHead(200, { "Content-Type": types[path.extname(filename)] || "application/octet-stream" }).end(data);
+  } catch { response.writeHead(404).end(); }
+});
+const snapshotDir = process.env.SENSE_QA_OUTPUT;
+const value = (page, selector) => page.locator(selector).textContent();
+
+test("SENSE Routes field guide — real Chromium desktop/mobile and blocked storage", async () => {
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const base = "http://127.0.0.1:" + server.address().port;
+  let browser;
+  try {
+    browser = await chromium.launch({ headless: true });
+    if (snapshotDir) await fs.mkdir(snapshotDir, { recursive: true });
+    for (const viewport of [{width: 1440,height: 900}, {width: 390,height: 844}]) {
+      const context = await browser.newContext({ viewport, acceptDownloads: true });
+      try {
+        const page = await context.newPage();
+        const errors = [];
+        page.on("pageerror", (error) => errors.push(error.message));
+        await page.goto(base + "/index.html");
+        await page.locator('a.nav-cta[href="./field-guide.html"]').click();
+        await page.waitForSelector(".route");
+        assert.equal(await page.locator(".route").count(), 6);
+        assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
+        await page.locator(".hero-image").evaluate(img => img.decode());
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+        if (snapshotDir) await page.screenshot({ path: path.join(snapshotDir, "guide-ar-" + viewport.width + ".png"), fullPage: true });
+        await page.selectOption("#duration", "short");
+        assert.equal(await page.locator(".route").count(), 2);
+        await page.locator(".route button").first().click();
+        assert.equal(await value(page, "#totalStops"), "1");
+        await page.locator("#lang").click();
+        assert.equal(await page.locator("html").getAttribute("dir"), "ltr");
+        assert.equal(await page.locator(".route").count(), 2);
+        assert.equal(await value(page, "#totalStops"), "1");
+        await page.locator("#checklist input").first().check();
+        assert.equal(await value(page, "#checkCount"), "1 / 6");
+        const downloadPromise = page.waitForEvent("download");
+        await page.locator("#export").click();
+        const download = await downloadPromise;
+        const exported = await fs.readFile(await download.path(), "utf8");
+        assert.match(exported, /draft itinerary/i);
+        assert.match(exported, /1\/6/);
+        await page.reload();
+        assert.equal(await value(page, "#totalStops"), "1");
+        assert.equal(await value(page, "#checkCount"), "1 / 6");
+        const pdf = await page.pdf({ printBackground: false });
+        assert.ok(pdf.length > 5000);
+        if (snapshotDir) await fs.writeFile(path.join(snapshotDir, "guide-print-" + viewport.width + ".pdf"), pdf);
+        await page.locator("#clear").click();
+        assert.equal(await value(page, "#totalStops"), "0");
+        assert.equal(await value(page, "#checkCount"), "0 / 6");
+        await page.reload();
+        assert.equal(await value(page, "#checkCount"), "0 / 6");
+        await page.locator(".route details").first().locator("summary").click();
+        assert.ok(await page.locator(".route details").first().locator("a").count() > 0);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+        assert.deepEqual(errors, []);
+      } finally { await context.close(); }
+    }
+    const context = await browser.newContext({viewport:{width:390,height:844}});
+    try {
+      await context.addInitScript(() => Object.defineProperty(window, "localStorage", {get(){throw new Error("blocked storage");}}));
+      const page = await context.newPage();
+      await page.goto(base + "/field-guide.html");
+      await page.locator(".route button").first().click();
+      assert.equal(await value(page, "#totalStops"), "1");
+      assert.equal(await page.locator("#storageNotice").isVisible(), true);
+      await page.locator("#lang").click();
+      assert.match(await value(page, "#storageNotice"), /Storage is unavailable/);
+    } finally { await context.close(); }
+    const offlineContext = await browser.newContext({ offline: true });
+    try {
+      const page = await offlineContext.newPage();
+      await page.goto(new URL("./field-guide.html", import.meta.url).href);
+      assert.equal(await page.locator(".route").count(), 6);
+      await page.locator(".hero-image").evaluate(img => img.decode());
+      await page.locator(".route button").first().click();
+      assert.equal(await value(page, "#totalStops"), "1");
+    } finally { await offlineContext.close(); }
+  } finally {
+    if (browser) await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

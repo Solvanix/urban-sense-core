@@ -52,14 +52,13 @@ function filteredRoutes() {
 
 function routeCard(route, index) {
   const image = routeImageClass(activeDataset.routes.indexOf(route));
-  const source = route.confidence?.basis?.length ? route.confidence.basis.join(" · ") : "مصدر قيد الإضافة";
   const evidence = route.nextEvidence?.slice(0, 2).join(" · ") || "تحتاج مراجعة محلية";
   const tags = [route.difficulty, route.experienceType, route.duration?.label].filter(Boolean).map(escapeHTML).join(" · ");
   return `<article class="route-card ${index === 0 ? "featured" : ""}" data-route-id="${escapeHTML(route.id)}">
     <div class="route-photo ${image}">${image === "route-text" ? `<span class="route-icon">✦</span>` : ""}</div>
     <div class="route-body"><span class="route-tag">${String(index + 1).padStart(2, "0")} · ${escapeHTML(route.kicker)}</span><h3>${escapeHTML(route.title)}</h3><p>${escapeHTML(route.description)}</p>
     <div class="route-meta"><span>◷ ${tags}</span></div>
-    <div class="route-trust"><span>${escapeHTML(route.access.label)}</span><small>المصدر: ${escapeHTML(source)}</small><small>التالي: ${escapeHTML(evidence)}</small></div>
+    <div class="route-trust"><span>${escapeHTML(route.access.label)}</span><small>قبل الزيارة: ${escapeHTML(evidence)}</small></div>
     <div class="route-actions"><button class="route-details" data-details="${escapeHTML(route.id)}">التفاصيل ↗</button><button class="add-route" data-add="${escapeHTML(route.title)}">أضف إلى خطتي +</button></div></div></article>`;
 }
 
@@ -89,7 +88,7 @@ function showRouteDetails(routeId) {
   drawer.querySelector(".route-drawer-description").textContent = route.description;
   drawer.querySelector(".route-drawer-facts").innerHTML = `<div><b>الوصول</b><span>${escapeHTML(route.access.label)}</span></div><div><b>الحجز</b><span>${escapeHTML(route.booking.label)}</span></div><div><b>الصعوبة</b><span>${escapeHTML(route.difficulty || "قيد التحديد")}</span></div>`;
   drawer.querySelector(".route-drawer-source").innerHTML = `<b>المصادر</b>${sourceLinks || "<span>لا يوجد مصدر مضاف بعد</span>"}`;
-  drawer.querySelector(".route-drawer-evidence").innerHTML = `<b>الخطوة التالية</b><span>${escapeHTML((route.nextEvidence || []).join(" · ") || "تحتاج مراجعة محلية")}</span>`;
+  drawer.querySelector(".route-drawer-evidence").innerHTML = `<b>قبل الزيارة</b><span>${escapeHTML((route.nextEvidence || []).join(" · ") || "تحتاج مراجعة محلية")}</span>`;
   const story = drawer.querySelector("[data-route-story]");
   story.href = route.storyUrl || "#";
   story.hidden = !route.storyUrl;
@@ -109,7 +108,7 @@ function renderPassport(dataset) {
   const show = (index) => {
     const stop = dataset.passportStops[index];
     document.querySelectorAll("[data-passport-index]").forEach((item) => item.classList.toggle("active", Number(item.dataset.passportIndex) === index));
-    detail.innerHTML = `<span class="passport-detail-index">المحطة 0${index + 1}</span><h3>${escapeHTML(stop.title)}</h3><p>${escapeHTML(stop.summary)}</p><div class="passport-check"><b>ما الذي نتحقق منه؟</b><span>${escapeHTML(stop.evidenceNeeded.join(" · "))}</span></div>`;
+    detail.innerHTML = `<span class="passport-detail-index">المحطة 0${index + 1}</span><h3>${escapeHTML(stop.title)}</h3><p>${escapeHTML(stop.summary)}</p><div class="passport-check"><b>قبل الزيارة</b><span>${escapeHTML(stop.evidenceNeeded.join(" · "))}</span></div>`;
   };
   grid.querySelectorAll("[data-passport-index]").forEach((button) => button.addEventListener("click", () => show(Number(button.dataset.passportIndex))));
 }
@@ -169,23 +168,6 @@ function attachStaticInteractions() {
   document.querySelectorAll("[data-route-close]").forEach((button) => button.addEventListener("click", closeRouteDetails));
   document.querySelector("#route-drawer")?.addEventListener("click", (event) => { if (event.target === event.currentTarget) closeRouteDetails(); });
   document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeRouteDetails(); });
-  document.querySelectorAll("[data-booking]").forEach((button) => button.addEventListener("click", () => {
-    document.querySelector("#booking-choice").value = button.dataset.booking;
-    document.querySelector("#bookings").scrollIntoView({ behavior: "smooth", block: "center" });
-    document.querySelector("#booking-date").focus();
-  }));
-  document.querySelector("#booking-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const choice = document.querySelector("#booking-choice").value;
-    const date = document.querySelector("#booking-date").value;
-    const people = document.querySelector("#booking-people").value;
-    const contact = document.querySelector("#booking-contact").value.trim();
-    const result = document.querySelector("#booking-result");
-    const formatted = new Date(`${date}T12:00:00`).toLocaleDateString("ar", { dateStyle: "full" });
-    result.hidden = false;
-    result.innerHTML = `<strong>مسودة جاهزة للمراجعة</strong><br>${escapeHTML(choice)}<br>${escapeHTML(formatted)} · ${escapeHTML(people)} أشخاص<br>التواصل: ${escapeHTML(contact)}<br><small>انسخ هذه المسودة وتحقق من الشريك المحلي قبل الدفع أو الوصول.</small>`;
-    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  });
 }
 
 async function loadRoutes() {

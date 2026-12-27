@@ -4,7 +4,7 @@
 
 ## مصدر البيانات
 
-تقرأ `index.html` البيانات من [`data/routes.json`](data/routes.json) عبر `app.js`. الإصدار الحالي من العقد هو `1.1.0`.
+تقرأ `index.html` البيانات من [`data/routes.json`](data/routes.json) عبر `app.js`. الإصدار الحالي من العقد هو `1.2.0`.
 
 كل مسار يحتوي على:
 
@@ -74,3 +74,14 @@ python3 -m json.tool tourism/data/routes.json >/dev/null
 - بعض المدد والتصنيفات تحريرية وتحتاج تحققًا ميدانيًا.
 
 الهدف من هذه النسخة هو اختبار: هل يفهم الزائر المسار وحدوده؟ وهل يستطيع الانتقال من القصة إلى بطاقة قابلة للمراجعة دون تضليل؟
+
+## الدليل الرقمي الثنائي اللغة
+
+افتح [الدليل الميداني](field-guide.html) من الواجهة الرئيسية أو مباشرة. يعرض ستة تصورات تحريرية، ويتيح اختيار خطة شخصية، والتصفية، وقائمة الاستعداد، والتنزيل النصي والطباعة. يعمل دون API، ولا ينشئ حجزًا أو تحقّقًا ميدانيًا. يمكن حفظ مجلد `tourism` مع ملف الصورة المحلي للاستخدام دون اتصال؛ الروابط الخارجية تحتاج اتصالًا. احتفظ بالمصدر وتاريخ المراجعة، واختبر تطابق النسخة المضمّنة مع `data/routes.json` قبل أي إصدار جديد.
+
+```sh
+node --test tourism/field-guide.test.mjs
+```
+
+### Public visitor surface / operations boundary
+The visitor entry no longer exposes the unconnected booking and quest prototypes, development-navigation widget, or internal build status. The source dataset and prior implementation remain in Git history; do not present those prototypes as live services. The guide exposes source links for each concept and clears the itinerary and checklist together. Image publication rights remain unverified; this branch must not be merged or released until they are cleared. The downloadable folder works offline; a hosted visit does not imply offline availability after closing the browser.
