@@ -1,0 +1,49 @@
+name: SENSE Routes quality
+
+on:
+  pull_request:
+    paths:
+      - 'tourism/**'
+      - '.github/workflows/sense-routes-quality.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  field-guide-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run source and product tests
+        run: node --test tourism/field-guide.test.mjs
+      - name: Install pinned browser test tooling
+        run: npm install --prefix "$RUNNER_TEMP/sense-browser" --no-save --package-lock=false playwright@1.58.2
+      - name: Install Chromium
+        run: "$RUNNER_TEMP/sense-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify mobile, desktop, offline, export and printing
+        env:
+          NODE_PATH: ${{ runner.temp }}/sense-browser/node_modules
+          SENSE_QA_OUTPUT: ${{ runner.temp }}/sense-routes-qa
+        run: node --test tourism/field-guide.browser.test.mjs
+      - name: Package tested offline preview
+        run: |
+          out="$RUNNER_TEMP/sense-routes-preview"
+          mkdir -p "$out"
+          cp -R tourism "$out/tourism"
+          rm -f "$out/tourism/field-guide.test.mjs" "$out/tourism/field-guide.browser.test.mjs"
+          printf '%s\n' 'Open tourism/field-guide.html directly for the bilingual offline planning guide. External source links require a connection. This is an editorial preview, not confirmed access, booking, or commercial distribution; verify image rights before commercial use.' > "$out/START-HERE.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sense-routes-offline-preview
+          path: ${{ runner.temp }}/sense-routes-preview/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sense-routes-qa-evidence
+          path: ${{ runner.temp }}/sense-routes-qa/
+          retention-days: 14
