@@ -159,7 +159,7 @@ function HomePage({ onNavigate, plan, updatePlan, scope, onScopeChange }: { onNa
         <h1>أنت لا تزور المكان.<br /><em>المكان يزورك.</em></h1>
         <p className="sense-hero-lead">منصة سياحة شاملة تساعدك على اكتشاف المكان والتخطيط للوصول إليه بوضوح وكرامة — مع قصص محلية، مسارات هادئة، ومعلومات تقول ما نعرفه وما لم نتحقق منه بعد.</p>
         <div className="sense-hero-actions"><button className="sense-primary" onClick={() => onNavigate("/اكتشف")}>ابدأ من هنا <span>←</span></button><button className="sense-text-button" onClick={() => onNavigate("/رؤية-مسؤولة")}>عن الدليل <span>↗</span></button></div>
-        
+
       </div>
       <div className="sense-hero-media"><img src="/media/hero.jpg" alt="ممر حجري في البلدة القديمة" /><div className="sense-image-note"><span>01</span><strong>المشهد الأول</strong><small>بين الظل والنور تبدأ الحكاية</small></div><div className="sense-image-stamp">AL<br /><b>EIZARIYA</b></div></div>
     </section>
