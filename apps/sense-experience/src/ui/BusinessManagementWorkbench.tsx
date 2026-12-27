@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { calculateBusinessMetrics, type BudgetLine, type FundingLine } from "../businessManagement.js";
 import { readJsonArray, writeJson } from "../storage/safeJsonStorage.js";
+import { ProviderReadinessPanel } from "./ProviderReadinessPanel.js";
+import { normalizeProviderPlan, type ProviderPlan } from "../providerReadiness.js";
 
 type OutsourceItem = { task: string; reason: string; deliverable: string; safeguards: string; status: "considering" | "scoped" | "contracted" | "completed" };
 type DigitalItem = { process: string; problem: string; proposedTool: string; accessibility: string; status: "not_started" | "mapping" | "pilot" | "integrated" };
@@ -11,6 +13,7 @@ type BusinessPlan = {
   outsourcing: OutsourceItem[]; funding: FundingLine[]; budget: BudgetLine[];
   cashOnHand: number; monthlyIncome: number; monthlyOperatingCosts: number;
   digital: DigitalItem[]; integrationNotes: string; updatedAt: string;
+  providerReadiness?: ProviderPlan;
 };
 const storageKey = "sense-business-management-v1";
 const empty: BusinessPlan = {
@@ -50,7 +53,7 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
       setNotice("أدخل اسم الخطة والغرض منها والدور المسؤول قبل الحفظ.");
       return;
     }
-    const item = { ...draft, id: draft.id || `BIZ-${Date.now()}`, updatedAt: new Date().toISOString() };
+    const item = { ...draft, ...(draft.providerReadiness ? { providerReadiness: normalizeProviderPlan(draft.providerReadiness) } : {}), id: draft.id || `BIZ-${Date.now()}`, updatedAt: new Date().toISOString() };
     const stored = persist([item, ...plans.filter(plan => plan.id !== item.id)]);
     setDraft(empty); setEditing(false);
     setNotice(stored
@@ -137,6 +140,7 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
           <label className="biz-field full"><span>الأهداف الاستراتيجية ومؤشرات قياسها</span><textarea value={draft.strategicGoals} onChange={e => set("strategicGoals", e.target.value)} /></label>
         </div>
       </section>
+      <ProviderReadinessPanel key={draft.id || "new"} value={draft.providerReadiness} onChange={value => set("providerReadiness", value)} />
       <section className="biz-panel">
         <h2>الحوكمة والقرارات</h2>
         <div className="biz-grid">
