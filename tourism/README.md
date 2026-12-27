@@ -82,3 +82,6 @@ python3 -m json.tool tourism/data/routes.json >/dev/null
 ```sh
 node --test tourism/field-guide.test.mjs
 ```
+
+### Public visitor surface / operations boundary
+The visitor entry no longer exposes the unconnected booking and quest prototypes, development-navigation widget, or internal build status. The source dataset and prior implementation remain in Git history; do not present those prototypes as live services. The guide exposes source links for each concept and clears the itinerary and checklist together. Image publication rights remain unverified; this branch must not be merged or released until they are cleared. The downloadable folder works offline; a hosted visit does not imply offline availability after closing the browser.

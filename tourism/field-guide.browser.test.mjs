@@ -66,6 +66,11 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         if (snapshotDir) await fs.writeFile(path.join(snapshotDir, "guide-print-" + viewport.width + ".pdf"), pdf);
         await page.locator("#clear").click();
         assert.equal(await value(page, "#totalStops"), "0");
+        assert.equal(await value(page, "#checkCount"), "0 / 6");
+        await page.reload();
+        assert.equal(await value(page, "#checkCount"), "0 / 6");
+        await page.locator(".route details").first().locator("summary").click();
+        assert.ok(await page.locator(".route details").first().locator("a").count() > 0);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         assert.deepEqual(errors, []);
       } finally { await context.close(); }

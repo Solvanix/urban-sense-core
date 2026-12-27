@@ -44,3 +44,5 @@ test('persistent fallback warning survives itinerary updates',()=>{
  assert.match(html,/function save\(\)[\s\S]*?updateStorageNotice\(\)/);
  assert.match(html,/function render\(\)[^\n]*updateStorageNotice\(\)/);
 });
+
+test('visitor home keeps unconnected booking and operation navigation off the public surface',()=>{const home=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');assert.doesNotMatch(home,/booking-contact|booking-form|تابع البناء على GitHub|sense-navigation\.js|نسخة GitHub Pages/);assert.match(home,/href="\.\/field-guide\.html"/);});
