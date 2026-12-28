@@ -62,6 +62,7 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
   const [storageCorrupt] = useState(initial.storageStatus === "invalid" || initial.storageStatus === "unavailable");
   const [draft, setDraft] = useState<BusinessPlan>(empty);
   const [editing, setEditing] = useState(false);
+  const [draftRevision, setDraftRevision] = useState(0);
   const [notice, setNotice] = useState(initial.notice);
   const metrics = useMemo(() => calculateBusinessMetrics(draft), [draft]);
   function set<K extends keyof BusinessPlan>(field: K, value: BusinessPlan[K]) {
@@ -92,7 +93,7 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
     const item = { ...draft, ...(draft.providerReadiness ? { providerReadiness: normalizeProviderPlan(draft.providerReadiness) } : {}), id: draft.id || `BIZ-${Date.now()}`, updatedAt: new Date().toISOString() };
     const stored = persist([item, ...plans.filter(plan => plan.id !== item.id)]);
     if (stored) {
-      setDraft(empty); setEditing(false);
+      setDraft(empty); setEditing(false); setDraftRevision(value => value + 1);
       setNotice("حُفظت الخطة محلياً على هذا الجهاز فقط. لم تُرسل إلى خادم أو جهة تمويل.");
     } else {
       setNotice("تعذر الحفظ في تخزين المتصفح؛ أبقينا بياناتك في النموذج ولم نفرغه. استخدم تصدير المسودة الحالية قبل مغادرة الصفحة.");
@@ -105,11 +106,11 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
   function confirmDiscard() {
     return !hasUnsavedChanges() || window.confirm("لديك بيانات في النموذج لم تُحفظ. هل تريد التخلص منها؟ يمكنك إلغاء العملية والعودة إلى المسودة.");
   }
-  function edit(plan: BusinessPlan) { if (!confirmDiscard()) return; setDraft(plan); setEditing(true); setNotice("تعديل الخطة المختارة."); }
+  function edit(plan: BusinessPlan) { if (!confirmDiscard()) return; setDraft(plan); setEditing(true); setDraftRevision(value => value + 1); setNotice("تعديل الخطة المختارة."); }
   function discardDraft(action: "new" | "cancel") {
     if (!confirmDiscard()) return;
     setDraft(empty);
-    setEditing(false);
+    setEditing(false); setDraftRevision(value => value + 1);
     setNotice(action === "new" ? "بدأت خطة جديدة." : "أُلغي التعديل وعاد النموذج إلى حالته الفارغة.");
   }
   function remove(id: string) {
@@ -159,16 +160,16 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
       .biz-shell button:focus-visible,.biz-shell input:focus-visible,.biz-shell textarea:focus-visible,.biz-shell select:focus-visible{outline:3px solid #c58d2e;outline-offset:2px}
       .biz-shell button.primary{background:#0d5552;color:#fff;border-color:#0d5552}
       .biz-wrap{max-width:1120px;margin:auto;padding:28px 5vw}.biz-wrap h1{font-size:clamp(27px,4vw,42px);margin:8px 0}
-      .biz-muted{color:#687e73;font-size:12px;line-height:1.9}.biz-kicker{font-size:10px;color:#9b7636;font-weight:900;letter-spacing:.1em}
+      .biz-muted{color:#456257;font-size:12px;line-height:1.9}.biz-kicker{font-size:10px;color:#765719;font-weight:900;letter-spacing:.1em}
       .biz-note{padding:13px 16px;background:#f7efdc;border-right:3px solid #c79c47;color:#6d592b;font-size:12px;line-height:1.9;margin:18px 0}
       .biz-panel{background:#fff;border:1px solid #dce5de;border-radius:12px;padding:18px;margin:14px 0}.biz-panel h2{font-size:18px;margin:0 0 12px}
-      .biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.biz-field{display:grid;gap:6px;color:#587166;font-size:11px;font-weight:800}.biz-field.full{grid-column:1/-1}
+      .biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.biz-field{display:grid;gap:6px;color:#3f5d50;font-size:11px;font-weight:800}.biz-field.full{grid-column:1/-1}
       .biz-field input,.biz-field textarea,.biz-field select,.biz-row input,.biz-row select{width:100%;box-sizing:border-box;border:1px solid #cbd9d0;border-radius:8px;padding:10px 11px;background:#fff;color:#173f38;font:inherit;font-size:12px}
       .biz-field textarea{min-height:72px;resize:vertical}.biz-row{display:grid;grid-template-columns:minmax(130px,1.4fr) repeat(2,minmax(90px,1fr));gap:8px;align-items:center;margin:8px 0}
-      .biz-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.biz-kpi{border:1px solid #dce5de;border-radius:9px;padding:12px;background:#f9fbf8}.biz-kpi small{display:block;color:#63796f;font-size:10px}.biz-kpi b{display:block;font-size:18px;margin-top:5px}
+      .biz-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.biz-kpi{border:1px solid #dce5de;border-radius:9px;padding:12px;background:#f9fbf8}.biz-kpi small{display:block;color:#466257;font-size:10px}.biz-kpi b{display:block;font-size:18px;margin-top:5px}
       .biz-item{border:1px solid #e0e8e2;border-radius:9px;padding:12px;margin:10px 0}.biz-item-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
       .biz-item-grid .biz-field.full{grid-column:1/-1}.biz-section-actions{margin:10px 0}.biz-saved{border:1px solid #dce5de;border-radius:10px;padding:14px;background:#fff;margin:10px 0}
-      .biz-status{font-size:10px;color:#687e73}.biz-notice{padding:12px;border-radius:8px;background:#edf3ee;color:#365e4c;font-size:12px;line-height:1.8;margin-top:14px}
+      .biz-status{font-size:10px;color:#456257}.biz-notice{padding:12px;border-radius:8px;background:#edf3ee;color:#365e4c;font-size:12px;line-height:1.8;margin-top:14px}
       @media(max-width:760px){.biz-grid,.biz-item-grid{grid-template-columns:1fr}.biz-field.full,.biz-item-grid .biz-field.full{grid-column:auto}.biz-kpis{grid-template-columns:1fr 1fr}.biz-row{grid-template-columns:1fr 1fr}.biz-row input:first-child{grid-column:1/-1}}
       @media(prefers-reduced-motion:reduce){.biz-shell *{scroll-behavior:auto!important;transition:none!important}}
     `}</style>
@@ -202,7 +203,7 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
           <label className="biz-field full"><span>الأهداف الاستراتيجية ومؤشرات قياسها</span><textarea value={draft.strategicGoals} onChange={e => set("strategicGoals", e.target.value)} /></label>
         </div>
       </section>
-      <ProviderReadinessPanel key={draft.id || "new"} value={draft.providerReadiness} onChange={value => set("providerReadiness", value)} />
+      <ProviderReadinessPanel key={`${draft.id || "new"}:${draftRevision}`} value={draft.providerReadiness} onChange={value => set("providerReadiness", value)} />
       <section className="biz-panel">
         <h2>الحوكمة والقرارات</h2>
         <div className="biz-grid">
