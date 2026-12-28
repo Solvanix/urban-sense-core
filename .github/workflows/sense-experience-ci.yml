@@ -1,0 +1,120 @@
+name: SENSE Experience CI
+
+on:
+  pull_request:
+    paths:
+      - "apps/sense-experience/**"
+      - ".github/workflows/sense-experience-ci.yml"
+  push:
+    branches:
+      - main
+      - "feat/sense-destination-ops-dashboard"
+    paths:
+      - "apps/sense-experience/**"
+      - ".github/workflows/sense-experience-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sense-experience-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Check, test, and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/sense-experience
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.4.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: apps/sense-experience/pnpm-lock.yaml
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type-check
+        run: pnpm check
+
+      - name: Run unit tests
+        run: pnpm test
+
+      - name: Build production bundle
+        run: pnpm build
+      - name: Install pinned browser test tooling
+        if: github.event_name == 'pull_request'
+        run: npm install --prefix "$RUNNER_TEMP/sense-provider-browser" --no-save --package-lock=false playwright@1.58.2
+      - name: Install Chromium
+        if: github.event_name == 'pull_request'
+        run: '"$RUNNER_TEMP/sense-provider-browser/node_modules/.bin/playwright" install --with-deps chromium'
+      - name: Verify provider mobile, desktop and local draft protection
+        if: github.event_name == 'pull_request'
+        env:
+          NODE_PATH: ${{ runner.temp }}/sense-provider-browser/node_modules
+          SENSE_QA_OUTPUT: ${{ runner.temp }}/sense-provider-qa
+        run: |
+          pnpm exec vite preview --host 127.0.0.1 --port 4173 --strictPort > "$RUNNER_TEMP/sense-provider-preview.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/business-management >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/business-management >/dev/null
+          node --test tests/providerReadiness.browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && always()
+        with:
+          name: sense-provider-qa
+          path: ${{ runner.temp }}/sense-provider-qa/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Package isolated provider workspaces for private preview
+        if: github.event_name == 'pull_request'
+        run: |
+          pnpm exec vite build --config vite.provider-preview.config.ts
+          mv dist-provider-preview/provider-preview.html dist-provider-preview/index.html
+      - name: Verify the isolated workspace design and local file feedback
+        if: github.event_name == 'pull_request'
+        env:
+          NODE_PATH: ${{ runner.temp }}/sense-provider-browser/node_modules
+          SENSE_QA_OUTPUT: ${{ runner.temp }}/sense-provider-qa
+        run: |
+          pnpm exec vite preview --config vite.provider-preview.config.ts --host 127.0.0.1 --port 4174 --strictPort > "$RUNNER_TEMP/sense-workspace-preview.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4174/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4174/ >/dev/null
+          node --test tests/workspacePreview.browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && always()
+        with:
+          name: sense-workspace-design-qa
+          path: ${{ runner.temp }}/sense-provider-qa/
+          retention-days: 14
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: sense-provider-interactive-preview
+          path: apps/sense-experience/dist-provider-preview/
+          retention-days: 14
+          if-no-files-found: error
