@@ -1,34 +1,206 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SENSE Routes — اكتشف العيزرية عبر مسارات صغيرة، قصص المكان، وخطة يوم قابلة للطباعة.">
-  <title>SENSE Routes | العيزرية كما يرويها المكان</title>
-  <link rel="stylesheet" href="./styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SENSE Routes — ست أفكار لتجارب في العيزرية، تقرؤها بالعربية أو الإنجليزية وتجمع منها خطة ليومك.">
+<title>SENSE Routes | العيزرية على مهل</title>
+<style>
+/* Same palette as field-guide.html. The arch drawing is original SVG and shows no real site. */
+:root{color-scheme:light;--ink:#172a25;--muted:#52635b;--paper:#f7f4ec;--panel:#fffdf8;--olive:#355949;--line:#deddd1;--amber:#f9eedc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.75}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--olive);text-underline-offset:4px;touch-action:manipulation}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #986020;outline-offset:4px}
+.wrap{width:min(1080px,calc(100% - 36px));margin-inline:auto}
+.skip{position:absolute;inset-inline-start:14px;top:-100px;padding:10px;background:white;z-index:2}
+.skip:focus{top:8px}
+
+.topbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px 24px;min-height:76px}
+.nav{display:flex;justify-content:center;gap:6px 18px;flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.92rem;font-weight:700;text-decoration:none}
+.nav a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+.finder{margin-block:0 22px;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:0 8px 28px #172a250a}
+.finder h2{font-size:1.3rem;margin-block-end:6px}
+.finder-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin-block-start:18px}
+.finder label{display:grid;gap:6px;font-size:.9rem;font-weight:700;min-width:0}
+.finder select{width:100%;min-height:50px;border:1px solid #aeb9af;border-radius:10px;background:white;color:var(--ink);padding:8px 12px;font:inherit}
+.finder .button{white-space:nowrap}
+@media(max-width:820px){.topbar{grid-template-columns:1fr auto;padding-block:9px;gap:4px 12px}.nav{grid-column:1/-1;grid-row:2;justify-content:start;gap:0 16px}.wordmark{grid-column:1;grid-row:1}#lang{grid-column:2;grid-row:1}.finder-grid{grid-template-columns:1fr 1fr}.finder-grid .button{grid-column:1/-1}}
+@media(max-width:420px){.finder-grid{grid-template-columns:1fr}.nav{column-gap:12px}.nav a{font-size:.84rem}}
+@media print{.nav,.finder{display:none!important}}
+.wordmark{direction:ltr;font-weight:800;letter-spacing:2px;color:var(--ink)}
+.wordmark span{color:#7d5320;font-weight:600}
+#lang{min-height:44px;padding:7px 18px;border:1px solid #aeb9af;border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,6vw,84px);align-items:center;padding-block:28px 56px}
+.place{color:#7d5320;font-weight:700}
+h1{font-size:clamp(2.5rem,6.4vw,4.9rem);line-height:1.2;margin-block:10px 18px;text-wrap:balance}
+[lang=en] h1{line-height:1.06;letter-spacing:-.03em}
+.lead{max-width:33em;font-size:1.1rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:28px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:1px solid var(--olive);border-radius:12px;font-weight:700;text-decoration:none}
+.button.primary{background:var(--olive);color:white}
+.art{display:block;width:100%;max-width:400px;margin-inline:auto;border-radius:200px 200px 20px 20px}
+[dir=rtl] .art{transform:scaleX(-1)}
+
+.sample{padding:16px 20px;border-radius:14px;background:var(--amber);color:#533c1c}
+.sample strong{display:block}
+
+section.block{padding-block:60px 0}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.35;text-wrap:balance}
+.sub{max-width:38em;margin-block-start:6px;color:var(--muted)}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-block-start:26px}
+.stage{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;padding:26px 22px 20px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow-wrap:anywhere}
+.stage h3{font-size:1.45rem;line-height:1.3}
+.stage>p{color:var(--muted)}
+.stage ul{flex:1;border-block-start:1px solid var(--line)}
+.stage li{padding-block:9px;border-block-end:1px solid var(--line);font-weight:700}
+.stage li span{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+/* One real link per card; its hit area covers the card. */
+.stage a{align-self:start;min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.stage a::after{content:"";position:absolute;inset:0;border-radius:18px}
+.stage a:focus-visible{outline:none}
+.stage a:focus-visible::after{outline:3px solid #986020;outline-offset:4px}
+
+.keep{display:grid;grid-template-columns:1fr 1fr;gap:18px 56px;margin-block-start:60px;padding-block:34px;border-block:1px solid var(--line)}
+.keep h2{font-size:1.4rem}
+.keep p{color:var(--muted);margin-block:6px 8px}
+.keep a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.privacy{margin-block-start:26px;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding-block:30px 44px;color:var(--muted);font-size:.9rem}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:820px){
+.hero{grid-template-columns:1fr;gap:30px;padding-block:12px 34px}
+.art{max-width:270px}
+.stages,.keep{grid-template-columns:1fr}
+section.block{padding-block-start:46px}
+.keep{margin-block-start:46px;row-gap:30px}
+}
+@media(max-width:420px){.actions .button{flex:1 1 100%}}
+
+/* Motion is decoration only: text is never hidden while it runs. */
+@media(prefers-reduced-motion:no-preference){
+.stage,.button{transition:transform 180ms ease-out,border-color 180ms ease-out,background-color 180ms ease-out}
+.stage:hover{transform:translateY(-3px);border-color:#9caa8a}
+.button:active{transform:scale(.98)}
+.art .sun{animation:rise 1400ms cubic-bezier(.2,.65,.3,1) both}
+.art .near{animation:settle 900ms cubic-bezier(.2,.65,.3,1) both}
+@keyframes rise{from{transform:translateY(46px)}}
+@keyframes settle{from{transform:translateY(14px)}}
+}
+.button.primary:hover{background:#28463a}
+@media print{#lang,.skip,.actions,.art{display:none!important}.hero{display:block}.stage{break-inside:avoid}}
+</style>
 </head>
 <body>
-  <header class="nav shell"><a href="../" class="brand"><span class="brand-mark">S</span><span>SENSE <small>ROUTES</small></span></a><nav><a href="#routes">المسارات</a><a href="#quest">المغامرة</a><a href="#bookings">الحجوزات</a><a href="#plan">خطتي</a><a class="nav-cta" href="#quest">ابدأ المغامرة</a></nav></header>
-  <main>
-    <section class="hero shell"><div class="hero-image"></div><div class="hero-copy"><p class="kicker">رحلات صغيرة · ذاكرة كبيرة</p><h1>لا تمرّ بالعيزرية.<br><em>دع المكان يروي لك.</em></h1><p class="lead">دليل بصري وتجريبي لمسارات محلية، يضع القصة قبل القائمة، ويخبرك بصدق ما هو معروف وما يحتاج تحققًا قبل الزيارة.</p><div class="hero-actions"><a class="button primary" href="#routes">اكتشف المسارات <span>←</span></a><button class="button ghost" data-scroll="#story">شاهد الفكرة <span>↓</span></button></div><div class="hero-note"><span class="pulse"></span><span><strong>نسخة GitHub Pages مستقلة</strong><br>تجربة عامة بلا حساب أو حجز وهمي</span></div></div><div class="hero-stamp">مكان<br><b>×</b><br>مسار<br><b>×</b><br>أثر</div></section>
-    <section class="manifesto shell" id="story"><div><p class="kicker">لماذا SENSE Routes؟</p><h2>السائح لا يحتاج قائمة أخرى.<br><strong>يحتاج سببًا للتوقف.</strong></h2></div><p class="manifesto-text">نحن نبني تجربة تجعل الزائر يرى طبقات المكان: عتبة، حجر، حكاية، وصوت إنساني. لا نحول البلدة إلى صورة جاهزة؛ نفتح مسارًا يحترم المصدر ويترك مجالًا لما لم يُتحقق منه بعد.</p></section>
-    <section class="passport shell" id="passport"><div class="section-heading"><div><p class="kicker">جواز الرحلة · العيزرية</p><h2>لا قائمة أماكن.<br><strong>سؤال يقودك.</strong></h2></div><div class="passport-intro"><p>مستوحى من فكرة الرحلة التي تبدأ من الزيتونة وتنتهي عند المغارة: أربع محطات، وكل محطة لها قصة وحدّ تحقق قبل أن تصبح وعدًا للزائر.</p><a href="https://sense133.wordpress.com/2026/09/15/%d8%ac%d9%88%d8%a7%d8%b2-%d8%a7%d9%84%d8%b1%d8%ad%d9%84%d8%a9-%d9%85%d9%86-%d8%a7%d9%84%d8%b2%d9%8a%d8%aa%d9%88%d9%86%d8%a9-%d8%a5%d9%84%d9%89-%d8%a7%d9%84%d9%85%d8%ba%d8%a7%d8%b1%d8%a9/" target="_blank">اقرأ القصة الأصلية على WordPress ↗</a></div></div><div class="passport-grid"><button class="passport-stop active" data-passport="0"><span>01</span><strong>الزيتونة</strong><small>حكاية الموسم والأرض</small></button><button class="passport-stop" data-passport="1"><span>02</span><strong>الطريق</strong><small>أسماء المواضع ونقاط التوقف</small></button><button class="passport-stop" data-passport="2"><span>03</span><strong>المغارة</strong><small>سلامة وحق وصول قبل الإثارة</small></button><button class="passport-stop" data-passport="3"><span>04</span><strong>الاقتصاد المحلي</strong><small>منفعة تصل إلى شخص حقيقي</small></button></div><article class="passport-detail" id="passport-detail"><span class="passport-detail-index">المحطة 01</span><h3>شجرة تعرّف بالمكان</h3><p>لا يبدأ الزائر بشاشة مزدحمة. يبدأ بحكاية الموسم، وطريقة العناية، وما تعنيه الأرض للعائلة.</p><div class="passport-check"><b>ما الذي نتحقق منه؟</b><span>مضيف موافق · قصة قابلة للنشر · حق تصوير واضح</span></div></article><p class="passport-boundary">المغارة هنا ليست نقطة بيع: لا موعد ولا سعر ولا فتح عام قبل فحص السلامة والملكية وحق الوصول والبيئة الداخلية.</p></section>
-    <section class="quest shell" id="quest"><div class="section-heading"><div><p class="kicker">SENSE Quest · تجربة قابلة للاختبار</p><h2>اجمع أثرًا.<br><strong>واترك أثرًا أفضل.</strong></h2></div><p class="section-side">مغامرة بطاقات لا تكافئ جمع النقاط وحده. كل بطاقة تثبت فعلًا مفيدًا: سؤالًا لمضيف، شراءً من نقطة محلية، توثيقًا بإذن، أو إحالة منفعة إلى فريق.</p></div><div class="quest-layout"><div class="quest-card"><div class="quest-card-top"><span class="quest-status">نسخة تجريبية · بلا دفع</span><span class="quest-code">QUEST / EIZ-01</span></div><h3 id="quest-title">مغامرة العيزرية: من السؤال إلى المنفعة</h3><p id="quest-description">ابدأ بفريق من شخصين إلى خمسة. اجمع أربع بطاقات من نقاط معتمدة لاحقًا، ثم اطلب مراجعة بطاقة المغامرة. لا تجمع بيانات أطفال أو صورًا بلا موافقة.</p><div class="quest-steps" id="quest-steps"></div><div class="quest-reward"><b>ماذا يمكن أن يحدث بعد الاكتمال؟</b><p id="quest-reward-copy">منفعة مؤكدة من شريك: خصم، خدمة، جولة، منتج، دعم لفريق محلي، أو تكريم معنوي. لا يوجد وعد مالي قبل إعلان الجهة والميزانية والقواعد.</p></div></div><aside class="quest-rules"><h3>قواعد عادلة</h3><div id="quest-rules-list"></div><button class="button primary" id="quest-start" type="button">ابدأ بطاقة شخصية</button><p class="quest-note" id="quest-note">سجل محلي في جهازك فقط؛ لا يرسل اسمًا أو رقمًا إلى خادم.</p></aside></div><div class="quest-tracker" id="quest-tracker" hidden><div><strong>بطاقتك الحالية</strong><span id="quest-progress">0 من 4</span></div><div class="quest-progress-bar"><span id="quest-progress-fill"></span></div><div class="quest-checks" id="quest-checks"></div><button class="filter-reset" id="quest-reset" type="button">إعادة البدء</button></div></section>
-    <section class="routes shell" id="routes"><div class="section-heading"><div><p class="kicker">اختَر مزاج يومك</p><h2>ستة مسارات<br>تبدأ من التفاصيل.</h2></div><p class="section-side">من مشي هادئ إلى ورشة حية: اقرأ البطاقة، ثم أضف التجربة إلى خطة يومك أو إلى طلب حجز محلي.</p></div><div class="route-filters" aria-label="تصفية المسارات"><div><label for="duration-filter">المدة</label><select id="duration-filter"><option value="all">كل المدد</option><option value="short">أقل من ساعة</option><option value="medium">من ساعة إلى ساعتين</option><option value="long">أكثر من ساعتين</option></select></div><div><label for="difficulty-filter">السهولة</label><select id="difficulty-filter"><option value="all">كل المستويات</option><option value="سهل">سهل</option><option value="متوسط">متوسط</option></select></div><div><label for="type-filter">نوع التجربة</label><select id="type-filter"><option value="all">كل الأنواع</option><option value="مشي">مشي</option><option value="قصة">قصة</option><option value="ورشة">ورشة</option><option value="طعام">طعام</option><option value="طبيعة">طبيعة</option><option value="عائلة">عائلة</option></select></div><button class="filter-reset" id="filter-reset" type="button">إعادة الضبط</button><p class="filter-result" id="filter-result" aria-live="polite"></p></div><div class="route-grid">
-      <article class="route-card featured"><div class="route-photo photo-old"></div><div class="route-body"><span class="route-tag">01 · المسار الأكثر هدوءًا</span><h3>حين تتكلم الحجارة</h3><p>مشي بصري بين العتبات والتفاصيل التي لا تظهر من نافذة السيارة.</p><div class="route-meta"><span>◷ 90 دقيقة</span><span>◎ البلدة القديمة</span></div><button class="add-route" data-add="حين تتكلم الحجارة">أضف إلى خطتي +</button></div></article>
-      <article class="route-card"><div class="route-photo photo-story"></div><div class="route-body"><span class="route-tag">02 · قصة ومكان</span><h3>مفتاح البيت القديم</h3><p>قصة عن الذاكرة والحق في أن يقرر أصحاب المكان ما يُحفظ.</p><div class="route-meta"><span>◷ 45 دقيقة</span><span>◎ تجربة سردية</span></div><button class="add-route" data-add="مفتاح البيت القديم">أضف إلى خطتي +</button></div></article>
-      <article class="route-card"><div class="route-photo photo-map"></div><div class="route-body"><span class="route-tag">03 · تعلم ومشاركة</span><h3>ارسم خريطتك الإنسانية</h3><p>ورشة صغيرة تحول معرفة السكان إلى أسئلة تحترم المصدر.</p><div class="route-meta"><span>◷ 60 دقيقة</span><span>◎ للطلبة والباحثين</span></div><button class="add-route" data-add="ارسم خريطتك الإنسانية">أضف إلى خطتي +</button></div></article>
-      <article class="route-card route-text"><div class="route-icon">◌</div><div class="route-body"><span class="route-tag">04 · طعام وذاكرة</span><h3>مائدة من الحكايات</h3><p>جلسة تذوق محلية مقترحة، يتبع كل طبق فيها سؤالًا عن البيت والموسم والذاكرة.</p><div class="route-meta"><span>◷ ساعتان</span><span>◎ ضيافة منزلية</span></div><button class="add-route" data-add="مائدة من الحكايات">أضف إلى خطتي +</button></div></article>
-      <article class="route-card route-text"><div class="route-icon">⌁</div><div class="route-body"><span class="route-tag">05 · شروق وإطلالة</span><h3>قبل أن تستيقظ المدينة</h3><p>مسار فجر بطيء للضوء والهواء، مع نقطة تجمع تحتاج اعتمادًا ميدانيًا قبل الإعلان.</p><div class="route-meta"><span>◷ 75 دقيقة</span><span>◎ صباح مبكر</span></div><button class="add-route" data-add="قبل أن تستيقظ المدينة">أضف إلى خطتي +</button></div></article>
-      <article class="route-card route-text"><div class="route-icon">✦</div><div class="route-body"><span class="route-tag">06 · للعائلات</span><h3>دفتر الطفل الرحّال</h3><p>مهمة عائلية من خمس ملاحظات ترسم علاقة الطفل بالمكان دون جمع بيانات شخصية.</p><div class="route-meta"><span>◷ 50 دقيقة</span><span>◎ عائلة وطفل</span></div><button class="add-route" data-add="دفتر الطفل الرحّال">أضف إلى خطتي +</button></div></article>
-    </div></section>
-    <section class="bookings shell" id="bookings"><div class="section-heading"><div><p class="kicker">حجز محلي، بوضوح</p><h2>احجز التجربة<br>قبل أن تصل.</h2></div><p class="section-side">هذه ليست بوابة دفع. اختر تجربة، تاريخًا وعددًا، وسنكوّن لك طلب حجز جاهزًا للمراجعة المحلية.</p></div><div class="booking-layout"><div class="booking-cards"><article class="booking-card"><span class="booking-status">طلب حجز · قيد التحقق</span><h3>مضيف/ة مسار البلدة القديمة</h3><p>مرافقة محلية لمسار «حين تتكلم الحجارة» مع مساحة للأسئلة.</p><dl><div><dt>المدة</dt><dd>90 دقيقة</dd></div><div><dt>السعة</dt><dd>2–8 أشخاص</dd></div><div><dt>اللغة</dt><dd>العربية</dd></div><div><dt>السعر</dt><dd>يؤكد لاحقًا</dd></div></dl><button class="booking-select" data-booking="مضيف/ة مسار البلدة القديمة">أضف إلى طلب الحجز</button></article><article class="booking-card"><span class="booking-status">طلب حجز · قيد التحقق</span><h3>جلسة مائدة من الحكايات</h3><p>تجربة ضيافة مقترحة داخل نطاق محلي، مرتبطة بمضيف يعتمد لاحقًا.</p><dl><div><dt>المدة</dt><dd>ساعتان</dd></div><div><dt>السعة</dt><dd>4–10 أشخاص</dd></div><div><dt>اللغة</dt><dd>العربية</dd></div><div><dt>السعر</dt><dd>يؤكد لاحقًا</dd></div></dl><button class="booking-select" data-booking="جلسة مائدة من الحكايات">أضف إلى طلب الحجز</button></article></div><form class="booking-form" id="booking-form"><p class="form-kicker">مسودة طلبك</p><h3>ما الذي يناسبك؟</h3><label>التجربة المختارة<select id="booking-choice" required><option value="">اختر من البطاقات</option><option>مضيف/ة مسار البلدة القديمة</option><option>جلسة مائدة من الحكايات</option></select></label><div class="form-row"><label>التاريخ<input id="booking-date" type="date" required></label><label>عدد الأشخاص<input id="booking-people" type="number" min="1" max="10" value="2" required></label></div><label>طريقة التواصل اللاحقة<input id="booking-contact" type="text" placeholder="بريد أو هاتف — لا يُرسل الآن" required></label><button class="button primary" type="submit">أنشئ مسودة الطلب ↗</button><p class="form-note">لن تُرسل البيانات إلى خادم. سيظهر نص الطلب هنا لتنسخه وتتواصل مع شريك معتمد بعد فتح المسار.</p><output id="booking-result" class="booking-result"></output></form></div></section>
-    <section class="feature-band shell"><div class="feature-image"></div><div class="feature-copy"><p class="kicker">تجربة لا تشبه الدليل التقليدي</p><h2>كل بطاقة تسأل:<br><em>من قال هذا؟</em></h2><p>قبل أن نسمي المكان مهيأً، أو نعلن وقتًا، أو نضع سعرًا، نحتاج مصدرًا ومالكًا وتاريخ تحديث. لذلك ستجد في كل مسار مساحة واضحة لما نعرفه وما يجب أن تسأل عنه محليًا.</p><div class="checks"><span>✓ مصدر ظاهر</span><span>✓ وصول بلا افتراض</span><span>✓ قصة قبل البيع</span></div></div></section>
-    <section class="plan shell" id="plan"><div class="plan-header"><div><p class="kicker">لوحة رحلتك</p><h2>ابنِ يومًا يستحق التذكر.</h2></div><button class="button primary" id="print-plan">اطبع خطتي ↗</button></div><div class="plan-box"><div id="plan-empty" class="empty"><span>✦</span><h3>لم تختر مسارًا بعد</h3><p>أضف مسارًا من البطاقات أعلاه، وسنرتب يومك هنا.</p><a href="#routes">العودة إلى المسارات ↓</a></div><ol id="plan-list"></ol></div></section>
-    <section class="boundary shell"><div class="boundary-icon">!</div><div><strong>نحن في النسخة الأولى.</strong><p>هذه مسارات تحريرية وتجريبية، وليست حجوزات أو قياسات ميدانية. لا توجد أسعار أو أوقات فتح حية بعد. نبحث عن شركاء محليين ومصادر موثقة لتحويلها إلى زيارات حقيقية.</p></div><a href="https://github.com/Solvanix/urban-sense-core" target="_blank">تابع البناء على GitHub ↗</a></section>
-    <aside class="route-drawer" id="route-drawer" aria-label="تفاصيل المسار"><div class="route-drawer-panel"><button class="route-drawer-close" type="button" data-route-close aria-label="إغلاق التفاصيل">×</button><span class="route-drawer-kicker">تجربة · —</span><h3>تفاصيل المسار</h3><p class="route-drawer-description"></p><div class="route-drawer-facts"></div><div class="route-drawer-source"></div><div class="route-drawer-evidence"></div><a class="route-drawer-story" data-route-story href="#" target="_blank" rel="noreferrer">اقرأ القصة المرتبطة ↗</a></div></aside>
-  </main>
-  <footer class="shell"><a href="../">SENSE</a><span>المكان · المسار · الأثر</span><a href="#routes">إلى الأعلى ↑</a></footer>
-  <script src="./app.js"></script>
-<script src="../shared/sense-navigation.js"></script></body>
+<a class="skip" href="#main" data-t="skip">انتقل للمحتوى</a>
+<header class="wrap topbar"><span class="wordmark">SENSE <span>ROUTES</span></span><nav class="nav" aria-label="SENSE Routes"><a href="./field-guide.html#experiences" data-t="navExplore">التجارب</a><a href="./field-guide.html#builder" data-t="navBuilder">صمّم رحلتك</a><a href="./field-guide.html#itinerary" data-t="navPlan">خطتي</a><a href="./experience-passport.html" data-t="navPassport">الجواز</a></nav><button id="lang" type="button" lang="en" hidden>English</button></header>
+<main id="main" class="wrap" tabindex="-1">
+<section class="hero">
+<div>
+<p class="place" data-t="place">العيزرية، فلسطين</p>
+<h1 data-t="title">العيزرية على مهل</h1>
+<p class="lead" data-t="lead">بين الحكاية والحجر والمائدة، اكتشف ما يستحق أن تعرفه عن العيزرية. اختر ما يثير فضولك واجمعه في خطة خاصة بك.</p>
+<div class="actions"><a class="button primary" href="./field-guide.html" data-t="open">استكشف التجارب</a><a class="button" href="./experience-passport.html" data-t="passport">جواز التجربة</a></div>
+</div>
+<svg class="art" viewBox="0 0 400 480" aria-hidden="true" focusable="false">
+<rect width="400" height="480" fill="#f0dfbf"/>
+<circle class="sun" cx="262" cy="150" r="54" fill="#d99a4e"/>
+<path d="M0 262C70 214 130 232 196 250S330 208 400 236V480H0Z" fill="#b9bf9f"/>
+<path d="M0 306C90 270 170 300 250 288S360 270 400 280V480H0Z" fill="#7f9678"/>
+<path fill="#c9ab7c" fill-rule="evenodd" d="M214 262H400V480H214ZM238 420V330a24 24 0 0 1 48 0V420ZM312 420V326a30 30 0 0 1 60 0V420Z"/>
+<path d="M214 262H400V274H214Z" fill="#b08f5d"/>
+<g class="near">
+<path fill="#355949" fill-rule="evenodd" d="M0 196H226V494H0ZM46 494V322a67 67 0 0 1 134 0V494Z"/>
+<path d="M0 196H226V212H0Z" fill="#28463a"/>
+<path d="M113 238v17M72 250l8 15M154 250l-8 15M42 282l14 9M184 282l-14 9" stroke="#6f8b78" stroke-width="3" stroke-linecap="round"/>
+</g>
+<path d="M0 438C80 416 170 430 240 420S350 410 400 416V480H0Z" fill="#efe3cb"/>
+<path d="M112 480C116 452 190 456 222 440S250 420 262 414" fill="none" stroke="#a77336" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+</svg>
+</section>
+
+<section class="finder" id="finder" aria-labelledby="finderTitle" hidden>
+<h2 id="finderTitle" data-t="finderTitle">ماذا تحب أن تكتشف؟</h2>
+<p class="sub" data-t="finderText">اختر نوع التجربة والوقت المتاح لتجد الأفكار التي تناسب يومك.</p>
+<div class="finder-grid">
+<label for="findCategory"><span data-t="findCategory">نوع التجربة</span><select id="findCategory"><option value="all" data-t="allTypes">كل الأنواع</option><option value="Walk" data-t="t1">مشي</option><option value="Story" data-t="t2">قصة</option><option value="Workshop" data-t="t3">ورشة</option><option value="Food" data-t="t4">طعام</option><option value="Nature" data-t="t5">طبيعة</option><option value="Family" data-t="t6">عائلة</option></select></label>
+<label for="findDuration"><span data-t="findDuration">مدة النشاط التقديرية</span><select id="findDuration"><option value="all" data-t="anyDuration">أي مدة</option><option value="short" data-t="shortDuration">أقل من ساعة</option><option value="medium" data-t="mediumDuration">من ساعة إلى ساعتين</option></select></label>
+<a class="button primary" id="findExperiences" href="./field-guide.html#experiences" data-t="findGo">اعرض التجارب</a>
+</div></section>
+<aside class="sample" aria-labelledby="sampleTitle"><strong id="sampleTitle" data-t="sampleTitle">قبل أن تنطلق</strong><p data-t="sample">هذا دليل للاكتشاف والتخطيط، وليس خدمة حجز. لم تُؤكّد إمكانية الوصول أو توافر المضيفين ميدانيًا؛ تحقّق من التفاصيل محليًا قبل الزيارة.</p></aside>
+
+<section class="block" aria-labelledby="stagesTitle">
+<h2 id="stagesTitle" data-t="stagesTitle">من أين تحب أن تبدأ؟</h2>
+<p class="sub" data-t="stagesText">خذ حكاية من تجربة ونشاطًا من أخرى، ورتّبهما في خطة واحدة.</p>
+<ol class="stages">
+<li class="stage" data-stage="Discover"><h3 data-t="discover">اكتشف</h3><p data-t="discoverText">ابدأ بحكاية من المكان.</p>
+<ul><li data-concept="EIZ-ROUTE-002"><b data-t="c2">مفتاح البيت القديم</b><span data-t="t2">قصة</span></li></ul>
+<a href="./field-guide.html#stage-Discover" data-t="discoverGo">اقرأ الحكاية</a></li>
+<li class="stage" data-stage="Explore"><h3 data-t="explore">استكشف</h3><p data-t="exploreText">انتبه إلى الحجر والضوء والهدوء.</p>
+<ul><li data-concept="EIZ-ROUTE-001"><b data-t="c1">حين تتكلم الحجارة</b><span data-t="t1">مشي</span></li><li data-concept="EIZ-ROUTE-005"><b data-t="c5">قبل أن تستيقظ المدينة</b><span data-t="t5">طبيعة</span></li></ul>
+<a href="./field-guide.html#stage-Explore" data-t="exploreGo">تأمّل التفاصيل</a></li>
+<li class="stage" data-stage="Experience"><h3 data-t="experience">عِش التجربة</h3><p data-t="experienceText">ارسم، وتذوّق، ولاحظ مع العائلة.</p>
+<ul><li data-concept="EIZ-ROUTE-003"><b data-t="c3">ارسم خريطتك الإنسانية</b><span data-t="t3">ورشة</span></li><li data-concept="EIZ-ROUTE-004"><b data-t="c4">مائدة من الحكايات</b><span data-t="t4">طعام</span></li><li data-concept="EIZ-ROUTE-006"><b data-t="c6">دفتر الطفل الرحّال</b><span data-t="t6">عائلة</span></li></ul>
+<a href="./field-guide.html#stage-Experience" data-t="experienceGo">اختر نشاطًا</a></li>
+</ol>
+</section>
+
+<div class="keep">
+<section><h2 data-t="planTitle">خطة يومك</h2><p data-t="planText">رتّب ما اخترته كما تحب، ثم اطبعه أو نزّله.</p><a href="./field-guide.html#itinerary" data-t="planGo">افتح خطتي</a></section>
+<section><h2 data-t="passTitle">جواز التجربة</h2><p data-t="passText">بطاقات قصيرة عن الزيتونة والطريق والاقتصاد المحلي، تحفظها لتقرأها لاحقًا. ليست تذكرة ولا إثبات زيارة.</p><a href="./experience-passport.html" data-t="passGo">تصفّح البطاقات</a></section>
+</div>
+<p class="privacy" data-t="privacy">لا حاجة إلى حساب. تُحفظ خطتك وبطاقاتك على هذا الجهاز فقط، أما إجاباتك عن أسئلة الإتاحة فلا تُحفظ ولا تُرسل.</p>
+</main>
+<footer class="wrap"><span data-t="foot">الرسم توضيحي أصلي ولا يصوّر موقعًا بعينه.</span><a href="./field-guide.html#sources" data-t="sources">مصادر المحتوى</a></footer>
+<script>
+'use strict';
+// Arabic lives in the markup, so the page also reads without JavaScript. This page stores nothing:
+// the language travels to the guide and the passport in the link itself (?lang=).
+const en={
+ skip:'Skip to content',place:'Al-Eizariya, Palestine',title:'Al-Eizariya, unhurried',
+ lead:'Through stories, stone and shared food, discover what makes Al-Eizariya worth getting to know. Follow your curiosity and create your own day plan.',
+ navExplore:'Experiences',navBuilder:'Design your trip',navPlan:'My plan',navPassport:'Passport',
+ open:'Explore experiences',passport:'Experience passport',
+ finderTitle:'What would you like to discover?',finderText:'Choose an experience type and the time available to find ideas for your day.',
+ findCategory:'Experience type',allTypes:'All types',findDuration:'Estimated activity time',anyDuration:'Any duration',shortDuration:'Under an hour',mediumDuration:'One to two hours',findGo:'Show experiences',
+ sampleTitle:'Before you set out',sample:'This is a discovery and planning guide, not a booking service. On-the-ground access and host availability have not been confirmed; check locally before visiting.',
+ stagesTitle:'Where would you like to start?',stagesText:'Take a story from one experience and an activity from another, and arrange them in a single plan.',
+ discover:'Discover',discoverText:'Begin with a story from the place.',discoverGo:'Read the story',
+ explore:'Explore',exploreText:'Notice the stone, the light and the quiet.',exploreGo:'Look closer',
+ experience:'Experience',experienceText:'Draw, taste, and observe as a family.',experienceGo:'Choose an activity',
+ c1:'When stones speak',t1:'Walk',c2:'The key to the old house',t2:'Story',c3:'Draw your human map',t3:'Workshop',
+ c4:'A table of stories',t4:'Food',c5:'Before the city wakes',t5:'Nature',c6:'The young traveller’s notebook',t6:'Family',
+ planTitle:'Your day plan',planText:'Put your choices in the order you like, then print or download them.',planGo:'Open my plan',
+ passTitle:'Experience passport',passText:'Short cards about the olive tree, the road and local livelihoods, to save and read later. Not a ticket or proof of a visit.',passGo:'Browse the cards',
+ privacy:'No account needed. Your plan and cards are saved on this device only. Your answers to the accessibility questions are never saved or sent.',
+ foot:'The drawing is original and does not depict a specific site.',sources:'Content sources'
+};
+const texts=[...document.querySelectorAll('[data-t]')],ar=Object.fromEntries(texts.map(e=>[e.dataset.t,e.textContent]));
+const titles={ar:document.title,en:'SENSE Routes | Al-Eizariya, unhurried'},button=document.getElementById('lang');
+let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'ar';
+const category=document.getElementById('findCategory'),duration=document.getElementById('findDuration');
+function updateFinder(){
+ const params=new URLSearchParams({lang,category:category.value,duration:duration.value});
+ document.getElementById('findExperiences').setAttribute('href','./field-guide.html?'+params.toString()+'#experiences');
+}
+category.addEventListener('change',updateFinder);duration.addEventListener('change',updateFinder);
+function render(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=titles[lang];
+ for(const e of texts)e.textContent=(lang==='ar'?ar:en)[e.dataset.t];
+ for(const a of document.querySelectorAll('a[href^="./"]'))a.setAttribute('href',a.getAttribute('href').replace(/\.html(\?lang=\w+)?/,'.html?lang='+lang));
+ button.textContent=lang==='ar'?'English':'العربية';button.lang=lang==='ar'?'en':'ar';updateFinder();
+}
+button.addEventListener('click',()=>{
+ lang=lang==='ar'?'en':'ar';render();
+ try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}
+});
+button.hidden=false;document.getElementById('finder').hidden=false;render();
+</script>
+</body>
 </html>

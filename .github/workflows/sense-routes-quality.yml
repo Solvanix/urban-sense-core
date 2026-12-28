@@ -1,0 +1,52 @@
+name: SENSE Routes quality
+
+on:
+  pull_request:
+    paths:
+      - 'tourism/**'
+      - '.github/workflows/sense-routes-quality.yml'
+      - '.github/workflows/publish-index-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  field-guide-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run source and product tests
+        run: node --test tourism/index.test.mjs tourism/package-preview.test.mjs tourism/field-guide.test.mjs tourism/experience-passport.test.mjs
+      - name: Install pinned browser test tooling
+        run: npm install --prefix "$RUNNER_TEMP/sense-browser" --no-save --package-lock=false playwright@1.58.2
+      - name: Install Chromium
+        run: |
+          "$RUNNER_TEMP/sense-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify mobile, desktop, offline, export and printing
+        env:
+          NODE_PATH: ${{ runner.temp }}/sense-browser/node_modules
+          SENSE_QA_OUTPUT: ${{ runner.temp }}/sense-routes-qa
+        run: node --test tourism/field-guide.browser.test.mjs tourism/experience-passport.browser.test.mjs
+      - name: Package offline preview
+        run: sh tourism/package-preview.sh "$RUNNER_TEMP/sense-routes-preview"
+      - name: Verify the packaged preview offline, from its entry page
+        env:
+          NODE_PATH: ${{ runner.temp }}/sense-browser/node_modules
+          SENSE_QA_OUTPUT: ${{ runner.temp }}/sense-routes-qa
+          SENSE_PREVIEW_DIR: ${{ runner.temp }}/sense-routes-preview/tourism
+        run: node --test tourism/index.browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sense-routes-offline-preview
+          path: ${{ runner.temp }}/sense-routes-preview/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sense-routes-qa-evidence
+          path: ${{ runner.temp }}/sense-routes-qa/
+          retention-days: 14
