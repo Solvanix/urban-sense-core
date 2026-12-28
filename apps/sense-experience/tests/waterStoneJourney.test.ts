@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createExperienceDraft, projectVisitorExperienceCard } from "../src/onboarding/experienceCard.js";
-import { createWaterStoneDraft, waterStoneModules, waterStonePresets, waterStoneSource, type JourneyMode, type WaterStoneModuleId } from "../src/onboarding/waterStoneJourney.js";
+import { createWaterStoneDraft, previewWaterStoneJourney, waterStoneModules, waterStonePresets, waterStoneSource, type JourneyMode, type WaterStoneModuleId } from "../src/onboarding/waterStoneJourney.js";
 
 describe("water and stone research-led experience draft", () => {
   it.each(Object.keys(waterStonePresets) as JourneyMode[])("builds schema-valid private %s drafts, not bookings", (mode) => {
@@ -17,6 +17,20 @@ describe("water and stone research-led experience draft", () => {
     expect(draft.stages[1]).toContain(waterStoneModules.find((m) => m.id === "water")!.activity);
     expect(draft.stages[1]).toContain(waterStoneModules.find((m) => m.id === "steam")!.activity);
     expect(draft.stages[1]).not.toContain(waterStoneModules.find((m) => m.id === "stone")!.activity);
+  });
+  it("returns only selected outcomes and a clearly provisional session estimate", () => {
+    const preview = previewWaterStoneJourney("experience", ["water", "steam"]);
+    expect(preview.status).toBe("research_draft");
+    expect(preview.activities.map((item) => item.id)).toEqual(["water", "steam"]);
+    expect(preview.suggestedMinutes).toBe(70);
+    const draft = createWaterStoneDraft("experience", ["water", "steam"]);
+    expect(draft.guestGoal).toBe(preview.goal);
+    expect(draft.guestGoal).not.toContain(waterStoneModules.find((m) => m.id === "stone")!.outcome);
+  });
+  it("does not promise an activity that the visitor did not select", () => {
+    const preview = previewWaterStoneJourney("experience", ["story"]);
+    expect(preview.activities.map((item) => item.id)).toEqual(["story"]);
+    expect(preview.goal).not.toContain(waterStoneModules.find((m) => m.id === "steam")!.outcome);
   });
   it("rejects empty, duplicate, excessive and unknown modules", () => {
     expect(() => createWaterStoneDraft("discover", [])).toThrow();
