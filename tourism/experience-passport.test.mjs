@@ -13,3 +13,12 @@ test('only allowed saved IDs survive, duplicates pruned',()=>assert.deepEqual(pl
 test('save toggle is immutable, paused and unknown IDs denied',()=>{const ids=[live[0].id];assert.deepEqual(plain(model.toggle(ids,live[1].id,data)),[...ids,live[1].id]);assert.deepEqual(ids,[live[0].id]);assert.deepEqual(plain(model.toggle(ids,paused.id,data)),ids);assert.deepEqual(plain(model.toggle(ids,live[0].id,data)),[])});
 test('public link includes only a stable nonpersonal identity and excludes query',()=>{assert.equal(model.link('https://example.org/tourism/experience-passport.html?secret=x#other',live[0].id,data),'https://example.org/tourism/experience-passport.html#stop='+live[0].id);for(const x of ['file:///tmp/a.html','http://example.org/a','https://user:pass@example.org/a','javascript:alert(1)'])assert.equal(model.link(x,live[0].id,data),null);assert.equal(model.link('https://example.org/a',paused.id,data),null)});
 test('local only page: no remote dependencies, form, fetch, or innerHTML',()=>{assert.doesNotMatch(html,/<script[^>]*src=|<form\b|\bfetch\s*\(|\.innerHTML\s*=|<iframe\b/);assert.match(html,/aria-live="polite"/);assert.match(html,/window\.print\(\)/);assert.match(html,/textContent/)});
+
+test('saved-card count reflects distinct eligible cards, not paused or invalid visits',()=>{
+ const initial=model.selectionSummary([],data);
+ assert.deepEqual(plain(initial),{count:0,total:live.length,segments:live.map(()=>false)});
+ const selected=model.selectionSummary([live[1].id,live[1].id,paused.id,'unknown'],data);
+ assert.deepEqual(plain(selected),{count:1,total:live.length,segments:live.map(s=>s.id===live[1].id)});
+ assert.equal(model.selectionSummary(live.map(s=>s.id),data).count,live.length);
+ assert.deepEqual(plain(model.selectionSummary(['unknown'],{stops:[]})),{count:0,total:0,segments:[]});
+});
