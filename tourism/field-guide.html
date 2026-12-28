@@ -160,7 +160,7 @@ function renderJourney(){
 }
 $("journeyGoal").addEventListener("change",event=>{journeyState.goal=event.target.value;renderJourney();});
 $("journeyTime").addEventListener("change",event=>{journeyState.available=Number(event.target.value);renderJourney();});
-$("journeyAdd").addEventListener("click",()=>{if(!currentSuggestion||state.selected.includes(currentSuggestion.id))return;const added=currentSuggestion;state.selected=GuideModel.toggle(state.selected,added.id,ids);save();renderCards();renderPlan();showSelectionFeedback(added,true);$("journeySummary").focus({preventScroll:true});});
+$("journeyAdd").addEventListener("click",()=>{if(!currentSuggestion||state.selected.includes(currentSuggestion.id))return;const added=routes.find(route=>route.id===currentSuggestion.id);if(!added)return;state.selected=GuideModel.toggle(state.selected,added.id,ids);save();renderCards();renderPlan();showSelectionFeedback(added,true);$("journeySummary").focus({preventScroll:true});});
 
 function renderCards(){const cards=$('cards'),visible=GuideModel.filter(routes,filterState.duration,filterState.category);cards.replaceChildren(...visible.map(buildCard));$('count').textContent=visible.length+' '+words().result;if(!visible.length)cards.append(el('p','',words().none))}
 function renderPlan(){

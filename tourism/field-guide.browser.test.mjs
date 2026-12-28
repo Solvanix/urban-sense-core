@@ -61,6 +61,7 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         assert.match(await value(page, "#journeySuggestion"), /Draw your human map/);
         await page.locator("#journeyAdd").click();
         assert.equal(await value(page, "#totalStops"), "2");
+        assert.match(await value(page, "#selectionMessage"), /Draw your human map.*added to your itinerary/);
         assert.match(await value(page, "#journeySummary"), /15 min/);
         assert.equal(await page.locator("#journeyAdd").isVisible(), false);
         await page.locator("#planList button").last().click();
