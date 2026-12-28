@@ -83,6 +83,14 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         assert.match(await value(page, "#reviewDate"), /Editorial content review: 2026-09-15.*does not confirm current field access/);
         assert.equal(await page.locator(".route").count(), 2);
         assert.equal(await value(page, "#totalStops"), "1");
+        assert.equal(await page.locator("#accessChoices input").count(), 7);
+        await page.getByLabel("Alternative communication").check();
+        assert.match(await value(page, "#accessList"), /Alternative communication.*Unknown — needs verification/);
+        await page.locator("#lang").click();
+        assert.equal(await page.getByLabel("وسائل تواصل بديلة").isChecked(), true);
+        assert.match(await value(page, "#accessList"), /غير معروف/);
+        await page.locator("#lang").click();
+        assert.equal(await page.getByLabel("Alternative communication").isChecked(), true);
         await page.selectOption("#journeyTime", "120");
         await page.selectOption("#journeyGoal", "learning");
         assert.match(await value(page, "#journeySummary"), /75 min/);
@@ -107,7 +115,12 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         assert.match(exported, /Editorial content review: 2026-09-15.*does not confirm current field access/);
         assert.match(exported, /1\/6/);
         assert.match(exported, /Intended cultural and learning value/);
+        assert.doesNotMatch(exported, /Alternative communication|accessibility questions/i);
+        await page.emulateMedia({media:"print"});
+        assert.equal(await page.locator(".access-questions").isVisible(), false);
+        await page.emulateMedia({media:"screen"});
         await page.reload();
+        assert.equal(await page.getByLabel("Alternative communication").isChecked(), false);
         assert.equal(await value(page, "#totalStops"), "1");
         assert.equal(await value(page, "#checkCount"), "1 / 6");
         const pdf = await page.pdf({ printBackground: false });

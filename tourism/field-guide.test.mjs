@@ -110,3 +110,12 @@ test('itinerary export retains editorial date and no current access claim',()=>{
  const output=model.exportPlan(routes,[ids[0]],'en',[],w,undefined,data.reviewed);
  assert.match(output,/Editorial content review: 2026-09-15\. This does not confirm current field access\./);
 });
+
+test('access questions have stable provider IDs, fail closed, deduplicate and never infer suitability',()=>{
+ assert.deepEqual(plain(model.accessQuestions.map(q=>q.id)),['step-free','distance-info','rest-seating','accessible-toilet','low-noise','accessible-transport','communication']);
+ const list=plain(model.accessQuestionList(['rest-seating','rest-seating','unknown','step-free']));
+ assert.deepEqual(list.map(q=>q.id),['step-free','rest-seating']);
+ assert.ok(list.every(q=>q.status==='unknown'&&q.ar&&q.en));
+ assert.deepEqual(plain(model.accessQuestionList({diagnosis:'private-fixture'})),[]);
+ assert.doesNotMatch(JSON.stringify(model.normaliseState({accessSelected:['step-free']},ids,checks)),/step-free|accessSelected/);
+});

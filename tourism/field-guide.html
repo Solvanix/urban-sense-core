@@ -39,6 +39,13 @@
 }
 
 .notice .review-note{margin-top:10px;padding-top:10px;border-top:1px solid #e7d1ad;font-size:.9rem;font-weight:bold}
+/* Session-only questions: not a visitor profile or suitability filter. */
+.access-questions{margin-block:20px;border-top:1px solid var(--line);padding-block-start:16px}
+.access-questions h4{margin:0 0 6px}.access-questions fieldset{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;min-width:0}
+.access-questions legend{font-weight:700;padding-inline:6px}.access-questions label{display:flex;gap:9px;align-items:center;min-height:44px}
+.access-questions input{width:18px;height:18px;flex:none;accent-color:#245341}.access-questions input:focus-visible{outline:3px solid #9a6428;outline-offset:3px}
+.access-questions ul{margin:6px 0;padding-inline-start:22px}.access-questions li{margin-block:5px}.access-questions .unknown{font-size:.85rem;color:var(--muted)}
+@media print{.access-questions{display:none!important}}
 </style>
 </head>
 <body>
@@ -50,7 +57,7 @@
 <section class="section" id="experiences"><div class="section-head"><div><h2 data-t="experienceTitle"></h2></div><p class="desc" data-t="experienceDesc"></p></div>
 <div class="filters"><label for="duration"><span data-t="timeFilter"></span><select id="duration"><option value="all" data-t="allTimes"></option><option value="short" data-t="short"></option><option value="medium" data-t="medium"></option></select></label><label for="category"><span data-t="category"></span><select id="category"></select></label><button class="button secondary" id="resetFilters" type="button" data-t="resetFilter"></button></div><p id="count" class="result" aria-live="polite"></p><div id="railControls" class="rail-controls no-print" hidden><button id="railPrevious" type="button" aria-controls="cards" data-t="railPrevious"></button><button id="railNext" type="button" aria-controls="cards" data-t="railNext"></button><button id="railList" type="button" aria-controls="cards" aria-pressed="false" data-t="railList"></button></div><div id="cards" class="grid"></div></section>
 <section id="itinerary" class="section"><div class="section-head"><div><h2 data-t="planTitle"></h2></div><p class="desc" data-t="planDesc"></p></div><div class="plan">
-<div class="panel"><h3 data-t="yourPlan"></h3><div class="plan-summary"><div class="stat"><strong id="totalStops">0</strong><small data-t="stops"></small></div><div class="stat"><strong id="totalMinutes">0</strong><small data-t="minutes"></small></div></div><p id="empty" class="subtle" data-t="empty"></p><ol id="planList" class="plan-list"></ol><section class="journey" aria-labelledby="journeyTitle"><h4 id="journeyTitle" data-j="title"></h4><p class="subtle" data-j="intro"></p><div class="journey-inputs"><label for="journeyGoal"><span data-j="goal"></span><select id="journeyGoal"><option value="balanced" data-j="balanced"></option><option value="heritage" data-j="heritage"></option><option value="nature" data-j="nature"></option><option value="learning" data-j="learning"></option><option value="local" data-j="local"></option><option value="family" data-j="family"></option></select></label><label for="journeyTime"><span data-j="time"></span><select id="journeyTime"><option value="120" data-j="two"></option><option value="180" data-j="three"></option><option value="240" data-j="four" selected></option><option value="360" data-j="six"></option></select></label></div><div id="journeySummary" class="journey-summary" aria-live="polite" tabindex="-1"></div><div class="journey-stages" id="journeyStages"></div><p data-j="value" class="subtle"></p><ul class="journey-benefits" id="journeyBenefits"></ul><div class="journey-selection" id="journeySelection"></div><div class="journey-suggestion"><strong data-j="next"></strong><p id="journeySuggestion" class="subtle"></p><button class="button secondary" id="journeyAdd" type="button" data-j="add"></button></div><p class="subtle" data-j="limits"></p></section><div class="buttons"><button id="export" type="button" class="button" data-t="export"></button><button id="print" type="button" class="button secondary" data-t="print"></button><button id="clear" type="button" class="compact" data-t="clear"></button></div><p class="subtle" data-t="privacy"></p><p id="storageNotice" class="subtle" role="status" hidden></p></div>
+<div class="panel"><h3 data-t="yourPlan"></h3><div class="plan-summary"><div class="stat"><strong id="totalStops">0</strong><small data-t="stops"></small></div><div class="stat"><strong id="totalMinutes">0</strong><small data-t="minutes"></small></div></div><p id="empty" class="subtle" data-t="empty"></p><ol id="planList" class="plan-list"></ol><section class="journey" aria-labelledby="journeyTitle"><h4 id="journeyTitle" data-j="title"></h4><p class="subtle" data-j="intro"></p><div class="journey-inputs"><label for="journeyGoal"><span data-j="goal"></span><select id="journeyGoal"><option value="balanced" data-j="balanced"></option><option value="heritage" data-j="heritage"></option><option value="nature" data-j="nature"></option><option value="learning" data-j="learning"></option><option value="local" data-j="local"></option><option value="family" data-j="family"></option></select></label><label for="journeyTime"><span data-j="time"></span><select id="journeyTime"><option value="120" data-j="two"></option><option value="180" data-j="three"></option><option value="240" data-j="four" selected></option><option value="360" data-j="six"></option></select></label></div><div id="journeySummary" class="journey-summary" aria-live="polite" tabindex="-1"></div><div class="journey-stages" id="journeyStages"></div><p data-j="value" class="subtle"></p><ul class="journey-benefits" id="journeyBenefits"></ul><div class="journey-selection" id="journeySelection"></div><div class="journey-suggestion"><strong data-j="next"></strong><p id="journeySuggestion" class="subtle"></p><button class="button secondary" id="journeyAdd" type="button" data-j="add"></button></div><p class="subtle" data-j="limits"></p></section><section class="access-questions" aria-labelledby="accessHeading"><h4 id="accessHeading"></h4><p class="subtle" id="accessIntro"></p><fieldset><legend id="accessLegend"></legend><div id="accessChoices"></div></fieldset><p id="accessSummary" class="subtle" role="status"></p><ul id="accessList"></ul><p id="accessPrivacy" class="subtle"></p></section><div class="buttons"><button id="export" type="button" class="button" data-t="export"></button><button id="print" type="button" class="button secondary" data-t="print"></button><button id="clear" type="button" class="compact" data-t="clear"></button></div><p class="subtle" data-t="privacy"></p><p id="storageNotice" class="subtle" role="status" hidden></p></div>
 <div class="panel"><h3 data-t="checkTitle"></h3><p class="subtle" data-t="checkDesc"></p><div class="bar" role="progressbar" id="checkBar" aria-label="Preparation checklist" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span id="checkFill" style="width:0%"></span></div><p class="subtle" id="checkCount" aria-live="polite"></p><div class="checklist" id="checklist"></div><p class="subtle" data-t="checkWarning"></p></div>
 </div></section>
 <section class="section"><div class="section-head"><div><h2 data-t="principlesTitle"></h2></div></div><div class="principles"><article class="panel"><h3 data-t="p1Title"></h3><p data-t="p1"></p></article><article class="panel"><h3 data-t="p2Title"></h3><p data-t="p2"></p></article><article class="panel"><h3 data-t="p3Title"></h3><p data-t="p3"></p></article></div></section>
@@ -111,7 +118,19 @@ function journeyAnalysis(routes,selected,goal="balanced",available=240){
  return {goal,limit,used,remaining,over:remaining<0,counts,values:[...values],items,unverified:items.filter(x=>!x.ready).length,suggestion:suggestions[0]??null};
 }
 
-return {normaliseState,parseState,toggle,filter,totals,orderedRoutes,isReady,reviewNote,exportPlan,journeyAnalysis};
+// Stable IDs match the provider's review-only accessibility intake. No provider
+// record, visitor identity, diagnosis or verified field attribute is imported here.
+const accessQuestions=[
+ {id:"step-free",ar:"مسار دون درجات",en:"Step-free route"},
+ {id:"distance-info",ar:"مسافة المشي المتوقعة",en:"Expected walking distance"},
+ {id:"rest-seating",ar:"أماكن جلوس واستراحة",en:"Seating and rest stops"},
+ {id:"accessible-toilet",ar:"دورة مياه مهيأة",en:"Accessible toilet"},
+ {id:"low-noise",ar:"خيار أهدأ أو أقل ضوضاء",en:"Quieter option"},
+ {id:"accessible-transport",ar:"خيارات نقل مهيأة",en:"Accessible transport"},
+ {id:"communication",ar:"وسائل تواصل بديلة",en:"Alternative communication"}
+];
+function accessQuestionList(selected){const list=new Set(Array.isArray(selected)?selected:[]);return accessQuestions.filter(q=>list.has(q.id)).map(q=>({id:q.id,ar:q.ar,en:q.en,status:"unknown"}));}
+return {normaliseState,parseState,toggle,filter,totals,orderedRoutes,isReady,reviewNote,exportPlan,journeyAnalysis,accessQuestions,accessQuestionList};
 })();
 </script>
 <script>
@@ -182,6 +201,22 @@ $("journeyGoal").addEventListener("change",event=>{journeyState.goal=event.targe
 $("journeyTime").addEventListener("change",event=>{journeyState.available=Number(event.target.value);renderJourney();});
 $("journeyAdd").addEventListener("click",()=>{if(!currentSuggestion||state.selected.includes(currentSuggestion.id))return;const added=routes.find(route=>route.id===currentSuggestion.id);if(!added)return;state.selected=GuideModel.toggle(state.selected,added.id,ids);save();renderCards();renderPlan();showSelectionFeedback(added,true);$("journeySummary").focus({preventScroll:true});});
 
+const accessWords={
+ ar:{heading:"أسئلة الإتاحة قبل الزيارة",intro:"اختر ما تريد التأكد منه لنفسك أو لمجموعتك. لم تُراجع هذه الخصائص ميدانياً في هذه النسخة.",legend:"ما الذي تريد الاستفسار عنه؟",summary:"أسئلة تحتاج تأكيداً من المزوّد:",empty:"لم تختر أسئلة بعد.",unknown:"غير معروف — يحتاج تحققاً",privacy:"هذه الاختيارات مؤقتة في الصفحة فقط، ولا تُحفظ أو تُدرج في التنزيل والطباعة. لا نطلب تشخيصاً أو معلومات تعريفية."},
+ en:{heading:"Accessibility questions before visiting",intro:"Choose what you want to confirm for yourself or your group. These features have not been field-verified in this preview.",legend:"What would you like to ask about?",summary:"Questions to confirm with the provider:",empty:"No questions selected yet.",unknown:"Unknown — needs verification",privacy:"These selections are temporary in this page only, and are not saved, downloaded or printed. No diagnosis or identifying information is requested."}
+};
+let accessSelected=[];
+function renderAccessList(){
+ const w=accessWords[state.lang],items=GuideModel.accessQuestionList(accessSelected);
+ $("accessSummary").textContent=items.length?w.summary+" "+items.length:w.empty;
+ $("accessList").replaceChildren(...items.map(q=>{const li=el("li","");li.append(el("strong","",q[state.lang]),el("span","unknown"," · "+w.unknown));return li}));
+}
+function renderAccessQuestions(){
+ const w=accessWords[state.lang];
+ $("accessHeading").textContent=w.heading;$("accessIntro").textContent=w.intro;$("accessLegend").textContent=w.legend;$("accessPrivacy").textContent=w.privacy;
+ $("accessChoices").replaceChildren(...GuideModel.accessQuestions.map(q=>{const label=el("label"),input=el("input");input.type="checkbox";input.dataset.accessQuestion=q.id;input.checked=accessSelected.includes(q.id);input.addEventListener("change",()=>{accessSelected=GuideModel.toggle(accessSelected,q.id,GuideModel.accessQuestions.map(x=>x.id));renderAccessList()});label.append(input,el("span","",q[state.lang]));return label}));
+ renderAccessList();
+}
 let railListView=false;
 const railViewport=window.matchMedia('(max-width:540px)');
 function syncRail(){
@@ -220,7 +255,7 @@ function renderPlan(){
 function renderChecks(){const c=$('checklist');c.replaceChildren();for(const q of questions){const label=el('label'),input=el('input');input.type='checkbox';input.checked=state.checks.includes(q.id);input.dataset.check=q.id;input.addEventListener('change',()=>{state.checks=GuideModel.toggle(state.checks,q.id,checkIds);save();renderProgress();$('clear').disabled=state.selected.length===0&&state.checks.length===0});label.append(input,el('span','',q[state.lang]));c.append(label)}renderProgress()}
 function renderProgress(){const n=state.checks.length;$('checkFill').style.width=(n/questions.length*100)+'%';$('checkBar').setAttribute('aria-valuenow',String(n));$('checkCount').textContent=n+' / '+questions.length}
 function renderSources(){const l=$('sourcesList');l.replaceChildren();for(const s of dataset.sources){const li=el('li'),a=el('a','',s.title);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a,el('span','subtle',s.id+' · '+s.verifiedAt));l.append(li)}}
-function render(){translate();$('reviewDate').textContent=GuideModel.reviewNote(dataset.reviewed,state.lang);categories();renderCards(true);renderPlan();renderChecks();renderSources();updateStorageNotice()}
+function render(){translate();$('reviewDate').textContent=GuideModel.reviewNote(dataset.reviewed,state.lang);categories();renderCards(true);renderPlan();renderChecks();renderAccessQuestions();renderSources();updateStorageNotice()}
 $('lang').addEventListener('click',()=>{$('selectionFeedback').hidden=true;state.lang=state.lang==='ar'?'en':'ar';save();render()});
 $('duration').addEventListener('change',e=>{filterState.duration=e.target.value;renderCards(true)});$('category').addEventListener('change',e=>{filterState.category=e.target.value;renderCards(true)});
 $('resetFilters').addEventListener('click',()=>{filterState={duration:'all',category:'all'};categories();renderCards(true)});
@@ -232,3 +267,4 @@ render();
 </script>
 <noscript>هذا الدليل التفاعلي يحتاج JavaScript للعرض والتخطيط. / JavaScript is required to display the interactive guide.</noscript>
 </body></html>
+
