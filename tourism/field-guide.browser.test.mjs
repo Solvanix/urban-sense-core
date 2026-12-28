@@ -46,7 +46,12 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         assert.equal(await page.locator(".route").count(), 2);
         await page.locator(".route button").first().click();
         assert.equal(await value(page, "#totalStops"), "1");
+        assert.match(await value(page, "#selectionMessage"), /أُضيفت إلى خطتك/);
+        assert.equal(await page.locator("#selectionFeedback").isVisible(), true);
+        assert.equal(await page.locator(".route.motion-confirm").count(), 1);
+        assert.equal(await page.locator("#planList li.motion-confirm").count(), 1);
         await page.locator("#lang").click();
+        assert.equal(await page.locator("#selectionFeedback").isVisible(), false);
         assert.equal(await page.locator("html").getAttribute("dir"), "ltr");
         assert.equal(await page.locator(".route").count(), 2);
         assert.equal(await value(page, "#totalStops"), "1");
@@ -60,6 +65,9 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         assert.equal(await page.locator("#journeyAdd").isVisible(), false);
         await page.locator("#planList button").last().click();
         assert.equal(await value(page, "#totalStops"), "1");
+        assert.match(await value(page, "#selectionMessage"), /removed from your itinerary/);
+        await page.locator("#dismissFeedback").click();
+        assert.equal(await page.locator("#selectionFeedback").isVisible(), false);
         await page.locator("#checklist input").first().check();
         assert.equal(await value(page, "#checkCount"), "1 / 6");
         const downloadPromise = page.waitForEvent("download");
@@ -86,7 +94,7 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         assert.deepEqual(errors, []);
       } finally { await context.close(); }
     }
-    const context = await browser.newContext({viewport:{width:390,height:844}});
+    const context = await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce"});
     try {
       await context.addInitScript(() => Object.defineProperty(window, "localStorage", {get(){throw new Error("blocked storage");}}));
       const page = await context.newPage();
@@ -94,6 +102,8 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
       await page.locator(".route button").first().click();
       assert.equal(await value(page, "#totalStops"), "1");
       assert.equal(await page.locator("#storageNotice").isVisible(), true);
+      assert.match(await value(page, "#selectionMessage"), /لم تُحفظ على الجهاز/);
+      assert.equal(await page.locator(".route.motion-confirm").evaluate(el=>getComputedStyle(el).animationName), "none");
       await page.locator("#lang").click();
       assert.match(await value(page, "#storageNotice"), /Storage is unavailable/);
     } finally { await context.close(); }

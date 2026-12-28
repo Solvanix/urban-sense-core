@@ -96,3 +96,8 @@ The field guide now includes a bilingual **journey value assistant** within its 
 - Export includes activity time, intended values, and limits. Transfers, price, available capacity/host, accessibility suitability, route conditions, scheduling and actual outcomes are not calculated or guaranteed. Selected experience IDs are local-only as before; new time and interest preferences are session-only. No account, tracking, payment, booking, remote service, or external model invocation.
 
 Validation: 34 combined Node tests passed, including 8 additional journey/value tests alongside existing guide and passport coverage. Browser tests extended for Arabic/English, selecting an interest and time, adding/removing a suggested component, updating total and downloading the explanation. Local browser tests could not launch because the Chromium executable was absent; the existing GitHub Actions pipeline must run the real browser checks. No deployment, merger or operational claim.
+
+
+### SENSE interaction motion
+
+The field guide now gives actual selection feedback both at the originating card and the itinerary destination: a short motion cue, selected state, exact selected count and a functional link to view the itinerary. Removing a selection also updates the message; blocked storage is explicitly distinguished from a saved itinerary. The passport announces real changes in its own saved list. These cues are disabled for reduced motion and hidden when printing. The design adapts general interaction principles from [Motion UI Interface](https://www.facebook.com/reel/1458912596365958/) without copying any example interface or animation asset. No reservation, payment, navigation or live availability is implied.
