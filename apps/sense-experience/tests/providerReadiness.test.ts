@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeProviderPlan, reviewProviderPlan, updateEvidence, prepareProviderReviewPacket } from "../src/providerReadiness.js";
+import { normalizeProviderPlan, reviewProviderPlan, updateEvidence, prepareProviderReviewPacket, updateAccessAnswer } from "../src/providerReadiness.js";
 
 describe("SENSE provider market readiness", () => {
   it("opens legacy plans without inventing scope or documented evidence", () => {
@@ -121,5 +121,37 @@ describe("SENSE provider market readiness", () => {
     expect(JSON.parse(JSON.stringify(plan)).reviewOffer.description).toBe("Test");
     expect(reviewProviderPlan(plan).checks.find(item => item.id === "common:position")?.methodBasis).toContain("Access to Market");
     expect(reviewProviderPlan(plan).checks.every(item => Boolean(item.phase && item.methodBasis))).toBe(true);
+  });
+});
+
+describe("structured offer accessibility intake", () => {
+  const scope = { sector: "rural-tourism", origin: "palestine", markets: ["palestine"] };
+  const offer = { kind: "experience" as const, title: "Synthetic offer", description: "Synthetic description", includeReferences: false };
+  it("keeps every legacy or missing feature explicitly unknown and unreviewed", () => {
+    const packet = prepareProviderReviewPacket(scope, offer)!;
+    expect(packet.accessibility.schema).toBe("sense.accessibility-intake.v1");
+    expect(packet.accessibility.attributes).toHaveLength(7);
+    expect(packet.accessibility.attributes.every(a => a.selfStatus === "unknown" && a.reviewStatus === "not-reviewed" && a.observedOn === null)).toBe(true);
+  });
+  it("records a limited provider claim without promotion or transfer across offer kinds", () => {
+    let plan = updateAccessAnswer(scope, "experience", "step-free", { selfStatus: "reported-available", observedOn: "2026-12-28" });
+    plan = updateAccessAnswer(plan, "product", "description", { selfStatus: "reported-unavailable", observedOn: "2026-12-27" });
+    const packet = prepareProviderReviewPacket(JSON.parse(JSON.stringify(plan)), offer)!;
+    expect(packet.accessibility.attributes.find(a => a.id === "step-free")).toEqual({ id: "step-free", selfStatus: "reported-available", observedOn: "2026-12-28", source: "provider-self-report", reviewStatus: "not-reviewed" });
+    expect(packet.accessibility.attributes.some(a => a.id === "description")).toBe(false);
+    expect(packet.publicationAuthorized).toBe(false);
+    expect(packet.accessibility.status).toBe("unknown-pending-review");
+    const product = prepareProviderReviewPacket(plan, { ...offer, kind: "product" })!;
+    expect(product.accessibility.attributes.map(a => a.id)).toEqual(["description", "packaging", "ordering"]);
+    expect(product.accessibility.attributes[0].selfStatus).toBe("reported-unavailable");
+  });
+  it("rejects forged approval, invalid dates and fields and clears observation when unknown", () => {
+    const plan = normalizeProviderPlan({ ...scope, reviewOffer: { accessibility: { experience: { "step-free": { selfStatus: "reported-available", observedOn: "2026-02-31", reviewStatus: "verified", diagnosis: "private-fixture" }, "rest-seating": { selfStatus: "verified" }, other: { selfStatus: "reported-available" } } } } });
+    expect(plan.reviewOffer.accessibility.experience["step-free"]).toEqual({ selfStatus: "reported-available", observedOn: "" });
+    const packet = prepareProviderReviewPacket(plan, offer)!;
+    expect(JSON.stringify(packet)).not.toContain("private-fixture");
+    expect(packet.accessibility.attributes.every(a => a.reviewStatus === "not-reviewed")).toBe(true);
+    expect(updateAccessAnswer(plan, "experience", "other", { selfStatus: "reported-available" })).toEqual(plan);
+    expect(updateAccessAnswer(plan, "experience", "step-free", { selfStatus: "unknown" }).reviewOffer.accessibility.experience["step-free"]).toBeUndefined();
   });
 });

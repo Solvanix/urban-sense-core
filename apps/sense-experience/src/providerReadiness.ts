@@ -31,10 +31,48 @@ export type Market = typeof markets[number][0];
 export type Stage = typeof stages[number][0];
 export type EvidenceStatus = "missing" | "planned" | "documented";
 export type EvidenceNote = { status: EvidenceStatus; note: string };
+// Shared offer/visitor question identifiers. These capture only provider self-reports;
+// they are not access certification or individualized suitability assessments.
+export const accessFeatures = {
+  experience: [
+    ["step-free", "مسار دون درجات"],
+    ["distance-info", "معلومات واضحة عن مسافة المشي"],
+    ["rest-seating", "أماكن جلوس واستراحة"],
+    ["accessible-toilet", "دورة مياه مهيأة"],
+    ["low-noise", "خيار أهدأ أو أقل ضوضاء"],
+    ["accessible-transport", "خيارات نقل مهيأة"],
+    ["communication", "وسائل تواصل بديلة"]
+  ],
+  product: [
+    ["description", "وصف نصي واضح للمنتج"],
+    ["packaging", "خيار تغليف يسهل فتحه"],
+    ["ordering", "طريقة طلب ميسّرة"]
+  ]
+} as const;
+export type AccessSelfStatus = "unknown" | "reported-available" | "reported-unavailable";
+export type AccessAnswer = { selfStatus: AccessSelfStatus; observedOn: string };
+type AccessDraft = Partial<Record<string, AccessAnswer>>;
+type AccessDrafts = Record<ReviewOfferKind, AccessDraft>;
+function validDate(value: unknown): string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return "";
+  const d = new Date(value + "T00:00:00Z");
+  return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === value ? value : "";
+}
+function normalizeAccessDraft(value: unknown, kind: ReviewOfferKind): AccessDraft {
+  const raw = record(value), out: AccessDraft = {};
+  for (const [id] of accessFeatures[kind]) {
+    if (!Object.prototype.hasOwnProperty.call(raw, id)) continue;
+    const answer = record(raw[id]);
+    if (answer.selfStatus === "reported-available" || answer.selfStatus === "reported-unavailable") {
+      out[id] = { selfStatus: answer.selfStatus, observedOn: validDate(answer.observedOn) };
+    }
+  }
+  return out;
+}
 export type ProviderPlan = {
   sector: Sector; origin: Origin; markets: Market[]; stage: Stage;
   evidence: Record<string, EvidenceNote>;
-  reviewOffer: { kind: ReviewOfferKind; title: string; description: string };
+  reviewOffer: { kind: ReviewOfferKind; title: string; description: string; accessibility: AccessDrafts };
 };
 export type Check = {
   id: string; title: string; action: string; group: string; priority: number;
@@ -135,14 +173,23 @@ export function normalizeProviderPlan(value: unknown): ProviderPlan {
   }
   const selected = Array.isArray(input.markets) ? input.markets : [];
   const offer = record(input.reviewOffer);
+  const access = record(offer.accessibility);
   return {
     sector: validChoice(sectors, input.sector, "unspecified"),
     origin: validChoice(origins, input.origin, "unspecified"),
     markets: markets.map(([key]) => key).filter(key => selected.includes(key)),
     stage: validChoice(stages, input.stage, "idea"),
     evidence,
-    reviewOffer: { kind: offer.kind === "experience" ? "experience" : "product", title: typeof offer.title === "string" ? offer.title.slice(0, 160) : "", description: typeof offer.description === "string" ? offer.description.slice(0, 1200) : "" }
+    reviewOffer: { kind: offer.kind === "experience" ? "experience" : "product", title: typeof offer.title === "string" ? offer.title.slice(0, 160) : "", description: typeof offer.description === "string" ? offer.description.slice(0, 1200) : "", accessibility: { product: normalizeAccessDraft(access.product, "product"), experience: normalizeAccessDraft(access.experience, "experience") } }
   };
+}
+export function updateAccessAnswer(value: unknown, kind: ReviewOfferKind, id: string, change: Partial<AccessAnswer>): ProviderPlan {
+  const plan = normalizeProviderPlan(value);
+  if ((kind !== "product" && kind !== "experience") || !accessFeatures[kind].some(([key]) => key === id)) return plan;
+  const previous = plan.reviewOffer.accessibility[kind][id] ?? { selfStatus: "unknown", observedOn: "" };
+  return normalizeProviderPlan({ ...plan, reviewOffer: { ...plan.reviewOffer,
+    accessibility: { ...plan.reviewOffer.accessibility, [kind]: { ...plan.reviewOffer.accessibility[kind], [id]: { ...previous, ...change } } }
+  } });
 }
 export function updateEvidence(value: unknown, id: string, change: Partial<EvidenceNote>): ProviderPlan {
   const plan = normalizeProviderPlan(value);
@@ -203,7 +250,15 @@ export function prepareProviderReviewPacket(value: unknown, offer: { kind: Revie
     markets: [...review.plan.markets],
     state: "awaiting-human-review",
     publicationAuthorized: false,
-    accessibility: { status: "unknown-pending-review" },
+    accessibility: {
+      schema: "sense.accessibility-intake.v1",
+      status: "unknown-pending-review",
+      attributes: accessFeatures[offer.kind].map(([id]) => {
+        const answer = review.plan.reviewOffer.accessibility[offer.kind][id];
+        return { id, selfStatus: answer?.selfStatus ?? "unknown", observedOn: answer?.observedOn || null,
+          source: answer ? "provider-self-report" : null, reviewStatus: "not-reviewed" };
+      })
+    },
     evidence: review.checks.map(check => ({
       id: check.id, title: check.title, phase: check.phase,
       selfStatus: check.documented ? "self-documented" : check.evidence.status === "missing" ? "missing" : "planned-or-incomplete",

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import {
-  origins, markets, sectors, stages, reviewProviderPlan, updateEvidence, prepareProviderReviewPacket,
-  type ProviderPlan, type Sector, type Origin, type Stage, type Market, type EvidenceStatus, type ReviewOfferKind
+  origins, markets, sectors, stages, reviewProviderPlan, updateEvidence, prepareProviderReviewPacket, accessFeatures, updateAccessAnswer,
+  type ProviderPlan, type Sector, type Origin, type Stage, type Market, type EvidenceStatus, type ReviewOfferKind, type AccessSelfStatus
 } from "../providerReadiness.js";
 
 export function ProviderReadinessPanel({ value, onChange }: { value?: unknown; onChange: (value: ProviderPlan) => void }) {
@@ -93,6 +93,21 @@ export function ProviderReadinessPanel({ value, onChange }: { value?: unknown; o
         <label className="biz-field"><span>اسم العرض للمراجعة</span><input aria-label="اسم العرض للمراجعة" maxLength={160} value={offerTitle} onChange={e => patch({ reviewOffer: { ...plan.reviewOffer, title: e.target.value } })} /></label>
         <label className="biz-field full"><span>وصف مختصر غير سري</span><textarea aria-label="وصف مختصر غير سري" maxLength={1200} value={offerDescription} onChange={e => patch({ reviewOffer: { ...plan.reviewOffer, description: e.target.value } })} /></label>
       </div>
+      <details className="provider-group">
+        <summary>بطاقة الإتاحة للمراجعة</summary>
+        <p className="biz-muted">أجب عن خصائص العرض نفسه، لا عن تشخيص أو هوية العميل. كل إجابة تصريح ذاتي يحتاج مراجعة بشرية؛ غير معروف لا يعني متاحاً. تاريخ الملاحظة اختياري، ولا يمثل تاريخ اعتماد.</p>
+        {accessFeatures[offerKind].map(([id, label]) => {
+          const answer = plan.reviewOffer.accessibility[offerKind][id];
+          return <div className="biz-grid provider-check" key={id}>
+            <label className="biz-field"><span>الإتاحة: {label}</span><select value={answer?.selfStatus ?? "unknown"} onChange={e => onChange(updateAccessAnswer(plan, offerKind, id, { selfStatus: e.target.value as AccessSelfStatus }))}>
+              <option value="unknown">غير معروف</option>
+              <option value="reported-available">أفاد المزوّد بالتوفر — غير متحقق</option>
+              <option value="reported-unavailable">أفاد المزوّد بعدم التوفر — غير متحقق</option>
+            </select></label>
+            {answer && <label className="biz-field"><span>تاريخ الملاحظة: {label}</span><input type="date" value={answer.observedOn} onChange={e => onChange(updateAccessAnswer(plan, offerKind, id, { observedOn: e.target.value }))}/></label>}
+          </div>;
+        })}
+      </details>
       <fieldset className="provider-scope"><legend>معلومات التوثيق</legend>
         <div className="provider-markets"><label><input type="checkbox" checked={includeReferences} onChange={e => setIncludeReferences(e.target.checked)} />إضافة نصوص المراجع التي أدخلتها (اختياري)</label></div>
       </fieldset>

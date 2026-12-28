@@ -43,10 +43,14 @@ test("multi-market choices on the Arabic workbench, save and reopen, desktop and
     assert.match(await page.locator(".provider-fit").innerText(), /SENSE Commerce/);
     await page.getByLabel("اسم العرض للمراجعة").fill("علامة تجريبية");
     await page.getByLabel("وصف مختصر غير سري").fill("نموذج عرض تجاري افتراضي");
+    await page.locator("summary").filter({ hasText: "بطاقة الإتاحة للمراجعة" }).click();
+    await page.getByLabel("الإتاحة: وصف نصي واضح للمنتج").selectOption("reported-available");
+    await page.getByLabel("تاريخ الملاحظة: وصف نصي واضح للمنتج").fill("2026-12-28");
     await page.getByRole("button", { name: "معاينة ملف المراجعة" }).click();
     const packet = JSON.parse(await page.locator(".provider-handoff pre").innerText());
     assert.equal(packet.publicationAuthorized, false);
     assert.equal(packet.state, "awaiting-human-review");
+    assert.deepEqual(packet.accessibility.attributes[0], { id: "description", selfStatus: "reported-available", observedOn: "2026-12-28", source: "provider-self-report", reviewStatus: "not-reviewed" });
     assert(!JSON.stringify(packet).includes("مرجع اختبار افتراضي فقط"));
     const [reviewDownload] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "تأكيد وتنزيل مسودة المراجعة" }).click()]);
     assert.deepEqual(JSON.parse(await readFile(await reviewDownload.path(), "utf8")), packet);
@@ -61,6 +65,9 @@ test("multi-market choices on the Arabic workbench, save and reopen, desktop and
     assert.equal(await page.getByLabel("بلد الانطلاق", { exact: true }).inputValue(), "germany");
     assert.equal(await page.getByLabel("اسم العرض للمراجعة").inputValue(), "علامة تجريبية");
     assert.equal(await page.getByLabel("وصف مختصر غير سري").inputValue(), "وصف محدث للعرض التجريبي");
+    await page.locator("summary").filter({ hasText: "بطاقة الإتاحة للمراجعة" }).click();
+    assert.equal(await page.getByLabel("الإتاحة: وصف نصي واضح للمنتج").inputValue(), "reported-available");
+    assert.equal(await page.getByLabel("تاريخ الملاحظة: وصف نصي واضح للمنتج").inputValue(), "2026-12-28");
     assert.equal(await page.getByRole("checkbox", { name: "فلسطين", exact: true }).isChecked(), true);
     assert.equal(await page.getByRole("checkbox", { name: "ألمانيا", exact: true }).isChecked(), true);
     await page.locator("summary").filter({ hasText: "أساسيات المشروع" }).click();
