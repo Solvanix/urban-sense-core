@@ -40,7 +40,7 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         assert.equal(await page.locator(".route").count(), 6);
         assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
         assert.match(await value(page, "#reviewDate"), /2026-09-15.*ليس تحققًا ميدانيًا/);
-        await page.locator(".hero-image").evaluate(img => img.decode());
+        assert.equal(await page.locator("svg.hero-image").isVisible(), true);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         if (snapshotDir) await page.screenshot({ path: path.join(snapshotDir, "guide-ar-" + viewport.width + ".png"), fullPage: true });
         if (viewport.width <= 540) {
@@ -155,7 +155,7 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
       const page = await offlineContext.newPage();
       await page.goto(new URL("./field-guide.html", import.meta.url).href);
       assert.equal(await page.locator(".route").count(), 6);
-      await page.locator(".hero-image").evaluate(img => img.decode());
+      assert.equal(await page.locator("svg.hero-image").isVisible(), true);
       await page.locator(".route button").first().click();
       assert.equal(await value(page, "#totalStops"), "1");
     } finally { await offlineContext.close(); }

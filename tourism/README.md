@@ -60,7 +60,7 @@ http://127.0.0.1:8765/
 ## الاختبارات السريعة
 
 ```bash
-node --test tourism/index.test.mjs tourism/field-guide.test.mjs tourism/experience-passport.test.mjs
+node --test tourism/index.test.mjs tourism/package-preview.test.mjs tourism/field-guide.test.mjs tourism/experience-passport.test.mjs
 python3 -m json.tool tourism/data/routes.json >/dev/null
 ```
 
@@ -124,14 +124,20 @@ The field guide lets a visitor collect parts of different experiences in the exi
 
 ### Trial entry page
 
-`index.html` is the front door to the existing guide, plan builder and passport. It replaces the earlier home page, which loaded its data with `fetch` (blocked when a file is opened directly) and kept a second itinerary that the guide could not see. `app.js` and `styles.css` served only that page and were removed. A plan saved by the old home page stays in the browser under `sense-routes-plan-v1` but is no longer displayed.
+`index.html` is the front door to the existing guide, plan builder and passport. It replaces the earlier home page, which loaded its data with `fetch` (blocked when a file is opened directly) and kept a second itinerary that the guide could not see. `app.js` and `styles.css` served only that page and were removed. A plan saved by the old home page is **not migrated**: it stays in the browser under `sense-routes-plan-v1`, and no page reads, displays, changes or deletes it.
 
 - Arabic is in the markup; English is applied by the language button. The six concept names are tested against the guide's own data.
 - The page stores nothing. Language travels between pages as `?lang=ar|en`, because browsers may isolate storage between local files.
-- The arch drawing is original inline SVG. The entry page uses no photo. The guide still shows `media/hero.jpg`, whose publication rights remain unverified.
+- The arch drawing is original inline SVG. No visitor page uses a photo, web font or other media file.
 - Motion is limited to the drawing and hover feedback, and is off under `prefers-reduced-motion`.
 
-Build the offline trial folder, then open `tourism/index.html` inside it:
+### Clean trial package
+
+`package-preview.sh` copies only the files named in its allowlist: `index.html`, `field-guide.html`, `experience-passport.html`, plus a generated `README.txt`. All drawings are original inline SVG, and text uses fonts already on the device. `package-preview.test.mjs` fails if any other file enters the package or a page refers to media, fonts or remote code.
+
+`media/hero.jpg`, `media/map.jpg` and `media/stone.jpg` stay in the repository as source history with unverified publication rights. No visitor page refers to them and the package leaves them out. `publish-index-pages.yml` copies the whole `tourism/` folder, so a future Pages deployment would still upload them; resolve that before any release.
+
+Build the folder, then open `tourism/index.html` inside it:
 
 ```sh
 sh tourism/package-preview.sh /tmp/sense-routes-preview

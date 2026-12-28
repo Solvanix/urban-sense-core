@@ -156,7 +156,10 @@ test("accessibility answers are never stored or carried between pages", async ()
     const { context, page, problems } = await open(browser);
     await page.goto(pageUrl("index.html"));
     assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, ""]);
+    const legacy = '["حين تتكلم الحجارة"]';
+    await page.evaluate((value) => localStorage.setItem("sense-routes-plan-v1", value), legacy);
     await page.locator('[data-t="planGo"]').click();
+    assert.equal(await page.locator("#planList li").count(), 0, "an old home-page plan is not migrated");
     for (const input of await page.locator("#accessChoices input").all()) await input.check();
     await page.locator('[data-route="EIZ-ROUTE-001"]').click();
     const terms = await page.evaluate(() => GuideModel.accessQuestions.flatMap((q) => [q.id, q.ar, q.en]));
@@ -171,7 +174,16 @@ test("accessibility answers are never stored or carried between pages", async ()
     await clean();
     await page.locator('[data-t="passGo"]').click();
     await page.locator("#cards .card").first().waitFor();
+    await page.locator("#cards a").first().click();
+    await page.locator("#save").click();
     await clean();
+    const stored = await page.evaluate(() => ({ ...localStorage }));
+    assert.equal(stored["sense-routes-plan-v1"], legacy, "the old plan is left untouched");
+    delete stored["sense-routes-plan-v1"];
+    assert.deepEqual(Object.fromEntries(Object.entries(stored).map(([key, value]) => [key, JSON.parse(value)])), {
+      "sense.routes.field-guide.v1": { lang: "ar", selected: ["EIZ-ROUTE-001"], checks: [] },
+      "sense-experience-passport-v1": { lang: "ar", saved: ["EIZ-PASSPORT-001"] },
+    }, "only the plan, checklist, saved cards and language are stored");
     await page.locator('footer a[href^="./field-guide.html"]').click();
     await page.locator("#planList li").waitFor();
     assert.equal(await page.locator("#planList li").count(), 1, "the plan itself is kept");
