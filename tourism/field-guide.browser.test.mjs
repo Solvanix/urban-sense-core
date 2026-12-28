@@ -194,7 +194,7 @@ test("SENSE Routes plan builder — parts, order, durations, language and access
         assert.deepEqual(await order(), ["2:story", "1:activity"]);
         assert.equal(await value(page, "#totalMinutes"), "غير معروفة");
         assert.match(await value(page, "#unknownTime"), /2$/);
-        assert.match(await value(page, "#planList li:first-child"), /القصة.*غير مسجّلة.*تصور تحريري/);
+        assert.match(await value(page, "#planList li:first-child"), /القصة.*غير مسجّلة.*يحتاج تأكيدًا محليًا/);
         await page.locator('[data-route="EIZ-ROUTE-003"]').click();
         assert.equal(await value(page, "#totalMinutes"), "60");
         assert.equal(await part(3, "story").isDisabled(), true);

@@ -119,7 +119,7 @@ The field guide lets a visitor collect parts of different experiences in the exi
 - **One plan.** Full experiences and parts share the same ordered list and the same device storage key. Plans saved before this change still load. Entries can be moved earlier or later, and removed.
 - **No duplicates.** A part cannot be added twice, or next to the full experience that contains it. Adding the full experience replaces its parts.
 - **Durations.** The dataset records an estimated duration for a whole experience only, so a single part shows no duration and is counted separately from the total. When both parts of an experience are in the plan, its recorded duration is counted once. Travel time, prices, routes and bookings are not calculated.
-- **Status.** Every plan entry shows "Editorial concept" with its recorded access status, on screen, in the download and in print.
+- **Status.** Every plan entry shows the local-check requirement with its recorded access status, on screen, in the download and in print.
 - **Accessibility questions** remain in page memory only. Browser tests select all of them and check that storage, cookies, the URL and the download contain none.
 
 ### Trial entry page
@@ -127,7 +127,7 @@ The field guide lets a visitor collect parts of different experiences in the exi
 `index.html` is the front door to the existing guide, plan builder and passport. It replaces the earlier home page, which loaded its data with `fetch` (blocked when a file is opened directly) and kept a second itinerary that the guide could not see. `app.js` and `styles.css` served only that page and were removed. A plan saved by the old home page is **not migrated**: it stays in the browser under `sense-routes-plan-v1`, and no page reads, displays, changes or deletes it.
 
 - Arabic is in the markup; English is applied by the language button. The six concept names are tested against the guide's own data.
-- The page stores nothing. Language travels between pages as `?lang=ar|en`, because browsers may isolate storage between local files.
+- The page stores nothing. Language travels between pages as `?lang=ar|en`, because browsers may isolate storage between local files. The entry finder passes only the selected public catalogue category and estimated-duration filter to the field guide; the guide validates these values, supports resetting them, and never carries plan details or accessibility answers in the URL. The four visitor navigation destinations are Experiences, Design your trip, My plan and Passport.
 - The arch drawing is original inline SVG. No visitor page uses a photo, web font or other media file.
 - Motion is limited to the drawing and hover feedback, and is off under `prefers-reduced-motion`.
 

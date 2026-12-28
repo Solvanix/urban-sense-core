@@ -118,8 +118,8 @@ test("keyboard, reduced motion and no-JavaScript use", async () => {
     await page.goto(pageUrl("index.html"));
     const focused = () => page.evaluate(() => document.activeElement.dataset.t || document.activeElement.id);
     const order = [];
-    for (let i = 0; i < 10; i++) { await page.keyboard.press("Tab"); order.push(await focused()); }
-    assert.deepEqual(order, ["skip", "lang", "open", "passport", "discoverGo", "exploreGo", "experienceGo", "planGo", "passGo", "sources"]);
+    for (let i = 0; i < 17; i++) { await page.keyboard.press("Tab"); order.push(await focused()); }
+    assert.deepEqual(order, ["skip", "navExplore", "navBuilder", "navPlan", "navPassport", "lang", "open", "passport", "findCategory", "findDuration", "findGo", "discoverGo", "exploreGo", "experienceGo", "planGo", "passGo", "sources"]);
     await page.locator('[data-t="discoverGo"]').focus();
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Tab");
@@ -146,6 +146,7 @@ test("keyboard, reduced motion and no-JavaScript use", async () => {
     await plain.page.goto(pageUrl("index.html"));
     assert.equal(await plain.page.locator("h1").isVisible(), true);
     assert.equal(await plain.page.locator("#lang").isVisible(), false);
+    assert.equal(await plain.page.locator("#finder").isVisible(), false);
     await plain.context.close();
   } finally { await browser.close(); }
 });
@@ -188,6 +189,36 @@ test("accessibility answers are never stored or carried between pages", async ()
     await page.locator("#planList li").waitFor();
     assert.equal(await page.locator("#planList li").count(), 1, "the plan itself is kept");
     assert.equal(await page.locator("#accessChoices input:checked").count(), 0);
+    assert.deepEqual(problems, []);
+    await context.close();
+  } finally { await browser.close(); }
+});
+
+test("entry finder really filters the catalogue, survives language switch and resets", async () => {
+  const browser = await launch();
+  try {
+    const { context, page, problems } = await open(browser,{viewport:{width:390,height:844}});
+    await page.goto(pageUrl("index.html"));
+    await page.locator("#findCategory").selectOption("Story");
+    await page.locator("#findDuration").selectOption("short");
+    await page.locator("#findExperiences").click();
+    assert.match(page.url(), /field-guide\.html\?lang=ar&category=Story&duration=short#experiences$/);
+    assert.equal(await page.locator("#category").inputValue(), "Story");
+    assert.equal(await page.locator("#duration").inputValue(), "short");
+    assert.equal(await page.locator("#cards .route").count(), 1);
+    assert.equal(await page.locator("#cards h3").textContent(), "مفتاح البيت القديم");
+    await page.locator("#lang").click();
+    assert.equal(await page.locator("#cards h3").textContent(), "The key to the old house");
+    await page.reload();
+    assert.equal(await page.locator("#cards .route").count(), 1);
+    await page.locator("#resetFilters").click();
+    assert.equal(await page.locator("#cards .route").count(), 6);
+    await page.reload();
+    assert.equal(await page.locator("#cards .route").count(), 6);
+    await page.goto(pageUrl("field-guide.html")+"?lang=en&category=invalid&duration=invalid#experiences");
+    assert.equal(await page.locator("#category").inputValue(), "all");
+    assert.equal(await page.locator("#duration").inputValue(), "all");
+    assert.equal(await page.locator("#cards .route").count(), 6);
     assert.deepEqual(problems, []);
     await context.close();
   } finally { await browser.close(); }

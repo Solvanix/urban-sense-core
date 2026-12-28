@@ -27,6 +27,13 @@ test('entry page needs no other file and keeps no visitor data',()=>{
  assert.doesNotMatch(home,/<img|<link|\bsrc=|url\(|https?:|fetch\(|localStorage|sessionStorage|cookie|<form|<input/);
 });
 test('entry page states its limits and offers no price or booking',()=>{
- assert.match(ar.sample,/عينة تحريرية.*لم نتحقق ميدانيًا.*لا يمكن الحجز/);assert.match(en.sample,/editorial sample.*not checked access.*cannot book/);
+ assert.match(ar.sample,/دليل للاكتشاف والتخطيط.*ليس خدمة حجز.*لم تُؤكّد إمكانية الوصول/);assert.match(en.sample,/discovery and planning guide, not a booking service.*have not been confirmed/);
  assert.doesNotMatch(JSON.stringify([ar,en]),/₪|\$|شيكل|السعر|شريك|\bprice|partner|book now|available now/i);
+});
+
+test('finder offers exactly the categories in the guide and supported time filters',()=>{
+ const optionValues=id=>[...home.match(new RegExp('<select id="'+id+'">([\\s\\S]*?)</select>'))[1].matchAll(/value="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(optionValues('findCategory'),['all',...new Set(routes.map(r=>r.type.en))]);
+ assert.deepEqual(optionValues('findDuration'),['all','short','medium']);
+ assert.match(home,/new URLSearchParams\(\{lang,category:category.value,duration:duration.value\}\)/);
 });

@@ -89,7 +89,7 @@ test('journey assessment and export do not imply field readiness, travel time or
 test('accessible journey controls and explanation are part of the same guide',()=>{
  assert.match(html,/id="journeyGoal"/);assert.match(html,/id="journeyTime"/);assert.match(html,/id="journeySummary"[^>]*aria-live="polite"/);
  assert.match(html,/renderJourney\(\);\s*}\s*function renderChecks/);
- assert.match(html,/Transfer times, cost, host availability and access suitability are not calculated/);
+ assert.match(html,/Transfer times, cost, host availability and access suitability are not included/);
 });
 
 test('family-specific concept is not suggested automatically for an unspecified audience',()=>{
@@ -172,3 +172,5 @@ test('export keeps part order, status and unknown duration, and contains only th
  const pair=model.exportPlan(routes,[story(ids[0]),activity(ids[0])],'en',[],planWords);
  assert.match(pair,/min: 90\n/);assert.match(pair,/90 min — counted once/);
 });
+
+test('catalogue deep-link filters are allowlisted and do not accept arbitrary text',()=>{assert.deepEqual(plain(model.normaliseFilters(routes,'short','Story')),{duration:'short',category:'Story'});assert.deepEqual(plain(model.normaliseFilters(routes,'wrong','EIZ-ROUTE-001')),{duration:'all',category:'all'});assert.deepEqual(plain(model.normaliseFilters(routes,null,null)),{duration:'all',category:'all'});});

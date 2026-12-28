@@ -13,12 +13,25 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,
 h1,h2,h3,p,ul,ol{margin:0;padding:0}
 ul,ol{list-style:none}
 a{color:var(--olive);text-underline-offset:4px;touch-action:manipulation}
-a:focus-visible,button:focus-visible{outline:3px solid #986020;outline-offset:4px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #986020;outline-offset:4px}
 .wrap{width:min(1080px,calc(100% - 36px));margin-inline:auto}
 .skip{position:absolute;inset-inline-start:14px;top:-100px;padding:10px;background:white;z-index:2}
 .skip:focus{top:8px}
 
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.topbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px 24px;min-height:76px}
+.nav{display:flex;justify-content:center;gap:6px 18px;flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.92rem;font-weight:700;text-decoration:none}
+.nav a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+.finder{margin-block:0 22px;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:0 8px 28px #172a250a}
+.finder h2{font-size:1.3rem;margin-block-end:6px}
+.finder-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin-block-start:18px}
+.finder label{display:grid;gap:6px;font-size:.9rem;font-weight:700;min-width:0}
+.finder select{width:100%;min-height:50px;border:1px solid #aeb9af;border-radius:10px;background:white;color:var(--ink);padding:8px 12px;font:inherit}
+.finder .button{white-space:nowrap}
+@media(max-width:820px){.topbar{grid-template-columns:1fr auto;padding-block:9px;gap:4px 12px}.nav{grid-column:1/-1;grid-row:2;justify-content:start;gap:0 16px}.wordmark{grid-column:1;grid-row:1}#lang{grid-column:2;grid-row:1}.finder-grid{grid-template-columns:1fr 1fr}.finder-grid .button{grid-column:1/-1}}
+@media(max-width:420px){.finder-grid{grid-template-columns:1fr}.nav{column-gap:12px}.nav a{font-size:.84rem}}
+@media print{.nav,.finder{display:none!important}}
 .wordmark{direction:ltr;font-weight:800;letter-spacing:2px;color:var(--ink)}
 .wordmark span{color:#7d5320;font-weight:600}
 #lang{min-height:44px;padding:7px 18px;border:1px solid #aeb9af;border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
@@ -86,14 +99,14 @@ section.block{padding-block-start:46px}
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">انتقل للمحتوى</a>
-<header class="wrap topbar"><span class="wordmark">SENSE <span>ROUTES</span></span><button id="lang" type="button" lang="en" hidden>English</button></header>
+<header class="wrap topbar"><span class="wordmark">SENSE <span>ROUTES</span></span><nav class="nav" aria-label="SENSE Routes"><a href="./field-guide.html#experiences" data-t="navExplore">التجارب</a><a href="./field-guide.html#builder" data-t="navBuilder">صمّم رحلتك</a><a href="./field-guide.html#itinerary" data-t="navPlan">خطتي</a><a href="./experience-passport.html" data-t="navPassport">الجواز</a></nav><button id="lang" type="button" lang="en" hidden>English</button></header>
 <main id="main" class="wrap" tabindex="-1">
 <section class="hero">
 <div>
 <p class="place" data-t="place">العيزرية، فلسطين</p>
 <h1 data-t="title">العيزرية على مهل</h1>
-<p class="lead" data-t="lead">ست أفكار لتجارب بين الحكاية والحجر والمائدة. اقرأ ما يثير فضولك، واجمع منه خطة ليومك، واحتفظ بها على جهازك.</p>
-<div class="actions"><a class="button primary" href="./field-guide.html" data-t="open">افتح الدليل</a><a class="button" href="./experience-passport.html" data-t="passport">جواز التجربة</a></div>
+<p class="lead" data-t="lead">بين الحكاية والحجر والمائدة، اكتشف ما يستحق أن تعرفه عن العيزرية. اختر ما يثير فضولك واجمعه في خطة خاصة بك.</p>
+<div class="actions"><a class="button primary" href="./field-guide.html" data-t="open">استكشف التجارب</a><a class="button" href="./experience-passport.html" data-t="passport">جواز التجربة</a></div>
 </div>
 <svg class="art" viewBox="0 0 400 480" aria-hidden="true" focusable="false">
 <rect width="400" height="480" fill="#f0dfbf"/>
@@ -112,7 +125,15 @@ section.block{padding-block-start:46px}
 </svg>
 </section>
 
-<aside class="sample" aria-labelledby="sampleTitle"><strong id="sampleTitle" data-t="sampleTitle">نسخة تجريبية للقراءة والتخطيط</strong><p data-t="sample">هذه عينة تحريرية. لم نتحقق ميدانيًا من إمكانية الوصول، ولا يمكن الحجز من هنا. اسأل محليًا قبل أن تذهب.</p></aside>
+<section class="finder" id="finder" aria-labelledby="finderTitle" hidden>
+<h2 id="finderTitle" data-t="finderTitle">ماذا تحب أن تكتشف؟</h2>
+<p class="sub" data-t="finderText">اختر نوع التجربة والوقت المتاح لتجد الأفكار التي تناسب يومك.</p>
+<div class="finder-grid">
+<label for="findCategory"><span data-t="findCategory">نوع التجربة</span><select id="findCategory"><option value="all" data-t="allTypes">كل الأنواع</option><option value="Walk" data-t="t1">مشي</option><option value="Story" data-t="t2">قصة</option><option value="Workshop" data-t="t3">ورشة</option><option value="Food" data-t="t4">طعام</option><option value="Nature" data-t="t5">طبيعة</option><option value="Family" data-t="t6">عائلة</option></select></label>
+<label for="findDuration"><span data-t="findDuration">مدة النشاط التقديرية</span><select id="findDuration"><option value="all" data-t="anyDuration">أي مدة</option><option value="short" data-t="shortDuration">أقل من ساعة</option><option value="medium" data-t="mediumDuration">من ساعة إلى ساعتين</option></select></label>
+<a class="button primary" id="findExperiences" href="./field-guide.html#experiences" data-t="findGo">اعرض التجارب</a>
+</div></section>
+<aside class="sample" aria-labelledby="sampleTitle"><strong id="sampleTitle" data-t="sampleTitle">قبل أن تنطلق</strong><p data-t="sample">هذا دليل للاكتشاف والتخطيط، وليس خدمة حجز. لم تُؤكّد إمكانية الوصول أو توافر المضيفين ميدانيًا؛ تحقّق من التفاصيل محليًا قبل الزيارة.</p></aside>
 
 <section class="block" aria-labelledby="stagesTitle">
 <h2 id="stagesTitle" data-t="stagesTitle">من أين تحب أن تبدأ؟</h2>
@@ -143,9 +164,12 @@ section.block{padding-block-start:46px}
 // the language travels to the guide and the passport in the link itself (?lang=).
 const en={
  skip:'Skip to content',place:'Al-Eizariya, Palestine',title:'Al-Eizariya, unhurried',
- lead:'Six ideas for experiences, through stories, stone and shared food. Read what makes you curious, gather it into a plan for your day, and keep it on your device.',
- open:'Open the guide',passport:'Experience passport',
- sampleTitle:'A trial version for reading and planning',sample:'This is an editorial sample. We have not checked access on the ground, and you cannot book here. Ask locally before you go.',
+ lead:'Through stories, stone and shared food, discover what makes Al-Eizariya worth getting to know. Follow your curiosity and create your own day plan.',
+ navExplore:'Experiences',navBuilder:'Design your trip',navPlan:'My plan',navPassport:'Passport',
+ open:'Explore experiences',passport:'Experience passport',
+ finderTitle:'What would you like to discover?',finderText:'Choose an experience type and the time available to find ideas for your day.',
+ findCategory:'Experience type',allTypes:'All types',findDuration:'Estimated activity time',anyDuration:'Any duration',shortDuration:'Under an hour',mediumDuration:'One to two hours',findGo:'Show experiences',
+ sampleTitle:'Before you set out',sample:'This is a discovery and planning guide, not a booking service. On-the-ground access and host availability have not been confirmed; check locally before visiting.',
  stagesTitle:'Where would you like to start?',stagesText:'Take a story from one experience and an activity from another, and arrange them in a single plan.',
  discover:'Discover',discoverText:'Begin with a story from the place.',discoverGo:'Read the story',
  explore:'Explore',exploreText:'Notice the stone, the light and the quiet.',exploreGo:'Look closer',
@@ -160,17 +184,23 @@ const en={
 const texts=[...document.querySelectorAll('[data-t]')],ar=Object.fromEntries(texts.map(e=>[e.dataset.t,e.textContent]));
 const titles={ar:document.title,en:'SENSE Routes | Al-Eizariya, unhurried'},button=document.getElementById('lang');
 let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'ar';
+const category=document.getElementById('findCategory'),duration=document.getElementById('findDuration');
+function updateFinder(){
+ const params=new URLSearchParams({lang,category:category.value,duration:duration.value});
+ document.getElementById('findExperiences').setAttribute('href','./field-guide.html?'+params.toString()+'#experiences');
+}
+category.addEventListener('change',updateFinder);duration.addEventListener('change',updateFinder);
 function render(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=titles[lang];
  for(const e of texts)e.textContent=(lang==='ar'?ar:en)[e.dataset.t];
  for(const a of document.querySelectorAll('a[href^="./"]'))a.setAttribute('href',a.getAttribute('href').replace(/\.html(\?lang=\w+)?/,'.html?lang='+lang));
- button.textContent=lang==='ar'?'English':'العربية';button.lang=lang==='ar'?'en':'ar';
+ button.textContent=lang==='ar'?'English':'العربية';button.lang=lang==='ar'?'en':'ar';updateFinder();
 }
 button.addEventListener('click',()=>{
  lang=lang==='ar'?'en':'ar';render();
  try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}
 });
-button.hidden=false;render();
+button.hidden=false;document.getElementById('finder').hidden=false;render();
 </script>
 </body>
 </html>
