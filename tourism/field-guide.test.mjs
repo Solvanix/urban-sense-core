@@ -119,3 +119,56 @@ test('access questions have stable provider IDs, fail closed, deduplicate and ne
  assert.deepEqual(plain(model.accessQuestionList({diagnosis:'private-fixture'})),[]);
  assert.doesNotMatch(JSON.stringify(model.normaliseState({accessSelected:['step-free']},ids,checks)),/step-free|accessSelected/);
 });
+
+
+const story=id=>id+':story',activity=id=>id+':activity';
+const planWords={notice:'draft only',stops:'items',minutes:'min',evidence:'check',checkTitle:'prep',checkWarning:'not safe',privacy:'local',storyPart:'Story',activityPart:'Activity',unknownTime:'no recorded duration',sharedTime:'counted once',unknownParts:'untimed parts',unknownTotal:'Unknown'};
+test('every part comes from existing bilingual editorial text and has a stage',()=>{
+ assert.equal(model.planKeys(routes).length,18);
+ for(const r of routes){assert.ok(model.stages.includes(model.stageOf(r)));for(const kind of model.partKinds)for(const lang of ['ar','en'])assert.ok(r[model.partField[kind]][lang]);}
+});
+test('plan combines parts of different experiences and rejects duplicates, unknown and paused entries',()=>{
+ let plan=[];for(const key of [story(ids[1]),activity(ids[0]),story(ids[1]),'foreign',ids[0]+':price',ids[0]+':story:x'])plan=model.planAdd(routes,plan,key);
+ assert.deepEqual(plain(plan),[story(ids[1]),activity(ids[0])]);
+ const paused=[{...routes[0],accessStatus:'paused'}];
+ assert.deepEqual(plain(model.planAdd(paused,[],story(ids[0]))),[]);
+ assert.deepEqual(plain(model.planItems(paused,[ids[0]])),[]);
+});
+test('a full experience and its own parts are never planned together',()=>{
+ const plan=[story(ids[0]),story(ids[1]),activity(ids[0])];
+ assert.deepEqual(plain(model.planAdd(routes,plan,ids[0])),[ids[0],story(ids[1])]);
+ assert.deepEqual(plain(model.planAdd(routes,[ids[0]],story(ids[0]))),[ids[0]]);
+ assert.deepEqual(plain(model.normaliseState({selected:[story(ids[0]),ids[0],story(ids[1]),story(ids[1])]},model.planKeys(routes),checks).selected),[ids[0],story(ids[1])]);
+ assert.equal(plan.length,3);
+});
+test('reordering moves one entry, respects the edges and does not mutate the plan',()=>{
+ const plan=[ids[0],story(ids[1]),ids[2]];
+ assert.deepEqual(plain(model.planMove(plan,ids[2],-1)),[ids[0],ids[2],story(ids[1])]);
+ assert.deepEqual(plain(model.planMove(plan,ids[0],1)),[story(ids[1]),ids[0],ids[2]]);
+ for(const [key,step] of [[ids[0],-1],[ids[2],1],['foreign',1],[ids[0],NaN]])assert.deepEqual(plain(model.planMove(plan,key,step)),plan);
+ assert.deepEqual(plan,[ids[0],story(ids[1]),ids[2]]);
+});
+test('duration total uses recorded whole-experience minutes only, once, and never splits them',()=>{
+ assert.deepEqual(plain(model.planTotals(routes,[])),{entries:0,minutes:0,unknown:0});
+ assert.deepEqual(plain(model.planTotals(routes,[story(ids[0])])),{entries:1,minutes:0,unknown:1});
+ assert.deepEqual(plain(model.planTotals(routes,[ids[1],story(ids[0])])),{entries:2,minutes:45,unknown:1});
+ assert.deepEqual(plain(model.planTotals(routes,[story(ids[0]),ids[1],activity(ids[0])])),{entries:3,minutes:135,unknown:0});
+ const untimed=routes.map(r=>r.id===ids[0]?{...r,minutes:undefined}:r);
+ assert.deepEqual(plain(model.planTotals(untimed,[ids[0],ids[1]])),{entries:2,minutes:45,unknown:1});
+});
+test('journey value counts an experience once and declares parts without a duration',()=>{
+ const a=model.journeyAnalysis(routes,[story(ids[1]),ids[2]],'balanced',120);
+ assert.deepEqual(plain(a.counts),{Discover:1,Explore:0,Experience:1});
+ assert.equal(a.used,60);assert.equal(a.unknown,1);assert.notEqual(a.suggestion?.id,ids[1]);
+ const pair=model.journeyAnalysis(routes,[story(ids[1]),activity(ids[1])],'balanced',120);
+ assert.equal(pair.counts.Discover,1);assert.equal(pair.used,45);assert.equal(pair.unknown,0);
+});
+test('export keeps part order, status and unknown duration, and contains only the chosen part',()=>{
+ const out=model.exportPlan(routes,[activity(ids[2]),story(ids[0])],'en',[],planWords);
+ assert.ok(out.indexOf(routes[2].title.en+' — Activity — no recorded duration')<out.indexOf(routes[0].title.en+' — Story — no recorded duration'));
+ assert.match(out,/items: 2\nmin: Unknown\nuntimed parts: 2/);
+ assert.ok(out.includes(routes[0].status.en)&&out.includes(routes[0].evidence.en)&&out.includes(routes[0].description.en));
+ assert.ok(!out.includes(routes[0].activity.en));assert.doesNotMatch(out,/\b(60|90) min/);
+ const pair=model.exportPlan(routes,[story(ids[0]),activity(ids[0])],'en',[],planWords);
+ assert.match(pair,/min: 90\n/);assert.match(pair,/90 min — counted once/);
+});

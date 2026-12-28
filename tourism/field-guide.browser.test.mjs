@@ -164,3 +164,96 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+test("SENSE Routes plan builder — parts, order, durations, language and accessibility privacy", async () => {
+  const guide = new URL("./field-guide.html", import.meta.url).href;
+  const browser = await chromium.launch({ headless: true, ...(process.env.SENSE_CHROMIUM_PATH ? { executablePath: process.env.SENSE_CHROMIUM_PATH } : {}), args: ['--no-sandbox'] });
+  try {
+    if (snapshotDir) await fs.mkdir(snapshotDir, { recursive: true });
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 640 }]) {
+      const context = await browser.newContext({ viewport, acceptDownloads: true });
+      try {
+        const page = await context.newPage();
+        const errors = [], requests = [];
+        page.on("pageerror", (error) => errors.push(error.message));
+        page.on("request", (request) => { if (!/^(file|blob|data):/.test(request.url())) requests.push(request.url()); });
+        const part = (id, kind) => page.locator(`[data-part="EIZ-ROUTE-00${id}:${kind}"]`);
+        const open = (id) => page.locator("#builder details", { has: part(id, "story") }).locator("summary").click();
+        const order = () => page.locator("#planList li").evaluateAll((rows) => rows.map((row) => row.dataset.planKey.replace("EIZ-ROUTE-00", "")));
+        const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+        await page.goto(guide);
+        assert.equal(await page.locator("#empty").isVisible(), true);
+        assert.equal(await page.locator("#export").isDisabled(), true);
+        assert.equal(await page.locator("#unknownTime").isVisible(), false);
+        assert.deepEqual(await page.locator("#builderStages h3").allTextContents(), ["1. Discover · اكتشف", "2. Explore · استكشف", "3. Experience · عش التجربة"]);
+
+        for (const id of [2, 1, 3]) await open(id);
+        await part(2, "story").click();
+        assert.equal(await page.evaluate(() => document.activeElement.dataset.part), "EIZ-ROUTE-002:story");
+        await part(1, "activity").click();
+        assert.deepEqual(await order(), ["2:story", "1:activity"]);
+        assert.equal(await value(page, "#totalMinutes"), "غير معروفة");
+        assert.match(await value(page, "#unknownTime"), /2$/);
+        assert.match(await value(page, "#planList li:first-child"), /القصة.*غير مسجّلة.*تصور تحريري/);
+        await page.locator('[data-route="EIZ-ROUTE-003"]').click();
+        assert.equal(await value(page, "#totalMinutes"), "60");
+        assert.equal(await part(3, "story").isDisabled(), true);
+        assert.equal(await fits(), true);
+        if (snapshotDir) for (const [id, name] of [["#builder", "builder"], ["#itinerary", "plan"]]) await page.locator(id).screenshot({ path: path.join(snapshotDir, name + "-ar-" + viewport.width + ".png") });
+
+        const row = page.locator('[data-plan-key="EIZ-ROUTE-003"]');
+        await row.locator('[data-move="-1"]').focus();
+        await page.keyboard.press("Enter");
+        assert.deepEqual(await order(), ["2:story", "3", "1:activity"]);
+        assert.match(await value(page, "#live"), /الموضع 2 من 3/);
+        await page.keyboard.press("Enter");
+        assert.deepEqual(await order(), ["3", "2:story", "1:activity"]);
+        assert.equal(await row.locator('[data-move="-1"]').isDisabled(), true);
+        assert.equal(await page.evaluate(() => document.activeElement.dataset.move), "1");
+        const box = await row.locator('[data-move="1"]').boundingBox();
+        assert.ok(box.width >= 44 && box.height >= 44);
+
+        await page.locator("#lang").click();
+        assert.equal(await page.locator("html").getAttribute("dir"), "ltr");
+        assert.deepEqual(await order(), ["3", "2:story", "1:activity"]);
+        assert.match(await value(page, "#planList"), /The key to the old house — Story.*no recorded duration/);
+        assert.match(await value(page, "#journeySummary"), /excludes parts with no recorded duration: 2/);
+        assert.equal(await fits(), true);
+        if (snapshotDir) for (const [id, name] of [["#builder", "builder"], ["#itinerary", "plan"]]) await page.locator(id).screenshot({ path: path.join(snapshotDir, name + "-en-" + viewport.width + ".png") });
+
+        for (const input of await page.locator("#accessChoices input").all()) await input.check();
+        await part(1, "activity").click();
+        await part(1, "activity").click();
+        const stored = await page.evaluate(() => ({ local: { ...localStorage }, session: { ...sessionStorage }, cookie: document.cookie, hash: location.hash + location.search }));
+        assert.deepEqual(Object.keys(stored.local), ["sense.routes.field-guide.v1"]);
+        assert.deepEqual(JSON.parse(stored.local["sense.routes.field-guide.v1"]), { lang: "en", selected: ["EIZ-ROUTE-003", "EIZ-ROUTE-002:story", "EIZ-ROUTE-001:activity"], checks: [] });
+        assert.deepEqual([stored.session, stored.cookie, stored.hash], [{}, "", ""]);
+        const questions = await page.evaluate(() => GuideModel.accessQuestions.flatMap((q) => [q.id, q.ar, q.en]));
+        const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#export").click()]);
+        const exported = await fs.readFile(await download.path(), "utf8");
+        for (const question of questions) assert.ok(!exported.includes(question), question);
+        assert.match(exported, /plan items: 3\nestimated minutes \(excluding travel\): 60\nParts with no recorded duration, not in the total: 2/);
+        assert.ok(exported.indexOf("Draw your human map") < exported.indexOf("The key to the old house — Story"));
+        assert.doesNotMatch(exported, /undefined|null|NaN/);
+        await page.emulateMedia({ media: "print" });
+        assert.equal(await page.locator("#builder").isVisible(), false);
+        assert.equal(await page.locator(".access-questions").isVisible(), false);
+        assert.equal(await page.locator("#planList .item").count(), 3);
+        await page.emulateMedia({ media: "screen" });
+
+        await page.reload();
+        assert.deepEqual(await order(), ["3", "2:story", "1:activity"]);
+        assert.equal(await page.locator("#accessChoices input:checked").count(), 0);
+        await page.locator('[data-route="EIZ-ROUTE-001"]').click();
+        assert.deepEqual(await order(), ["3", "2:story", "1"]);
+        assert.equal(await value(page, "#totalMinutes"), "150");
+        while (await page.locator("#planList li").count()) await page.locator("#planList li").first().locator("button").last().click();
+        assert.equal(await page.locator("#empty").isVisible(), true);
+        assert.equal(await page.locator("#export").isDisabled(), true);
+        assert.equal(await value(page, "#totalMinutes"), "0");
+        assert.deepEqual(errors, []);
+        assert.deepEqual(requests, []);
+      } finally { await context.close(); }
+    }
+  } finally { await browser.close(); }
+});
