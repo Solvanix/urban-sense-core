@@ -46,3 +46,76 @@ test('persistent fallback warning survives itinerary updates',()=>{
 });
 
 test('visitor home keeps unconnected booking and operation navigation off the public surface',()=>{const home=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');assert.doesNotMatch(home,/booking-contact|booking-form|تابع البناء على GitHub|sense-navigation\.js|نسخة GitHub Pages/);assert.match(home,/href="\.\/field-guide\.html"/);});
+
+test('journey value analysis uses only selected canonical IDs, no duplicates',()=>{
+ const a=model.journeyAnalysis(routes,[ids[1],ids[1],ids[2],'invalid'],'learning',180);
+ assert.deepEqual(plain(a.counts),{Discover:1,Explore:0,Experience:1});
+ assert.equal(a.used,105);assert.equal(a.remaining,75);assert.equal(a.unverified,2);
+ assert.deepEqual(plain(a.values),['heritage','learning','local']);
+ assert.ok(a.items.every(x=>!x.ready));
+});
+test('journey suggestion respects remaining activity time and interest',()=>{
+ const a=model.journeyAnalysis(routes,[ids[1]],'learning',120);
+ assert.equal(a.suggestion.id,ids[2]);assert.equal(a.suggestion.minutes,60);
+ assert.ok(a.suggestion.values.includes('learning'));assert.ok(a.suggestion.newStage);
+ assert.equal(a.used,45);assert.equal(a.remaining,75);
+});
+test('journey reports overrun and does not propose unavailable time',()=>{
+ const a=model.journeyAnalysis(routes,[ids[0],ids[3]],'balanced',120);
+ assert.equal(a.over,true);assert.equal(a.remaining,-90);assert.equal(a.suggestion,null);
+});
+test('journey avoids unknown and paused concepts and handles invalid settings',()=>{
+ const fake={id:'PAUSED',type:{en:'Story'},minutes:10,status:'paused'};
+ const a=model.journeyAnalysis([...routes,fake],['PAUSED','unknown'],'invalid',-1);
+ assert.equal(a.limit,240);assert.equal(a.goal,'balanced');assert.equal(a.items.length,0);
+ assert.notEqual(a.suggestion?.id,'PAUSED');
+});
+test('journey adds a missing stage for the varied goal, without replacing selected experience',()=>{
+ const selected=[ids[1]];
+ const a=model.journeyAnalysis(routes,selected,'balanced',240);
+ assert.notEqual(a.suggestion.stage,'Discover');
+ assert.deepEqual(selected,[ids[1]]);
+ assert.ok(!selected.includes(a.suggestion.id));
+});
+test('journey assessment and export do not imply field readiness, travel time or price',()=>{
+ const a=model.journeyAnalysis(routes,[ids[1]],'learning',120);
+ const w={title:'Journey value',goal:'Interest',time:'Activity time',learning:'Learning',heritage:'Heritage',mins:'min',left:'Remaining',over:'Over',value:'Intended value',editorial:'Not measured',limits:'No transfer time, cost or confirmed access'};
+ const output=model.exportPlan(routes,[ids[1]],'en',[],{notice:'draft only',stops:'stops',minutes:'minutes',evidence:'evidence',checkTitle:'prep',checkWarning:'not safe',privacy:'local'},{analysis:a,words:w});
+ assert.match(output,/Intended value: Heritage · Learning/);
+ assert.match(output,/No transfer time, cost or confirmed access/);
+ assert.match(output,/Remaining: 75 min/);
+ assert.equal(a.unverified,1);
+});
+test('accessible journey controls and explanation are part of the same guide',()=>{
+ assert.match(html,/id="journeyGoal"/);assert.match(html,/id="journeyTime"/);assert.match(html,/id="journeySummary"[^>]*aria-live="polite"/);
+ assert.match(html,/renderJourney\(\);\s*}\s*function renderChecks/);
+ assert.match(html,/Transfer times, cost, host availability and access suitability are not calculated/);
+});
+
+test('family-specific concept is not suggested automatically for an unspecified audience',()=>{
+ const a=model.journeyAnalysis(routes,[ids[1]],'learning',120);
+ assert.notEqual(a.suggestion.id,ids[5]);
+ const family=model.journeyAnalysis(routes,[],'family',120);
+ assert.equal(family.suggestion.id,ids[5]);
+});
+
+test('editorial review note never implies current access, in Arabic and English',()=>{
+ assert.equal(model.reviewNote(data.reviewed,'en'),'Editorial content review: 2026-09-15. This does not confirm current field access.');
+ assert.match(model.reviewNote(data.reviewed,'ar'),/2026-09-15.*ليس تحققًا ميدانيًا/);
+ for(const date of [undefined,null,'2026-02-30','2026-13-01','today','<img>'])assert.match(model.reviewNote(date,'en'),/date not recorded.*does not confirm current field access/);
+ assert.match(html,/id="reviewDate"/);
+});
+test('itinerary export retains editorial date and no current access claim',()=>{
+ const w={notice:'draft only',stops:'stops',minutes:'min',evidence:'check',checkTitle:'prep',checkWarning:'not safe',privacy:'local'};
+ const output=model.exportPlan(routes,[ids[0]],'en',[],w,undefined,data.reviewed);
+ assert.match(output,/Editorial content review: 2026-09-15\. This does not confirm current field access\./);
+});
+
+test('access questions have stable provider IDs, fail closed, deduplicate and never infer suitability',()=>{
+ assert.deepEqual(plain(model.accessQuestions.map(q=>q.id)),['step-free','distance-info','rest-seating','accessible-toilet','low-noise','accessible-transport','communication']);
+ const list=plain(model.accessQuestionList(['rest-seating','rest-seating','unknown','step-free']));
+ assert.deepEqual(list.map(q=>q.id),['step-free','rest-seating']);
+ assert.ok(list.every(q=>q.status==='unknown'&&q.ar&&q.en));
+ assert.deepEqual(plain(model.accessQuestionList({diagnosis:'private-fixture'})),[]);
+ assert.doesNotMatch(JSON.stringify(model.normaliseState({accessSelected:['step-free']},ids,checks)),/step-free|accessSelected/);
+});
