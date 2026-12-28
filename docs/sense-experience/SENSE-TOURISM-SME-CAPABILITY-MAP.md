@@ -86,3 +86,14 @@ The existing Business Management Workbench in draft PR #33 now includes an origi
 - User-entered notes must not include confidential records or personal data. The current PR's authentication and publication gates remain in force.
 
 Implementation: `apps/sense-experience/src/providerReadiness.ts`, `apps/sense-experience/src/ui/ProviderReadinessPanel.tsx`, integrated in `BusinessManagementWorkbench.tsx`; tests: `apps/sense-experience/tests/providerReadiness.test.ts`. Full CI and practical browser checks must precede release. No deployment, paid API or server was added.
+
+
+### Review follow-up / local safety and handoff
+
+The independent Claude review of #33 / #94 identified that a punctuation-only self-note could hide a priority-zero item, and that exporting a whole business plan is inappropriate for a reviewer who does not need private financial fields. The implementation keeps all priority-zero items explicitly pending human review; no reviewer status can be set in this local surface. Reference text needs at least three letters/digits to count as a self-recorded reference, not as verified evidence.
+
+The additive `reviewOffer` fields store an offer kind (product/service or experience), title and non-confidential description alongside the local plan. The separate `sense.provider-offer-review.v1` JSON packet is built from an allowlist of scope fields and check statuses; references are opted out by default and may be intentionally included only after a new preview. It never pulls structured budget, funding, earnings or cash fields. Manually entered text still requires user redaction. The packet contains no authority to publish and marks accessibility unknown pending review. This is a preparation/handoff format, not reviewer submission, linked catalog creation, or integration with #94. A structured accessibility contract and reviewer-controlled persistence remain next.
+
+Each check now displays an original SENSE planning phase and thematic basis (Maharat M3/M4/M5, Switchers Access to Market where relevant, or SENSE sector-specific controls). This is traceability to themes, not copied curriculum or authorization to redistribute course material. Existing course audit notes require rights/provenance review before public republication.
+
+The storage protection from draft PR #55 is incorporated into #33 without merging into main. The workbench keeps failed writes in the current draft, blocks overwriting unreadable stored records, and allows a separate unsaved-draft export. Browser verification uses the pinned Ubuntu 24.04 / Playwright Chromium runner, covering desktop/mobile, local restore, separate review packet, failed-write draft export and invalid-storage protection. Real users, assistive technologies, authentication, rights and field evidence remain release gates.
