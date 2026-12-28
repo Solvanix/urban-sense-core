@@ -34,6 +34,7 @@ export type EvidenceNote = { status: EvidenceStatus; note: string };
 export type ProviderPlan = {
   sector: Sector; origin: Origin; markets: Market[]; stage: Stage;
   evidence: Record<string, EvidenceNote>;
+  reviewOffer: { kind: ReviewOfferKind; title: string; description: string };
 };
 export type Check = {
   id: string; title: string; action: string; group: string; priority: number;
@@ -133,12 +134,14 @@ export function normalizeProviderPlan(value: unknown): ProviderPlan {
     if (status !== "missing" || note.trim()) evidence[id] = { status, note };
   }
   const selected = Array.isArray(input.markets) ? input.markets : [];
+  const offer = record(input.reviewOffer);
   return {
     sector: validChoice(sectors, input.sector, "unspecified"),
     origin: validChoice(origins, input.origin, "unspecified"),
     markets: markets.map(([key]) => key).filter(key => selected.includes(key)),
     stage: validChoice(stages, input.stage, "idea"),
-    evidence
+    evidence,
+    reviewOffer: { kind: offer.kind === "experience" ? "experience" : "product", title: typeof offer.title === "string" ? offer.title.slice(0, 160) : "", description: typeof offer.description === "string" ? offer.description.slice(0, 1200) : "" }
   };
 }
 export function updateEvidence(value: unknown, id: string, change: Partial<EvidenceNote>): ProviderPlan {
@@ -151,8 +154,19 @@ export function reviewProviderPlan(value: unknown) {
   const plan = normalizeProviderPlan(value);
   const checks = scopedChecks(plan).map(item => {
     const evidence = plan.evidence[item.id] ?? { status: "missing", note: "" };
-    const documented = evidence.status === "documented" && evidence.note.trim().length > 0;
-    return { ...item, evidence, documented };
+    const referenceCharacters = evidence.note.match(/[\p{L}\p{N}]/gu)?.length ?? 0;
+    const documented = evidence.status === "documented" && referenceCharacters >= 3;
+    const requiresHumanReview = item.priority === 0;
+    const phase = item.id.endsWith(":demand") || item.id === "common:need" || item.id.includes(":customer") ? "فهم السوق"
+      : item.id === "common:test" || item.id.endsWith(":pilot") || item.id.endsWith(":prototype") ? "اختبار وتحسين"
+      : item.id === "common:brand" || item.id.endsWith(":channel") || item.id.startsWith("route:") ? "الوصول إلى السوق"
+      : "تصميم العرض وإدارة الأعمال";
+    const methodBasis = item.id === "common:position" || item.id === "common:brand" || item.id.endsWith(":channel") || item.id.startsWith("route:")
+      ? "SENSE · Access to Market / Maharat M4 (مواءمة أصلية)"
+      : item.id === "common:need" || item.id === "common:offer" || item.id === "common:test" || item.id.endsWith(":demand") || item.id.endsWith(":pilot")
+        ? "SENSE · Maharat M3 (مواءمة أصلية)"
+        : item.id === "common:economics" ? "SENSE · Maharat M5 (مواءمة أصلية)" : "SENSE · ضوابط خاصة بالقطاع";
+    return { ...item, evidence, documented, requiresHumanReview, phase, methodBasis };
   });
   const missingScope = [
     ...(plan.sector === "unspecified" ? ["حدد مجال المشروع."] : []),
@@ -170,5 +184,31 @@ export function reviewProviderPlan(value: unknown) {
     : plan.sector === "unspecified"
       ? "حدد القطاع لاقتراح مسار داخل منظومة SENSE."
       : "SENSE Commerce: حضّر ملف عرض منتج أو خدمة ومصادر الأدلة؛ ليس إدراجاً أو نشراً تلقائياً.";
-  return { plan, checks, missingScope, next, documentedCount: checks.filter(item => item.documented).length, stageHint: stageHint[plan.stage], senseFit };
+  const pendingHumanReview = checks.filter(item => item.requiresHumanReview);
+  return { plan, checks, missingScope, next, pendingHumanReview, documentedCount: checks.filter(item => item.documented).length, stageHint: stageHint[plan.stage], senseFit };
+}
+
+export type ReviewOfferKind = "product" | "experience";
+export function prepareProviderReviewPacket(value: unknown, offer: { kind: ReviewOfferKind; title: string; description: string; includeReferences: boolean }) {
+  const review = reviewProviderPlan(value);
+  const title = offer.title.trim().slice(0, 160);
+  const description = offer.description.trim().slice(0, 1200);
+  if ((offer.kind !== "product" && offer.kind !== "experience") || !title || !description) return null;
+  if (review.missingScope.length > 0) return null;
+  // Allowlist only the current scope and review fields; never spread a full business plan.
+  return {
+    schema: "sense.provider-offer-review.v1",
+    kind: offer.kind, title, description,
+    sector: review.plan.sector, origin: review.plan.origin, stage: review.plan.stage,
+    markets: [...review.plan.markets],
+    state: "awaiting-human-review",
+    publicationAuthorized: false,
+    accessibility: { status: "unknown-pending-review" },
+    evidence: review.checks.map(check => ({
+      id: check.id, title: check.title, phase: check.phase,
+      selfStatus: check.documented ? "self-documented" : check.evidence.status === "missing" ? "missing" : "planned-or-incomplete",
+      humanReview: check.requiresHumanReview ? "required-pending" : "not-reviewed",
+      ...(offer.includeReferences && check.evidence.note.trim() ? { reference: check.evidence.note.trim() } : {})
+    }))
+  };
 }
