@@ -22,16 +22,16 @@ async function begin(page, name) {
   await page.getByLabel("الغرض والنتيجة التي نريد تحقيقها").fill("خطة اختبار تجارية افتراضية");
 }
 async function fillProvider(page) {
-  await page.getByLabel("مجال المشروع").selectOption("apparel");
-  await page.getByLabel("بلد الانطلاق").selectOption("germany");
-  await page.getByLabel("مرحلة المشروع").selectOption("prototype");
+  await page.getByLabel("مجال المشروع", { exact: true }).selectOption("apparel");
+  await page.getByLabel("بلد الانطلاق", { exact: true }).selectOption("germany");
+  await page.getByLabel("مرحلة المشروع", { exact: true }).selectOption("prototype");
   await page.getByRole("checkbox", { name: "فلسطين", exact: true }).check();
   await page.getByRole("checkbox", { name: "ألمانيا", exact: true }).check();
   await page.locator("summary").filter({ hasText: "أساسيات المشروع" }).click();
   await page.getByLabel("حالة التوثيق: حاجة العميل والشريحة").selectOption("documented");
   await page.getByLabel("مرجع أو ملاحظة: حاجة العميل والشريحة").fill("مرجع اختبار افتراضي فقط");
 }
-test("bilingual market choices on the Arabic workbench, save and reopen, desktop and mobile", async () => {
+test("multi-market choices on the Arabic workbench, save and reopen, desktop and mobile", async () => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   try {
     const page = await context.newPage();
@@ -41,24 +41,37 @@ test("bilingual market choices on the Arabic workbench, save and reopen, desktop
     await fillProvider(page);
     assert.match(await page.locator(".provider-next").innerText(), /1 من /);
     assert.match(await page.locator(".provider-fit").innerText(), /SENSE Commerce/);
+    await page.getByLabel("اسم العرض للمراجعة").fill("علامة تجريبية");
+    await page.getByLabel("وصف مختصر غير سري").fill("نموذج عرض تجاري افتراضي");
+    await page.getByRole("button", { name: "معاينة ملف المراجعة" }).click();
+    const packet = JSON.parse(await page.locator(".provider-handoff pre").innerText());
+    assert.equal(packet.publicationAuthorized, false);
+    assert.equal(packet.state, "awaiting-human-review");
+    assert(!JSON.stringify(packet).includes("مرجع اختبار افتراضي فقط"));
+    const [reviewDownload] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "تأكيد وتنزيل مسودة المراجعة" }).click()]);
+    assert.deepEqual(JSON.parse(await readFile(await reviewDownload.path(), "utf8")), packet);
+    await page.getByLabel("وصف مختصر غير سري").fill("وصف محدث للعرض التجريبي");
+    assert.equal(await page.getByRole("button", { name: "تأكيد وتنزيل مسودة المراجعة" }).isEnabled(), false);
     if (output) await page.locator("section[aria-labelledby=provider-readiness-title]").screenshot({ path: join(output, "provider-desktop.png") });
     await page.getByRole("button", { name: "حفظ الخطة محلياً" }).click();
     assert.match(await page.locator(".biz-notice").innerText(), /حُفظت الخطة محلياً/);
     await page.reload();
     await page.getByRole("button", { name: "فتح وتعديل" }).click();
-    assert.equal(await page.getByLabel("مجال المشروع").inputValue(), "apparel");
-    assert.equal(await page.getByLabel("بلد الانطلاق").inputValue(), "germany");
+    assert.equal(await page.getByLabel("مجال المشروع", { exact: true }).inputValue(), "apparel");
+    assert.equal(await page.getByLabel("بلد الانطلاق", { exact: true }).inputValue(), "germany");
+    assert.equal(await page.getByLabel("اسم العرض للمراجعة").inputValue(), "علامة تجريبية");
+    assert.equal(await page.getByLabel("وصف مختصر غير سري").inputValue(), "وصف محدث للعرض التجريبي");
     assert.equal(await page.getByRole("checkbox", { name: "فلسطين", exact: true }).isChecked(), true);
     assert.equal(await page.getByRole("checkbox", { name: "ألمانيا", exact: true }).isChecked(), true);
     await page.locator("summary").filter({ hasText: "أساسيات المشروع" }).click();
     assert.equal(await page.getByLabel("مرجع أو ملاحظة: حاجة العميل والشريحة").inputValue(), "مرجع اختبار افتراضي فقط");
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, "mobile layout exceeds viewport");
-    await page.getByLabel("مجال المشروع").focus();
+    await page.getByLabel("مجال المشروع", { exact: true }).focus();
     await page.keyboard.press("Home");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
-    assert.equal(await page.getByLabel("مجال المشروع").inputValue(), "rural-tourism");
+    assert.equal(await page.getByLabel("مجال المشروع", { exact: true }).inputValue(), "rural-tourism");
     assert.match(await page.locator(".provider-fit").innerText(), /SENSE Routes/);
     if (output) await page.locator("section[aria-labelledby=provider-readiness-title]").screenshot({ path: join(output, "provider-mobile.png") });
     assert.deepEqual(errors, []);
@@ -105,5 +118,21 @@ test("invalid stored rows are not overwritten by a new plan", async () => {
     assert.equal(await page.getByLabel("اسم الخطة أو المشروع").inputValue(), "خطة يجب حمايتها");
     assert.equal(await page.evaluate(key => localStorage.getItem(key), storageKey), "[null]");
     assert.equal(await page.getByRole("button", { name: "تصدير الخطط JSON" }).isEnabled(), false);
+  } finally { await context.close(); }
+});
+
+test("self-recorded safety evidence always remains pending human review", async () => {
+  const context = await browser.newContext();
+  try {
+    const page = await context.newPage();
+    await begin(page, "مشروع أخضر تجريبي");
+    await page.getByLabel("مجال المشروع", { exact: true }).selectOption("biogas");
+    await page.locator("summary").filter({ hasText: "الحلول الخضراء والبيوغاز" }).click();
+    await page.getByLabel("حالة التوثيق: مراجعة السلامة والأدلة الفنية المؤهلة").selectOption("documented");
+    await page.getByLabel("مرجع أو ملاحظة: مراجعة السلامة والأدلة الفنية المؤهلة").fill(".");
+    assert.match(await page.locator(".provider-next").innerText(), /0 من /);
+    await page.getByLabel("مرجع أو ملاحظة: مراجعة السلامة والأدلة الفنية المؤهلة").fill("مرجع مراجعة تجريبي");
+    assert.match(await page.locator(".provider-next").innerText(), /1 من /);
+    assert.match(await page.locator(".provider-review-required").innerText(), /مراجعة السلامة.*لم يتحقق منه مراجع/s);
   } finally { await context.close(); }
 });
