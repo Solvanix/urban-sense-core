@@ -179,3 +179,7 @@ html[data-sense-contrast="high"] .sense-workspace .workspace-primary-metric{back
  .sense-workspace :is(.biz-nav,.m360-nav,.mt-nav,.do-nav){align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.sense-workspace *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.sense-workspace .workspace-metric-grid dl{margin:0}
+.sense-workspace .workspace-file-input{position:absolute;width:1px!important;height:1px!important;min-height:0!important;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sense-workspace .workspace-file-info strong,.sense-workspace .workspace-file-info small{text-align:start}

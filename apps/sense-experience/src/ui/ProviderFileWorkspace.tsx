@@ -8,7 +8,7 @@ const formats: Record<string, string> = {
   pdf:"application/pdf", json:"application/json", jpg:"image/jpeg", jpeg:"image/jpeg", png:"image/png", webp:"image/webp"
 };
 function formatBytes(size: number) {
-  if (size === 0) return "0 B";
+  if (size < 1024) return size + " B";
   return size < 1024 * 1024 ? (size / 1024).toFixed(1) + " KB" : (size / (1024 * 1024)).toFixed(1) + " MB";
 }
 function inspectType(file: File): string | null {
@@ -23,6 +23,7 @@ export function ProviderFileWorkspace() {
   const [dragging, setDragging] = useState(false);
   const [notice, setNotice] = useState("");
   const sequence = useRef(0);
+  const fileInput = useRef<HTMLInputElement>(null);
   const entries = useRef(new Map<number, { file: File; kind: string | null }>());
   const readers = useRef(new Map<number, FileReader>());
   useEffect(() => () => {
@@ -90,13 +91,14 @@ export function ProviderFileWorkspace() {
     <div className="workspace-file-drop" data-drag={dragging} onDragOver={e=>{e.preventDefault();setDragging(true);}} onDragLeave={e=>{if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget)) setDragging(false);}} onDrop={drop}>
       <strong>{dragging ? "أفلت الملفات هنا للقراءة المحلية" : "اسحب الملفات أو اخترها"}</strong>
       <p id="workspace-file-help">PDF، JSON، JPEG، PNG، WebP · حتى 6 ملفات، 8 MB لكل ملف.</p>
-      <input aria-label="اختيار ملفات المشروع للفحص المحلي" aria-describedby="workspace-file-help" type="file" multiple accept=".pdf,.json,.jpg,.jpeg,.png,.webp" onChange={e=>{if(e.target.files) add(e.target.files); e.target.value="";}}/>
+      <button type="button" className="primary" onClick={()=>fileInput.current?.click()}>اختيار الملفات من الجهاز</button>
+      <input className="workspace-file-input" ref={fileInput} tabIndex={-1} aria-label="اختيار ملفات المشروع للفحص المحلي" aria-describedby="workspace-file-help" type="file" multiple accept=".pdf,.json,.jpg,.jpeg,.png,.webp" onChange={e=>{if(e.target.files) add(e.target.files); e.target.value="";}}/>
     </div>
     {notice && <p className="workspace-file-status" role="status">{notice}</p>}
     {rows.length > 0 && <ul className="workspace-files" aria-label="الملفات المختارة">
       {rows.map(row=><li className="workspace-file" key={row.id} data-state={row.state}>
         {row.preview ? <img className="workspace-file-thumb" src={row.preview} alt="" onError={()=>change(row.id,{preview:undefined,detail:"تمت قراءة الملف محلياً، لكن تعذر عرض الصورة المصغرة."})}/> : <span className="workspace-file-type" aria-hidden="true">{row.kind.includes("/") ? row.kind.split("/").at(-1)?.toUpperCase() : "—"}</span>}
-        <div className="workspace-file-info"><strong dir="auto">{row.name}</strong><small dir="ltr">{row.kind} · {formatBytes(row.size)}</small>
+        <div className="workspace-file-info"><strong><bdi>{row.name}</bdi></strong><small><bdi>{row.kind}</bdi> · <bdi>{formatBytes(row.size)}</bdi></small>
           {row.state==="reading" && <><progress max={100} value={row.percent} aria-label={"تقدم قراءة "+row.name}/><small>{row.percent===undefined ? "جارٍ التحقق من حجم القراءة…" : row.percent+"%"}{row.remaining!==undefined ? " · زمن تقديري: "+row.remaining+" ث" : ""}</small></>}
           {row.state==="ready" && <small>100% · القراءة مكتملة</small>}
           <p className="workspace-file-status" data-state={row.state==="rejected"?"error":row.state} role="status">{row.detail}</p>
