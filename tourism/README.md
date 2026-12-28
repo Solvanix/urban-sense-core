@@ -111,3 +111,13 @@ Inspired by the general discovery principle in [Motion UI Interface's six UX com
 ### Editorial review date is not a live access check
 
 The guide displays its existing dataset review date next to the visitor's pre-travel notice, in Arabic and English, and includes it in the text itinerary export. Missing or invalid dates are declared unrecorded. The message does not convert an editorial source review into present-day field verification. It does not change route availability, booking state, local safety information or the underlying data. Print retains the notice. Model and browser regression tests cover the date, invalid dates, language switch and export.
+
+### Plan builder: Discover, Explore, Experience — draft
+
+The field guide lets a visitor collect parts of different experiences in the existing itinerary. It adds no new content: each of the six concepts offers its existing description as a **story** part and its existing activity text as an **activity** part, under the stage the concept already has in the journey assistant.
+
+- **One plan.** Full experiences and parts share the same ordered list and the same device storage key. Plans saved before this change still load. Entries can be moved earlier or later, and removed.
+- **No duplicates.** A part cannot be added twice, or next to the full experience that contains it. Adding the full experience replaces its parts.
+- **Durations.** The dataset records an estimated duration for a whole experience only, so a single part shows no duration and is counted separately from the total. When both parts of an experience are in the plan, its recorded duration is counted once. Travel time, prices, routes and bookings are not calculated.
+- **Status.** Every plan entry shows "Editorial concept" with its recorded access status, on screen, in the download and in print.
+- **Accessibility questions** remain in page memory only. Browser tests select all of them and check that storage, cookies, the URL and the download contain none.
