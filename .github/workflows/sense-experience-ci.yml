@@ -83,3 +83,16 @@ jobs:
           path: ${{ runner.temp }}/sense-provider-qa/
           retention-days: 14
           if-no-files-found: ignore
+
+      - name: Package isolated provider workspaces for private preview
+        if: github.event_name == 'pull_request'
+        run: |
+          pnpm exec vite build --config vite.provider-preview.config.ts
+          mv dist-provider-preview/provider-preview.html dist-provider-preview/index.html
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: sense-provider-interactive-preview
+          path: apps/sense-experience/dist-provider-preview/
+          retention-days: 14
+          if-no-files-found: error
