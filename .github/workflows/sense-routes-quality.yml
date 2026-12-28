@@ -5,6 +5,7 @@ on:
     paths:
       - 'tourism/**'
       - '.github/workflows/sense-routes-quality.yml'
+      - '.github/workflows/publish-index-pages.yml'
   workflow_dispatch:
 
 permissions:

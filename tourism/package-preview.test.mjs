@@ -32,3 +32,12 @@ test('package README explains opening, data and the missing migration in both la
  for(const text of [/افتح tourism\/index\.html/,/Double-click tourism\/index\.html/,/لا تنقل إلى هذه النسخة/,/not migrated/,/عينة تحريرية/,/editorial sample/])assert.match(readme,text);
 });
 test('an existing folder is never overwritten',()=>assert.throws(build,/Already exists/));
+
+test('Pages tourism deployment reuses the clean package and copies only visitor pages',()=>{
+ const workflow=fs.readFileSync(path.join(src,'../.github/workflows/publish-index-pages.yml'),'utf8');
+ assert.match(workflow,/sh tourism\/package-preview\.sh "\$RUNNER_TEMP\/sense-routes-pages"/);
+ assert.match(workflow,/rm -rf _site\/tourism/);
+ assert.match(workflow,/for page in index\.html field-guide\.html experience-passport\.html; do/);
+ assert.match(workflow,/cp "\$RUNNER_TEMP\/sense-routes-pages\/tourism\/\$page" "_site\/tourism\/\$page"/);
+ assert.doesNotMatch(workflow,/cp\s+-[^\n]*\s+tourism\/\.\s+_site\/tourism\//);
+});

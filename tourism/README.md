@@ -135,7 +135,7 @@ The field guide lets a visitor collect parts of different experiences in the exi
 
 `package-preview.sh` copies only the files named in its allowlist: `index.html`, `field-guide.html`, `experience-passport.html`, plus a generated `README.txt`. All drawings are original inline SVG, and text uses fonts already on the device. `package-preview.test.mjs` fails if any other file enters the package or a page refers to media, fonts or remote code.
 
-`media/hero.jpg`, `media/map.jpg` and `media/stone.jpg` stay in the repository as source history with unverified publication rights. No visitor page refers to them and the package leaves them out. `publish-index-pages.yml` copies the whole `tourism/` folder, so a future Pages deployment would still upload them; resolve that before any release.
+`media/hero.jpg`, `media/map.jpg` and `media/stone.jpg` stay in the repository as source history with unverified publication rights. No visitor page refers to them and the package leaves them out. The Pages workflow now builds the tested visitor-only package and copies only the three allowlisted HTML pages into `_site/tourism/`. Source media, datasets, internal reviewer pages, and test files are excluded from this tourism publication path. This corrects the previous whole-directory copy; it does not establish rights to the retained media or verify current field access. The trial is still a draft and is not approved for public release until the outstanding field-evidence and review gates are met.
 
 Build the folder, then open `tourism/index.html` inside it:
 
