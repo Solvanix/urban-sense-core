@@ -27,7 +27,7 @@ export function ProviderReadinessPanel({ value, onChange }: { value?: unknown; o
     patch({ markets: plan.markets.includes(market) ? plan.markets.filter(item => item !== market) : [...plan.markets, market] });
   }
   return <section className="biz-panel" aria-labelledby="provider-readiness-title">
-    
+
     <h2 id="provider-readiness-title">مساعد تطوير المشروع والوصول إلى الأسواق</h2>
     <p className="biz-muted">حدد مسار المشروع، ثم وثّق ما تعرفه وما يحتاج إلى اختبار. تحفظ الملاحظات مع خطة العمل على هذا الجهاز. لا تدخل بيانات تعريفية أو عقوداً أو أسراراً.</p>
     <div className="biz-grid">

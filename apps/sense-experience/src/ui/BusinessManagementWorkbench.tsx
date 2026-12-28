@@ -154,7 +154,7 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
   function addDigital() { set("digital", [...draft.digital, { process: "", problem: "", proposedTool: "", accessibility: "", status: "not_started" }]); }
 
   return <main className="sense-workspace biz-shell" dir="rtl" id="main-content">
-    
+
     <header className="biz-nav">
       <strong>SENSE · BUSINESS MANAGEMENT</strong>
       <div className="biz-nav-actions">
@@ -164,7 +164,7 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
       </div>
     </header>
     <section className="biz-wrap">
-      
+
       <h1>مختبر إدارة الأعمال والاستدامة المالية</h1>
       <p className="biz-muted">خطط للمشروع، وحدد جاهزيته، وراجع الميزانية والتمويل قبل اتخاذ القرار.</p>
       <div className="biz-note"><b>حدود النسخة:</b> أداة تخطيط محلية فقط. لا تمثل نظاماً محاسبياً، ولا طلب تمويل، ولا عقداً، ولا تكاملاً حياً. افصل المنحة عن الإيراد، والتمويل المطلوب أو الموافق عليه عن المبلغ المستلم فعلياً. لا تدخل بيانات شخصية أو أسراراً أو بيانات مصرفية.</div>

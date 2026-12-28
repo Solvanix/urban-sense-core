@@ -23,3 +23,7 @@ Design inspirations reviewed from Hamza Jilani / Plexable on Facebook: [dashboar
 ## Verification
 
 CI runs original provider browser tests, unit tests, TypeScript build, and a dedicated isolated preview browser check covering hierarchy, tabular digits, live values, period, local file success and independent rejection, mobile width, and the four included workspaces. Public release still requires accessibility and operational review, field evidence for tourism records, authorization and backend security.
+
+## Motion and feedback across products
+
+[Motion UI Interface, small interaction examples](https://www.facebook.com/reel/1458912596365958/) is a third design reference. The SENSE Routes guide and passport use original short transition curves keyed to real add/remove actions, a visible confirmation with exact count and destination, and reduced-motion alternatives in draft PR #94. Prefer this pattern for later commerce carts and submissions; use it only after confirmed local or server state, not just button press. Gesture actions must retain a button equivalent; do not animate every list or notification by default.

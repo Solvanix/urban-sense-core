@@ -73,10 +73,10 @@ export function MarketingPlanWorkbench({ onNavigate }: { onNavigate: (href: stri
   }
   const money = (value: number | null) => value === null ? "—" : value.toLocaleString("en-US", { maximumFractionDigits: 2 });
   return <main dir="rtl" id="main-content" className="sense-workspace m360-shell">
-    
+
     <header className="m360-nav"><b>SENSE · 360° MARKETING</b><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><button onClick={() => onNavigate("/إدارة-الأعمال")}>إدارة الأعمال M5</button><button onClick={() => onNavigate("/مختبر-الحملات")}>العودة إلى مختبر الحملات ↗</button></div></header>
     <section className="m360-wrap">
-      
+
       <h1>مخطط التسويق المتكامل 360°</h1>
       <p className="m360-muted">خطط برسالة موحدة عبر القنوات، وافصل بين سوق المؤسسات B2B وسوق الأفراد B2C. ضع الميزانية ومؤشرات الأداء قبل التنفيذ، ثم أدخل النتائج الفعلية عند توفرها.</p>
       <div className="m360-note"><b>حدود النسخة:</b> أداة تخطيط وقياس محلية. لا تنشر محتوى ولا تشغّل إعلانات ولا تتصل بـ CRM أو Analytics. لا تعتبر التوقعات نتائج، ولا تعتبر الإيرادات المدخلة إيرادات SENSE موثقة دون مستندات مستقلة.</div>

@@ -99,10 +99,10 @@ export function MarketTestWorkbench({ onNavigate }: { onNavigate: (href: string)
   }
 
   return <main className="sense-workspace market-test-shell" dir="rtl" id="main-content">
-    
+
     <header className="mt-nav"><strong>SENSE · MARKET TEST LAB</strong><button onClick={() => onNavigate("/")}>العودة للمنصة ↗</button></header>
     <section className="mt-wrap">
-      
+
       <h1>مختبر اختبار المنتج السياحي</h1>
       <p className="mt-intro">حوّل فكرة التجربة إلى فرضية قابلة للاختبار. حدّد من لديه المشكلة، وما العرض الذي ستختبره، وما الدليل الذي سيجعلك تستمر أو تعدّل أو تتوقف.</p>
       <div className="mt-boundary"><b>حدود النسخة الحالية:</b> هذه أداة تخطيط وتسجيل محلية فقط. لا ترسل استبيانات، ولا تجمع بيانات زوار، ولا تثبت وجود طلب أو استعداد للدفع. لا تُدخل بيانات شخصية حساسة أو معلومات اتصال لأشخاص.</div>

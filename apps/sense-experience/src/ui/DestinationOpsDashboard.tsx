@@ -100,7 +100,7 @@ export function DestinationOpsDashboard({ onNavigate }: { onNavigate: (href: str
   }
 
   return <main className="sense-workspace destination-ops" dir="rtl" id="main-content">
-    
+
     <header className="do-nav"><div className="do-brand">SENSE <small>DESTINATION OPERATIONS</small></div><button onClick={() => onNavigate("/")}>العودة إلى المنصة ↗</button></header>
     <section className="do-wrap">
       <div className="do-head"><div><p className="do-kicker">العيزرية · سجل محلي</p><h1>إدارة الوجهة</h1><p>مساحة تشغيل أولية لإدارة المعالم ومراجعة جاهزية بياناتها. أضف السجلات، راجع مصادرها، وتابع حالة كل سجل قبل أن يدخل تجربة الزائر.</p></div><div className="do-actions"><button className="do-btn" onClick={() => onNavigate("/سجل-الادعاءات")}>فتح سجل الادعاءات والمراجعة ↗</button><button className="do-btn" onClick={() => onNavigate("/مختبر-اختبار-السوق")}>مختبر اختبار السوق ↗</button><button className="do-btn" onClick={exportData}>تصدير السجلات JSON</button><button className="do-btn primary" onClick={() => setShowForm((value) => !value)}>+ إضافة معلم</button></div></div>
