@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: '22'
       - name: Run source and product tests
-        run: node --test tourism/field-guide.test.mjs tourism/experience-passport.test.mjs
+        run: node --test tourism/index.test.mjs tourism/field-guide.test.mjs tourism/experience-passport.test.mjs
       - name: Install pinned browser test tooling
         run: npm install --prefix "$RUNNER_TEMP/sense-browser" --no-save --package-lock=false playwright@1.58.2
       - name: Install Chromium
@@ -31,13 +31,14 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/sense-browser/node_modules
           SENSE_QA_OUTPUT: ${{ runner.temp }}/sense-routes-qa
         run: node --test tourism/field-guide.browser.test.mjs tourism/experience-passport.browser.test.mjs
-      - name: Package tested offline preview
-        run: |
-          out="$RUNNER_TEMP/sense-routes-preview"
-          mkdir -p "$out"
-          cp -R tourism "$out/tourism"
-          rm -f "$out/tourism/"*.test.mjs
-          printf '%s\n' 'Open tourism/field-guide.html directly for the bilingual offline planning guide. External source links require a connection. This is an editorial preview, not confirmed access, booking, or commercial distribution; verify image rights before commercial use.' > "$out/START-HERE.txt"
+      - name: Package offline preview
+        run: sh tourism/package-preview.sh "$RUNNER_TEMP/sense-routes-preview"
+      - name: Verify the packaged preview offline, from its entry page
+        env:
+          NODE_PATH: ${{ runner.temp }}/sense-browser/node_modules
+          SENSE_QA_OUTPUT: ${{ runner.temp }}/sense-routes-qa
+          SENSE_PREVIEW_DIR: ${{ runner.temp }}/sense-routes-preview/tourism
+        run: node --test tourism/index.browser.test.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: sense-routes-offline-preview

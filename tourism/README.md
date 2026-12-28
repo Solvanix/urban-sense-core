@@ -4,7 +4,7 @@
 
 ## مصدر البيانات
 
-تقرأ `index.html` البيانات من [`data/routes.json`](data/routes.json) عبر `app.js`. الإصدار الحالي من العقد هو `1.2.0`.
+المصدر المرجعي هو [`data/routes.json`](data/routes.json)، والإصدار الحالي من العقد هو `1.2.0`. يضم الدليل `field-guide.html` نسخة مضمّنة منه تعمل دون خادم، وتتحقق الاختبارات من تطابقهما.
 
 كل مسار يحتوي على:
 
@@ -60,7 +60,7 @@ http://127.0.0.1:8765/
 ## الاختبارات السريعة
 
 ```bash
-node --check tourism/app.js
+node --test tourism/index.test.mjs tourism/field-guide.test.mjs tourism/experience-passport.test.mjs
 python3 -m json.tool tourism/data/routes.json >/dev/null
 ```
 
@@ -121,3 +121,18 @@ The field guide lets a visitor collect parts of different experiences in the exi
 - **Durations.** The dataset records an estimated duration for a whole experience only, so a single part shows no duration and is counted separately from the total. When both parts of an experience are in the plan, its recorded duration is counted once. Travel time, prices, routes and bookings are not calculated.
 - **Status.** Every plan entry shows "Editorial concept" with its recorded access status, on screen, in the download and in print.
 - **Accessibility questions** remain in page memory only. Browser tests select all of them and check that storage, cookies, the URL and the download contain none.
+
+### Trial entry page
+
+`index.html` is the front door to the existing guide, plan builder and passport. It replaces the earlier home page, which loaded its data with `fetch` (blocked when a file is opened directly) and kept a second itinerary that the guide could not see. `app.js` and `styles.css` served only that page and were removed. A plan saved by the old home page stays in the browser under `sense-routes-plan-v1` but is no longer displayed.
+
+- Arabic is in the markup; English is applied by the language button. The six concept names are tested against the guide's own data.
+- The page stores nothing. Language travels between pages as `?lang=ar|en`, because browsers may isolate storage between local files.
+- The arch drawing is original inline SVG. The entry page uses no photo. The guide still shows `media/hero.jpg`, whose publication rights remain unverified.
+- Motion is limited to the drawing and hover feedback, and is off under `prefers-reduced-motion`.
+
+Build the offline trial folder, then open `tourism/index.html` inside it:
+
+```sh
+sh tourism/package-preview.sh /tmp/sense-routes-preview
+```
