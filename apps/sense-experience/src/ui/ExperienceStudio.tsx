@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { WaterStoneTemplate } from "./WaterStoneTemplate.js";
 import { accessNeedTypes, createExperienceDraft, projectVisitorExperienceCard, type ExperienceDraft } from "../onboarding/experienceCard.js";
 
 const storageKey = "sense-experience-card-draft-v1";
@@ -62,6 +63,7 @@ export function ExperienceStudio({ onNavigate }: { onNavigate: (href: string) =>
   return <main id="main-content" tabIndex={-1} className="studio-shell" dir="rtl">
     <header className="studio-header"><div><p className="eyebrow">SENSE EXPERIENCE STUDIO</p><h1>صمّم تجربة قابلة للتنفيذ، لا وصفًا دعائيًا.</h1><p>بطاقة خاصة تساعد المزوّد والمراجع على فهم ما يعيشه الضيف، وما يحتاج تحققًا، وما لا يجوز نشره تلقائيًا.</p></div><button className="secondary" onClick={() => onNavigate("/")}>العودة للبوابة</button></header>
     <section className="studio-boundary" role="note"><b>حد التشغيل الحالي:</b> تحفظ هذه الصفحة مسودة محلية على جهازك. لا تُنشئ قائمة عامة، ولا تؤكد الوصول أو السلامة، ولا ترسل بيانات حقيقية إلى خادم.</section>
+    <WaterStoneTemplate onApply={(next) => { setDraft(next); setSaved(false); setMessage("تم تحميل تصور تعليمي خاص. راجعه وعدّله ثم احفظه عند رغبتك؛ لم يُنشر أو يُرسل."); }} />
     <div className="studio-grid">
       <section className="studio-form" aria-label="بطاقة التجربة الخاصة">
         <p className="eyebrow">المسودة الخاصة</p><h2>من الضيف إلى أثر التجربة</h2>
