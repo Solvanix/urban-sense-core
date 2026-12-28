@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeProviderPlan, reviewProviderPlan, updateEvidence } from "../src/providerReadiness.js";
+import { normalizeProviderPlan, reviewProviderPlan, updateEvidence, prepareProviderReviewPacket } from "../src/providerReadiness.js";
 
 describe("SENSE provider market readiness", () => {
   it("opens legacy plans without inventing scope or documented evidence", () => {
@@ -78,5 +78,48 @@ describe("SENSE provider market readiness", () => {
     const saved = JSON.parse(JSON.stringify({ id: "BIZ-test", providerReadiness }));
     expect(reviewProviderPlan(saved.providerReadiness).documentedCount).toBe(1);
     expect(reviewProviderPlan(saved.providerReadiness).plan).toEqual(providerReadiness);
+  });
+  it("keeps priority-zero reviews visible after self-recording and rejects punctuation-only references", () => {
+    let plan = normalizeProviderPlan({ sector: "biogas", origin: "palestine", markets: ["palestine"] });
+    plan = updateEvidence(plan, "sector:biogas:safety", { status: "documented", note: "." });
+    expect(reviewProviderPlan(plan).documentedCount).toBe(0);
+    expect(reviewProviderPlan(plan).pendingHumanReview.some(item => item.id === "sector:biogas:safety")).toBe(true);
+    plan = updateEvidence(plan, "sector:biogas:safety", { note: "Review request 123" });
+    expect(reviewProviderPlan(plan).documentedCount).toBe(1);
+    expect(reviewProviderPlan(plan).pendingHumanReview.some(item => item.id === "sector:biogas:safety" && item.documented)).toBe(true);
+  });
+
+  it("creates a review-only offer packet for a product or experience, explicitly excluding unrelated financial fields and notes", () => {
+    let plan = normalizeProviderPlan({ sector: "rural-tourism", origin: "palestine", markets: ["germany", "palestine"] });
+    plan = updateEvidence(plan, "common:need", { status: "documented", note: "Internal reference" });
+    const source = { ...plan, budget: [{ amount: "private-fixture" }], funding: "private-fixture" };
+    for (const kind of ["product", "experience"] as const) {
+      const packet = prepareProviderReviewPacket(source, { kind, title: "Demo offer", description: "Test description", includeReferences: false });
+      expect(packet?.kind).toBe(kind);
+      expect(packet?.publicationAuthorized).toBe(false);
+      expect(packet?.state).toBe("awaiting-human-review");
+      expect(packet?.accessibility.status).toBe("unknown-pending-review");
+      expect(packet?.evidence.find(item => item.id === "sector:rural-tourism:access-safety")?.humanReview).toBe("required-pending");
+      expect(JSON.stringify(packet)).not.toContain("private-fixture");
+      expect(JSON.stringify(packet)).not.toContain("Internal reference");
+    }
+    const shared = prepareProviderReviewPacket(source, { kind: "experience", title: "Demo", description: "Test", includeReferences: true });
+    expect(shared?.evidence.find(item => item.id === "common:need")?.reference).toBe("Internal reference");
+  });
+
+  it("requires defined scope and nonempty offer description before a packet can be previewed", () => {
+    const offer = { kind: "product" as const, title: "Demo", description: "Test", includeReferences: false };
+    expect(prepareProviderReviewPacket({}, offer)).toBeNull();
+    const plan = normalizeProviderPlan({ sector: "apparel", origin: "germany", markets: ["palestine"] });
+    expect(prepareProviderReviewPacket(plan, { ...offer, description: " " })).toBeNull();
+    expect(prepareProviderReviewPacket(plan, offer)).not.toBeNull();
+  });
+
+  it("saves a bounded offer draft alongside the scope and gives original source-theme traceability", () => {
+    const plan = normalizeProviderPlan({ sector: "apparel", origin: "germany", markets: ["palestine"], reviewOffer: { kind: "product", title: "x".repeat(200), description: "Test" } });
+    expect(plan.reviewOffer.title).toHaveLength(160);
+    expect(JSON.parse(JSON.stringify(plan)).reviewOffer.description).toBe("Test");
+    expect(reviewProviderPlan(plan).checks.find(item => item.id === "common:position")?.methodBasis).toContain("Access to Market");
+    expect(reviewProviderPlan(plan).checks.every(item => Boolean(item.phase && item.methodBasis))).toBe(true);
   });
 });
