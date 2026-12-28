@@ -101,3 +101,9 @@ Validation: 34 combined Node tests passed, including 8 additional journey/value 
 ### SENSE interaction motion
 
 The field guide now gives actual selection feedback both at the originating card and the itinerary destination: a short motion cue, selected state, exact selected count and a functional link to view the itinerary. Removing a selection also updates the message; blocked storage is explicitly distinguished from a saved itinerary. The passport announces real changes in its own saved list. These cues are disabled for reduced motion and hidden when printing. The design adapts general interaction principles from [Motion UI Interface](https://www.facebook.com/reel/1458912596365958/) without copying any example interface or animation asset. No reservation, payment, navigation or live availability is implied.
+
+### Mobile discovery rail — design reference (28 December 2026)
+
+The visitor guide's existing six concepts now use a horizontally scrolling native card rail on narrow screens when two or more results are present. A small visible part of the next card suggests continuation, with explicit Previous/Next controls and a List view toggle, localized for Arabic RTL and English LTR. At wider widths, when fewer than two results are returned, and in print, the normal grid remains. Scrolling respects reduced-motion settings. No new offer, recommendation or commercial functionality is created.
+
+Inspired by the general discovery principle in [Motion UI Interface's six UX comparisons](https://www.facebook.com/reel/1672868617603233/); its example percentages are not conversion evidence for SENSE. The implemented colors, layout and code are original. The 34 combined model tests passed locally. Local Chromium could not launch because its system executable is absent; rail interaction, bidirectional behavior, list alternative, clipping, persistence and print must pass CI browser checks before deployment.

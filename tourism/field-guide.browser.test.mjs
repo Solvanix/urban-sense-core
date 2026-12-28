@@ -42,6 +42,32 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         await page.locator(".hero-image").evaluate(img => img.decode());
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         if (snapshotDir) await page.screenshot({ path: path.join(snapshotDir, "guide-ar-" + viewport.width + ".png"), fullPage: true });
+        if (viewport.width <= 540) {
+          const cards=page.locator('#cards');
+          assert.equal(await page.locator('#railControls').isVisible(), true);
+          assert.equal(await page.locator('#railPrevious').isDisabled(), true);
+          assert.equal(await page.locator('#railNext').isEnabled(), true);
+          assert.ok(await cards.evaluate(el=>el.scrollWidth>el.clientWidth));
+          const peek=await cards.evaluate(el=>{const box=el.getBoundingClientRect(),second=el.children[1].getBoundingClientRect();return Math.max(0,Math.min(box.right,second.right)-Math.max(box.left,second.left))});
+          assert.ok(peek>=24&&peek<=80,'next card visibly peeks');
+          await page.locator('#railNext').click();
+          await page.waitForFunction(()=>Math.abs(document.querySelector('#cards').scrollLeft)>100);
+          await page.waitForFunction(()=>!document.querySelector('#railPrevious').disabled);
+          await page.locator('#railList').click();
+          assert.equal(await page.locator('#railList').getAttribute('aria-pressed'),'true');
+          assert.equal(await cards.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
+          assert.equal(await page.locator('#railNext').isDisabled(),true);
+          await page.locator('#railList').click();
+          assert.equal(await page.locator('#railList').getAttribute('aria-pressed'),'false');
+          await page.locator('#lang').click();
+          assert.equal(await page.locator('html').getAttribute('dir'),'ltr');
+          assert.equal(await page.locator('#railNext').textContent(),'Next');
+          await page.locator('#railNext').click();
+          await page.waitForFunction(()=>document.querySelector('#cards').scrollLeft>100);
+          await page.locator('#lang').click();
+        } else {
+          assert.equal(await page.locator('#railControls').isVisible(),false);
+        }
         await page.selectOption("#duration", "short");
         assert.equal(await page.locator(".route").count(), 2);
         await page.locator(".route button").first().click();
