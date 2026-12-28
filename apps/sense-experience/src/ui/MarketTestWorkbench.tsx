@@ -1,3 +1,4 @@
+import { WorkspaceMetrics } from "./WorkspaceMetrics.js";
 import { useMemo, useState } from "react";
 import { readJsonArray, writeJson } from "../storage/safeJsonStorage.js";
 
@@ -97,37 +98,19 @@ export function MarketTestWorkbench({ onNavigate }: { onNavigate: (href: string)
     URL.revokeObjectURL(url);
   }
 
-  return <main className="market-test-shell" dir="rtl" id="main-content">
-    <style>{`
-      .market-test-shell{min-height:100vh;background:#f4f5f1;color:#173f38;padding-bottom:64px}
-      .mt-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:#fff;border-bottom:1px solid #dce5de}
-      .mt-nav button,.mt-button{border:1px solid #cbd9d0;border-radius:8px;padding:10px 14px;background:#fff;color:#24584e;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
-      .mt-wrap{max-width:1100px;margin:auto;padding:32px 5vw}
-      .mt-eyebrow{font-size:10px;font-weight:900;letter-spacing:.12em;color:#a17b36}
-      .mt-wrap h1{font-size:clamp(28px,4vw,42px);margin:8px 0}
-      .mt-intro{max-width:760px;color:#64796f;line-height:1.9;font-size:13px}
-      .mt-boundary{padding:13px 16px;background:#f7efdc;border-right:3px solid #c79c47;color:#6d592b;font-size:12px;line-height:1.8;margin:20px 0}
-      .mt-actions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-      .mt-button.primary{background:#0d5552;color:#fff;border-color:#0d5552}
-      .mt-form,.mt-card{background:#fff;border:1px solid #dce5de;border-radius:12px;padding:18px;margin:12px 0}
-      .mt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-      .mt-field{display:grid;gap:6px;color:#587166;font-size:11px;font-weight:800}
-      .mt-field.full{grid-column:1/-1}
-      .mt-field input,.mt-field textarea,.mt-field select,.mt-search{width:100%;box-sizing:border-box;border:1px solid #cbd9d0;border-radius:8px;background:#fff;padding:11px 12px;color:#173f38;font:inherit;font-size:12px}
-      .mt-field textarea{resize:vertical;min-height:72px}
-      .mt-card h3{margin:4px 0 8px}.mt-card p{font-size:12px;line-height:1.8;color:#63796f}
-      .mt-meta{font-size:10px;color:#a17b36;font-weight:800}
-      .mt-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf1ed;color:#47685a;font-size:10px;font-weight:800}
-      .mt-card-actions{display:flex;gap:8px;flex-wrap:wrap}
-      .mt-empty{padding:28px;text-align:center;color:#71847a;border:1px dashed #cbd9d0;border-radius:12px}
-      @media(max-width:700px){.mt-grid{grid-template-columns:1fr}.mt-field.full{grid-column:auto}.mt-nav{gap:8px;flex-wrap:wrap}}
-    `}</style>
+  return <main className="sense-workspace market-test-shell" dir="rtl" id="main-content">
+    
     <header className="mt-nav"><strong>SENSE · MARKET TEST LAB</strong><button onClick={() => onNavigate("/")}>العودة للمنصة ↗</button></header>
     <section className="mt-wrap">
-      <p className="mt-eyebrow">M3 · PRODUCT DESIGN · MARKET TEST</p>
+      
       <h1>مختبر اختبار المنتج السياحي</h1>
       <p className="mt-intro">حوّل فكرة التجربة إلى فرضية قابلة للاختبار. حدّد من لديه المشكلة، وما العرض الذي ستختبره، وما الدليل الذي سيجعلك تستمر أو تعدّل أو تتوقف.</p>
       <div className="mt-boundary"><b>حدود النسخة الحالية:</b> هذه أداة تخطيط وتسجيل محلية فقط. لا ترسل استبيانات، ولا تجمع بيانات زوار، ولا تثبت وجود طلب أو استعداد للدفع. لا تُدخل بيانات شخصية حساسة أو معلومات اتصال لأشخاص.</div>
+      <WorkspaceMetrics title="خطط الاختبار" scope="القائمة الحالية · كل الحالات قبل تطبيق البحث" primary={{label:"إجمالي الخطط في القائمة",value:tests.length}} secondary={[
+        {label:"قيد التجربة",value:tests.filter(t=>t.status==="running").length},
+        {label:"نتائج مرصودة",value:tests.filter(t=>t.status==="observed").length},
+        {label:"تحتاج مراجعة",value:tests.filter(t=>t.status==="needs_revision").length}
+      ]}/>
       <div className="mt-actions">
         <button className="mt-button primary" onClick={() => { setDraft(emptyTest); setShowForm((value) => !value); }}>+ خطة اختبار جديدة</button>
         <button className="mt-button" onClick={exportTests}>تصدير خطط الاختبار JSON</button>

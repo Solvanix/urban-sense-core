@@ -27,34 +27,7 @@ export function ProviderReadinessPanel({ value, onChange }: { value?: unknown; o
     patch({ markets: plan.markets.includes(market) ? plan.markets.filter(item => item !== market) : [...plan.markets, market] });
   }
   return <section className="biz-panel" aria-labelledby="provider-readiness-title">
-    <style>{`
-      .provider-scope{border:0;padding:0;margin:14px 0;min-width:0}
-      .provider-scope legend{font-size:12px;font-weight:800;color:#365e4c;margin-bottom:8px}
-      .provider-markets{display:flex;flex-wrap:wrap;gap:10px}
-      .provider-markets label{display:inline-flex;gap:8px;align-items:center;border:1px solid #cbd9d0;border-radius:8px;padding:9px 11px;font-size:12px;cursor:pointer}
-      .provider-markets input{accent-color:#0d5552}
-      .provider-next{background:#f0f5f1;border:1px solid #dce5de;border-radius:10px;padding:14px;margin:14px 0}
-      .provider-next h3{margin:0 0 8px;font-size:15px}
-      .provider-next ol{padding-inline-start:22px;margin:8px 0;font-size:13px;line-height:1.7}
-      .provider-next li+li{margin-top:10px}
-      .provider-next li span{display:block;color:#3e5d50;font-size:12px}
-      .provider-group{border:1px solid #dce5de;border-radius:10px;padding:2px 12px;margin:10px 0}
-      .provider-group summary{padding:12px 0;cursor:pointer;font-size:14px;font-weight:800}
-      .provider-group summary:focus-visible{outline:3px solid #c58d2e;outline-offset:2px}
-      .provider-group summary small{color:#3e5d50;display:inline-block;margin-inline-start:8px;font-weight:500}
-      .provider-check{padding:10px 0 14px;border-top:1px solid #e0e8e2}
-      .provider-check h4{margin:0;font-size:14px}
-      .provider-check p{margin:5px 0 10px}
-      .provider-check textarea{min-height:64px}
-      .provider-missing{font-size:12px;color:#6d592b}
-      .provider-fit{font-size:13px;line-height:1.7;margin:12px 0}
-      .provider-review-required{border:1px solid #d6be85;background:#fbf5e6;border-radius:10px;padding:14px;margin:14px 0;color:#5b451d}
-      .provider-review-required h3,.provider-handoff h3{font-size:15px;margin:0 0 8px}
-      .provider-review-required ul{padding-inline-start:22px;line-height:1.8;font-size:13px;margin:0}
-      .provider-handoff{border-top:1px solid #dce5de;padding-top:16px;margin-top:16px;min-width:0}
-      .provider-handoff pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;border:1px solid #dce5de;background:#f9fbf8;border-radius:8px;padding:12px;font-size:11px;line-height:1.6}
-      .provider-method{font-size:11px;color:#3e5d50}
-    `}</style>
+    
     <h2 id="provider-readiness-title">مساعد تطوير المشروع والوصول إلى الأسواق</h2>
     <p className="biz-muted">حدد مسار المشروع، ثم وثّق ما تعرفه وما يحتاج إلى اختبار. تحفظ الملاحظات مع خطة العمل على هذا الجهاز. لا تدخل بيانات تعريفية أو عقوداً أو أسراراً.</p>
     <div className="biz-grid">

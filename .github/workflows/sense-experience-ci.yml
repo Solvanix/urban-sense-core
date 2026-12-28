@@ -89,6 +89,28 @@ jobs:
         run: |
           pnpm exec vite build --config vite.provider-preview.config.ts
           mv dist-provider-preview/provider-preview.html dist-provider-preview/index.html
+      - name: Verify the isolated workspace design and local file feedback
+        if: github.event_name == 'pull_request'
+        env:
+          NODE_PATH: ${{ runner.temp }}/sense-provider-browser/node_modules
+          SENSE_QA_OUTPUT: ${{ runner.temp }}/sense-provider-qa
+        run: |
+          pnpm exec vite preview --config vite.provider-preview.config.ts --host 127.0.0.1 --port 4174 --strictPort > "$RUNNER_TEMP/sense-workspace-preview.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4174/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4174/ >/dev/null
+          node --test tests/workspacePreview.browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && always()
+        with:
+          name: sense-workspace-design-qa
+          path: ${{ runner.temp }}/sense-provider-qa/
+          retention-days: 14
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request'
         with:

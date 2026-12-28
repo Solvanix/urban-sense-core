@@ -1,3 +1,4 @@
+import { WorkspaceMetrics } from "./WorkspaceMetrics.js";
 import { useMemo, useState } from "react";
 import { readJsonArray, writeJson } from "../storage/safeJsonStorage.js";
 
@@ -6,7 +7,7 @@ type MarketingPlan = {
   id: string; name: string; model: "B2B" | "B2C"; persona: string; promise: string;
   action: string; channels: Channel[]; totalBudget: number; targetLeads: number;
   actualLeads: number; conversions: number; revenue: number; status: "draft" | "running" | "review";
-  updatedAt: string;
+  updatedAt: string; periodStart?: string; periodEnd?: string;
 };
 const key = "sense-360-marketing-plans-v1";
 const starterChannels: Channel[] = [
@@ -22,7 +23,7 @@ const starterChannels: Channel[] = [
 const blank: MarketingPlan = {
   id: "", name: "", model: "B2C", persona: "", promise: "", action: "",
   channels: starterChannels, totalBudget: 0, targetLeads: 0, actualLeads: 0,
-  conversions: 0, revenue: 0, status: "draft", updatedAt: ""
+  conversions: 0, revenue: 0, status: "draft", updatedAt: "", periodStart: "", periodEnd: ""
 };
 function readPlans(): MarketingPlan[] {
   try { return readJsonArray<MarketingPlan>(window.localStorage, key); }
@@ -57,6 +58,7 @@ export function MarketingPlanWorkbench({ onNavigate }: { onNavigate: (href: stri
     if (!draft.name.trim() || !draft.persona.trim() || !draft.promise.trim() || !draft.action.trim()) {
       setNotice("أكمل اسم الحملة والجمهور والوعد والفعل المطلوب قبل الحفظ."); return;
     }
+    if (draft.periodStart && draft.periodEnd && draft.periodEnd < draft.periodStart) { setNotice("يجب أن يكون تاريخ نهاية الفترة في تاريخ البدء أو بعده."); return; }
     const item = { ...draft, id: draft.id || `MKT-${Date.now()}`, updatedAt: new Date().toISOString() };
     const stored = persist([item, ...plans.filter(plan => plan.id !== item.id)]);
     setDraft(blank); setEditing(false);
@@ -70,28 +72,11 @@ export function MarketingPlanWorkbench({ onNavigate }: { onNavigate: (href: stri
     const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "sense-360-marketing-plans.json"; a.click(); URL.revokeObjectURL(url);
   }
   const money = (value: number | null) => value === null ? "—" : value.toLocaleString("en-US", { maximumFractionDigits: 2 });
-  return <main dir="rtl" id="main-content" className="m360-shell">
-    <style>{`
-      .m360-shell{min-height:100vh;background:#f4f5f1;color:#173f38;padding-bottom:60px}
-      .m360-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 5vw;background:white;border-bottom:1px solid #dce5de}
-      .m360-nav button,.m360-btn{border:1px solid #cbd9d0;border-radius:8px;padding:10px 14px;background:white;color:#24584e;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
-      .m360-wrap{max-width:1120px;margin:auto;padding:30px 5vw}
-      .m360-wrap h1{font-size:clamp(27px,4vw,42px);margin:8px 0}.m360-muted{color:#687e73;font-size:12px;line-height:1.9}
-      .m360-note{background:#f7efdc;border-right:3px solid #c79c47;padding:13px 16px;font-size:12px;line-height:1.8;margin:18px 0}
-      .m360-actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.m360-btn.primary{background:#0d5552;color:white;border-color:#0d5552}
-      .m360-panel,.m360-card{background:white;border:1px solid #dce5de;border-radius:12px;padding:18px;margin:12px 0}
-      .m360-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.m360-field{display:grid;gap:6px;font-size:11px;font-weight:800;color:#587166}.m360-field.full{grid-column:1/-1}
-      .m360-field input,.m360-field textarea,.m360-field select{width:100%;box-sizing:border-box;border:1px solid #cbd9d0;border-radius:8px;padding:11px;background:white;color:#173f38;font:inherit;font-size:12px}
-      .m360-field textarea{min-height:70px}.m360-channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-      .m360-channel{display:grid;grid-template-columns:1fr 110px;align-items:center;gap:8px;border:1px solid #e1e9e3;border-radius:8px;padding:10px;font-size:11px}
-      .m360-channel input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd9d0;border-radius:6px}
-      .m360-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.m360-kpi{background:#edf3ee;border-radius:9px;padding:12px}.m360-kpi strong{display:block;font-size:20px;margin-top:5px}.m360-kpi small{font-size:10px;color:#61786d}
-      .m360-tag{font-size:10px;color:#9b7636;font-weight:900}.m360-card h3{margin:6px 0}.m360-card p{font-size:12px;line-height:1.8;color:#64796f}
-      @media(max-width:700px){.m360-grid,.m360-channels{grid-template-columns:1fr}.m360-field.full{grid-column:auto}.m360-kpis{grid-template-columns:1fr 1fr}.m360-channel{grid-template-columns:1fr 100px}}
-    `}</style>
+  return <main dir="rtl" id="main-content" className="sense-workspace m360-shell">
+    
     <header className="m360-nav"><b>SENSE · 360° MARKETING</b><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><button onClick={() => onNavigate("/إدارة-الأعمال")}>إدارة الأعمال M5</button><button onClick={() => onNavigate("/مختبر-الحملات")}>العودة إلى مختبر الحملات ↗</button></div></header>
     <section className="m360-wrap">
-      <span className="m360-tag">MAHARAT M4 · B2B / B2C · IMC · ROI</span>
+      
       <h1>مخطط التسويق المتكامل 360°</h1>
       <p className="m360-muted">خطط برسالة موحدة عبر القنوات، وافصل بين سوق المؤسسات B2B وسوق الأفراد B2C. ضع الميزانية ومؤشرات الأداء قبل التنفيذ، ثم أدخل النتائج الفعلية عند توفرها.</p>
       <div className="m360-note"><b>حدود النسخة:</b> أداة تخطيط وقياس محلية. لا تنشر محتوى ولا تشغّل إعلانات ولا تتصل بـ CRM أو Analytics. لا تعتبر التوقعات نتائج، ولا تعتبر الإيرادات المدخلة إيرادات SENSE موثقة دون مستندات مستقلة.</div>
@@ -106,6 +91,8 @@ export function MarketingPlanWorkbench({ onNavigate }: { onNavigate: (href: stri
           <label className="m360-field"><span>الفعل المطلوب / CTA</span><textarea value={draft.action} onChange={e => set("action", e.target.value)} placeholder="حفظ مسار، طلب معلومات، التواصل مع مزود..." /></label>
           <label className="m360-field"><span>إجمالي الميزانية المخططة</span><input type="number" min="0" value={draft.totalBudget} onChange={e => set("totalBudget", Math.max(0, Number(e.target.value) || 0))} /></label>
           <label className="m360-field"><span>عدد العملاء المحتملين المستهدف</span><input type="number" min="0" value={draft.targetLeads} onChange={e => set("targetLeads", Math.max(0, Number(e.target.value) || 0))} /></label>
+          <label className="m360-field"><span>بداية فترة الحملة (اختياري)</span><input type="date" value={draft.periodStart ?? ""} onChange={e=>set("periodStart",e.target.value)}/></label>
+          <label className="m360-field"><span>نهاية فترة الحملة (اختياري)</span><input type="date" min={draft.periodStart || undefined} value={draft.periodEnd ?? ""} onChange={e=>set("periodEnd",e.target.value)}/></label>
           <label className="m360-field"><span>الحالة</span><select value={draft.status} onChange={e => set("status", e.target.value as MarketingPlan["status"])}><option value="draft">مسودة</option><option value="running">قيد التنفيذ</option><option value="review">بانتظار مراجعة النتائج</option></select></label>
         </div>
         <h3>توزيع القنوات والميزانية</h3><p className="m360-muted">هذه القنوات إطار تخطيطي. وزّع المبلغ ثم قارن مجموع التوزيع بالميزانية الإجمالية.</p>
@@ -117,12 +104,11 @@ export function MarketingPlanWorkbench({ onNavigate }: { onNavigate: (href: stri
           <label className="m360-field"><span>Conversions فعلية</span><input type="number" min="0" value={draft.conversions} onChange={e => set("conversions", Math.max(0, Number(e.target.value) || 0))} /></label>
           <label className="m360-field"><span>الإيراد المنسوب للحملة</span><input type="number" min="0" value={draft.revenue} onChange={e => set("revenue", Math.max(0, Number(e.target.value) || 0))} /></label>
         </div>
-        <div className="m360-kpis">
-          <div className="m360-kpi"><small>ROI</small><strong>{metrics.roi === null ? "—" : `${money(metrics.roi)}%`}</strong></div>
-          <div className="m360-kpi"><small>Cost per Lead</small><strong>{money(metrics.costPerLead)}</strong></div>
-          <div className="m360-kpi"><small>Conversion Rate</small><strong>{metrics.conversionRate === null ? "—" : `${money(metrics.conversionRate)}%`}</strong></div>
-          <div className="m360-kpi"><small>Cost per Conversion</small><strong>{money(metrics.acquisitionCost)}</strong></div>
-        </div>
+        <WorkspaceMetrics title="مؤشرات الحملة" scope={draft.periodStart && draft.periodEnd ? "الفترة المحددة: " + draft.periodStart + " — " + draft.periodEnd + " · حسابات على الميزانية المخططة" : "الفترة غير محددة بالكامل · حسابات على الميزانية المخططة"} primary={{label:"العائد التقديري (ROI)",value:metrics.roi === null ? "—" : money(metrics.roi)+"%"}} secondary={[
+          {label:"تكلفة العميل المحتمل",value:money(metrics.costPerLead)},
+          {label:"معدل التحويل",value:metrics.conversionRate === null ? "—" : money(metrics.conversionRate)+"%"},
+          {label:"تكلفة التحويل",value:money(metrics.acquisitionCost)}
+        ]}/>
         <p className="m360-muted">ROI = (الإيراد المنسوب − تكلفة الحملة) ÷ تكلفة الحملة × 100. هذه حسبة على المدخلات فقط؛ لا تثبت السببية أو صحة نسبة الإيراد للحملة.</p>
         <div className="m360-actions"><button className="m360-btn primary" onClick={save}>حفظ الخطة محلياً</button><button className="m360-btn" onClick={() => { setDraft(blank); setEditing(false); }}>مسح النموذج</button></div>
       </section>

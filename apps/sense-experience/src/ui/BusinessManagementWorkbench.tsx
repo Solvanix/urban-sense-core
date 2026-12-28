@@ -1,3 +1,5 @@
+import { ProviderFileWorkspace } from "./ProviderFileWorkspace.js";
+import { WorkspaceMetrics } from "./WorkspaceMetrics.js";
 import { useMemo, useState } from "react";
 import { calculateBusinessMetrics, type BudgetLine, type FundingLine } from "../businessManagement.js";
 import { readJsonArrayResult, writeJson } from "../storage/safeJsonStorage.js";
@@ -151,28 +153,8 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
   }
   function addDigital() { set("digital", [...draft.digital, { process: "", problem: "", proposedTool: "", accessibility: "", status: "not_started" }]); }
 
-  return <main className="biz-shell" dir="rtl" id="main-content">
-    <style>{`
-      .biz-shell{min-height:100vh;background:#f4f5f1;color:#173f38;padding-bottom:64px}
-      .biz-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 5vw;background:#fff;border-bottom:1px solid #dce5de;flex-wrap:wrap}
-      .biz-nav strong{font-size:13px;letter-spacing:.04em}.biz-nav-actions,.biz-actions{display:flex;gap:8px;flex-wrap:wrap}
-      .biz-shell button{border:1px solid #cbd9d0;border-radius:8px;padding:10px 13px;background:#fff;color:#24584e;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
-      .biz-shell button:focus-visible,.biz-shell input:focus-visible,.biz-shell textarea:focus-visible,.biz-shell select:focus-visible{outline:3px solid #c58d2e;outline-offset:2px}
-      .biz-shell button.primary{background:#0d5552;color:#fff;border-color:#0d5552}
-      .biz-wrap{max-width:1120px;margin:auto;padding:28px 5vw}.biz-wrap h1{font-size:clamp(27px,4vw,42px);margin:8px 0}
-      .biz-muted{color:#456257;font-size:12px;line-height:1.9}.biz-kicker{font-size:10px;color:#765719;font-weight:900;letter-spacing:.1em}
-      .biz-note{padding:13px 16px;background:#f7efdc;border-right:3px solid #c79c47;color:#6d592b;font-size:12px;line-height:1.9;margin:18px 0}
-      .biz-panel{background:#fff;border:1px solid #dce5de;border-radius:12px;padding:18px;margin:14px 0}.biz-panel h2{font-size:18px;margin:0 0 12px}
-      .biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.biz-field{display:grid;gap:6px;color:#3f5d50;font-size:11px;font-weight:800}.biz-field.full{grid-column:1/-1}
-      .biz-field input,.biz-field textarea,.biz-field select,.biz-row input,.biz-row select{width:100%;box-sizing:border-box;border:1px solid #cbd9d0;border-radius:8px;padding:10px 11px;background:#fff;color:#173f38;font:inherit;font-size:12px}
-      .biz-field textarea{min-height:72px;resize:vertical}.biz-row{display:grid;grid-template-columns:minmax(130px,1.4fr) repeat(2,minmax(90px,1fr));gap:8px;align-items:center;margin:8px 0}
-      .biz-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.biz-kpi{border:1px solid #dce5de;border-radius:9px;padding:12px;background:#f9fbf8}.biz-kpi small{display:block;color:#466257;font-size:10px}.biz-kpi b{display:block;font-size:18px;margin-top:5px}
-      .biz-item{border:1px solid #e0e8e2;border-radius:9px;padding:12px;margin:10px 0}.biz-item-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-      .biz-item-grid .biz-field.full{grid-column:1/-1}.biz-section-actions{margin:10px 0}.biz-saved{border:1px solid #dce5de;border-radius:10px;padding:14px;background:#fff;margin:10px 0}
-      .biz-status{font-size:10px;color:#456257}.biz-notice{padding:12px;border-radius:8px;background:#edf3ee;color:#365e4c;font-size:12px;line-height:1.8;margin-top:14px}
-      @media(max-width:760px){.biz-grid,.biz-item-grid{grid-template-columns:1fr}.biz-field.full,.biz-item-grid .biz-field.full{grid-column:auto}.biz-kpis{grid-template-columns:1fr 1fr}.biz-row{grid-template-columns:1fr 1fr}.biz-row input:first-child{grid-column:1/-1}}
-      @media(prefers-reduced-motion:reduce){.biz-shell *{scroll-behavior:auto!important;transition:none!important}}
-    `}</style>
+  return <main className="sense-workspace biz-shell" dir="rtl" id="main-content">
+    
     <header className="biz-nav">
       <strong>SENSE · BUSINESS MANAGEMENT</strong>
       <div className="biz-nav-actions">
@@ -182,9 +164,9 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
       </div>
     </header>
     <section className="biz-wrap">
-      <span className="biz-kicker">M5 · GOVERNANCE · STRATEGY · FUNDING · BUDGET · DIGITAL</span>
+      
       <h1>مختبر إدارة الأعمال والاستدامة المالية</h1>
-      <p className="biz-muted">مساحة عمل داخلية تساعد فريق SENSE على تحويل الحوكمة والرؤية والاستراتيجية والاستعانة بمصادر خارجية والتمويل والتخطيط المالي والتحول الرقمي إلى قرارات قابلة للتتبع.</p>
+      <p className="biz-muted">خطط للمشروع، وحدد جاهزيته، وراجع الميزانية والتمويل قبل اتخاذ القرار.</p>
       <div className="biz-note"><b>حدود النسخة:</b> أداة تخطيط محلية فقط. لا تمثل نظاماً محاسبياً، ولا طلب تمويل، ولا عقداً، ولا تكاملاً حياً. افصل المنحة عن الإيراد، والتمويل المطلوب أو الموافق عليه عن المبلغ المستلم فعلياً. لا تدخل بيانات شخصية أو أسراراً أو بيانات مصرفية.</div>
       <div className="biz-actions">
         <button className="primary" onClick={() => discardDraft("new")}>+ خطة جديدة</button>
@@ -204,6 +186,7 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
         </div>
       </section>
       <ProviderReadinessPanel key={`${draft.id || "new"}:${draftRevision}`} value={draft.providerReadiness} onChange={value => set("providerReadiness", value)} />
+      <ProviderFileWorkspace key={`files:${draft.id || "new"}:${draftRevision}`}/>
       <section className="biz-panel">
         <h2>الحوكمة والقرارات</h2>
         <div className="biz-grid">
@@ -247,12 +230,11 @@ export function BusinessManagementWorkbench({ onNavigate }: { onNavigate: (href:
           <label className="biz-field"><span>الدخل الشهري الفعلي المثبت</span><input type="number" min="0" value={draft.monthlyIncome} onChange={e => set("monthlyIncome",Math.max(0,Number(e.target.value)||0))} /></label>
           <label className="biz-field"><span>المصروفات التشغيلية الشهرية</span><input type="number" min="0" value={draft.monthlyOperatingCosts} onChange={e => set("monthlyOperatingCosts",Math.max(0,Number(e.target.value)||0))} /></label>
         </div>
-        <div className="biz-kpis" aria-live="polite" style={{marginTop:14}}>
-          <div className="biz-kpi"><small>إجمالي المخطط</small><b>{money(metrics.plannedCosts)}</b></div>
-          <div className="biz-kpi"><small>الانحراف الفعلي عن المخطط</small><b>{money(metrics.budgetVariance)}</b></div>
-          <div className="biz-kpi"><small>تمويل مستلم فعلياً</small><b>{money(metrics.fundingReceived)}</b></div>
-          <div className="biz-kpi"><small>مدة السيولة التقديرية بالأشهر</small><b>{money(metrics.cashRunwayMonths)}</b></div>
-        </div>
+        <WorkspaceMetrics title="ملخص الميزانية والسيولة" scope="المسودة الحالية · من القيم المدخلة فقط · التدفقات التشغيلية شهرية" primary={{label:"إجمالي التكلفة المخططة",value:money(metrics.plannedCosts)}} secondary={[
+          {label:"الانحراف عن المخطط",value:money(metrics.budgetVariance)},
+          {label:"التمويل المستلم",value:money(metrics.fundingReceived)},
+          {label:"مدة السيولة (أشهر)",value:money(metrics.cashRunwayMonths)}
+        ]}/>
         <p className="biz-muted">التمويل المطلوب: {money(metrics.fundingRequested)} · التمويل الموافق عليه وغير المستلم: {money(metrics.fundingApproved)} · الحرق النقدي الشهري التقديري: {money(metrics.monthlyBurn)} · صافي التشغيل الشهري: {money(metrics.monthlyOperatingResult)}. هذه الحسابات تعتمد فقط على القيم التي أدخلتها ولا تُعد قوائم مالية معتمدة.</p>
       </section>
       <section className="biz-panel">
