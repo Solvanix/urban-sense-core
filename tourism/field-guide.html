@@ -203,6 +203,12 @@ const questions=[
 ];
 const planIds=GuideModel.planKeys(routes), checkIds=questions.map(q=>q.id), key='sense.routes.field-guide.v1', $=id=>document.getElementById(id);
 let state,storageOK=true;try{state=GuideModel.parseState(localStorage.getItem(key),planIds,checkIds)}catch{storageOK=false;state=GuideModel.normaliseState(null,planIds,checkIds)}
+// The page link may carry the language (?lang=) from the entry page. Nothing else travels in it.
+const linkLang=new URLSearchParams(location.search).get('lang');if(linkLang==='ar'||linkLang==='en')state.lang=linkLang;
+function syncLinks(){
+ for(const a of document.querySelectorAll('a[href^="./"]'))a.setAttribute('href',a.getAttribute('href').replace(/\.html(\?lang=\w+)?/,'.html?lang='+state.lang));
+ try{const u=new URL(location.href);if(u.searchParams.has('lang')&&u.searchParams.get('lang')!==state.lang){u.searchParams.set('lang',state.lang);history.replaceState(null,'',u)}}catch{}
+}
 let filterState={duration:'all',category:'all'};
 const words=()=>dict[state.lang], txt=(obj)=>obj[state.lang], el=(tag,className,text)=>{const x=document.createElement(tag);if(className)x.className=className;if(text!==undefined)x.textContent=text;return x};
 function announce(msg){$('live').textContent=msg}
@@ -325,7 +331,7 @@ function buildConcept(r){
 }
 function renderBuilder(){
  $('builderStages').replaceChildren(...GuideModel.stages.map((stage,index)=>{
-  const li=el('li','panel');li.append(el('h3','',(index+1)+'. '+jwords()[stage]),el('p','subtle',words()[stage+'Hint']));
+  const li=el('li','panel');li.id='stage-'+stage;li.append(el('h3','',(index+1)+'. '+jwords()[stage]),el('p','subtle',words()[stage+'Hint']));
   li.append(...routes.filter(r=>planIds.includes(r.id)&&GuideModel.stageOf(r)===stage).map(buildConcept));return li;
  }));
 }
@@ -354,7 +360,7 @@ function renderPlan(){
 function renderChecks(){const c=$('checklist');c.replaceChildren();for(const q of questions){const label=el('label'),input=el('input');input.type='checkbox';input.checked=state.checks.includes(q.id);input.dataset.check=q.id;input.addEventListener('change',()=>{state.checks=GuideModel.toggle(state.checks,q.id,checkIds);save();renderProgress();$('clear').disabled=state.selected.length===0&&state.checks.length===0});label.append(input,el('span','',q[state.lang]));c.append(label)}renderProgress()}
 function renderProgress(){const n=state.checks.length;$('checkFill').style.width=(n/questions.length*100)+'%';$('checkBar').setAttribute('aria-valuenow',String(n));$('checkCount').textContent=n+' / '+questions.length}
 function renderSources(){const l=$('sourcesList');l.replaceChildren();for(const s of dataset.sources){const li=el('li'),a=el('a','',s.title);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a,el('span','subtle',s.id+' · '+s.verifiedAt));l.append(li)}}
-function render(){translate();$('reviewDate').textContent=GuideModel.reviewNote(dataset.reviewed,state.lang);categories();renderCards(true);renderPlan();renderChecks();renderAccessQuestions();renderSources();updateStorageNotice()}
+function render(){translate();syncLinks();$('reviewDate').textContent=GuideModel.reviewNote(dataset.reviewed,state.lang);categories();renderCards(true);renderPlan();renderChecks();renderAccessQuestions();renderSources();updateStorageNotice()}
 $('lang').addEventListener('click',()=>{$('selectionFeedback').hidden=true;state.lang=state.lang==='ar'?'en':'ar';save();render()});
 $('duration').addEventListener('change',e=>{filterState.duration=e.target.value;renderCards(true)});$('category').addEventListener('change',e=>{filterState.category=e.target.value;renderCards(true)});
 $('resetFilters').addEventListener('click',()=>{filterState={duration:'all',category:'all'};categories();renderCards(true)});

@@ -35,7 +35,7 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         const errors = [];
         page.on("pageerror", (error) => errors.push(error.message));
         await page.goto(base + "/index.html");
-        await page.locator('a.nav-cta[href="./field-guide.html"]').click();
+        await page.locator('.actions a[href^="./field-guide.html"]').click();
         await page.waitForSelector(".route");
         assert.equal(await page.locator(".route").count(), 6);
         assert.equal(await page.locator("html").getAttribute("dir"), "rtl");

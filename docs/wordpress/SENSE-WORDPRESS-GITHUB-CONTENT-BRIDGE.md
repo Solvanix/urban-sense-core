@@ -35,7 +35,7 @@
 | القصة الرئيسية | `docs/wordpress/SENSE-AL-EIZARIYA-FEATURE-NOT-A-STOP.md` | تقرير عن العيزرية بوصفها مكانًا حيًا | مسودة تحريرية جاهزة للمراجعة |
 | قصة بطاقات الثقة | `docs/wordpress/SENSE-AL-EIZARIYA-TRUST-CARDS-STORY.md` | شرح قراءة حالة المسار | مسودة تحريرية جاهزة للمراجعة |
 | عقد البيانات | `tourism/data/routes.json` | المصدر العام للبطاقات | `schemaVersion 1.1.0` |
-| الواجهة | `tourism/index.html` و`tourism/app.js` | العرض والتصفية وخطة اليوم | منشورة / قابلة للاختبار |
+| الواجهة | `tourism/index.html` و`tourism/field-guide.html` | الدخول، ثم العرض والتصفية وخطة اليوم | منشورة / قابلة للاختبار |
 | WordPress المنشور | `https://sense133.wordpress.com/` | قناة القصة العامة | لا يعني أن كل مسار تشغيلي |
 
 ## حقول يجب ألا تتعارض
