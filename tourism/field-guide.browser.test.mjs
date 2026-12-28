@@ -39,6 +39,7 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         await page.waitForSelector(".route");
         assert.equal(await page.locator(".route").count(), 6);
         assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
+        assert.match(await value(page, "#reviewDate"), /2026-09-15.*ليس تحققًا ميدانيًا/);
         await page.locator(".hero-image").evaluate(img => img.decode());
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         if (snapshotDir) await page.screenshot({ path: path.join(snapshotDir, "guide-ar-" + viewport.width + ".png"), fullPage: true });
@@ -79,6 +80,7 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         await page.locator("#lang").click();
         assert.equal(await page.locator("#selectionFeedback").isVisible(), false);
         assert.equal(await page.locator("html").getAttribute("dir"), "ltr");
+        assert.match(await value(page, "#reviewDate"), /Editorial content review: 2026-09-15.*does not confirm current field access/);
         assert.equal(await page.locator(".route").count(), 2);
         assert.equal(await value(page, "#totalStops"), "1");
         await page.selectOption("#journeyTime", "120");
@@ -102,6 +104,7 @@ test("SENSE Routes field guide — real Chromium desktop/mobile and blocked stor
         const download = await downloadPromise;
         const exported = await fs.readFile(await download.path(), "utf8");
         assert.match(exported, /draft itinerary/i);
+        assert.match(exported, /Editorial content review: 2026-09-15.*does not confirm current field access/);
         assert.match(exported, /1\/6/);
         assert.match(exported, /Intended cultural and learning value/);
         await page.reload();

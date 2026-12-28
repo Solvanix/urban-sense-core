@@ -98,3 +98,15 @@ test('family-specific concept is not suggested automatically for an unspecified 
  const family=model.journeyAnalysis(routes,[],'family',120);
  assert.equal(family.suggestion.id,ids[5]);
 });
+
+test('editorial review note never implies current access, in Arabic and English',()=>{
+ assert.equal(model.reviewNote(data.reviewed,'en'),'Editorial content review: 2026-09-15. This does not confirm current field access.');
+ assert.match(model.reviewNote(data.reviewed,'ar'),/2026-09-15.*ليس تحققًا ميدانيًا/);
+ for(const date of [undefined,null,'2026-02-30','2026-13-01','today','<img>'])assert.match(model.reviewNote(date,'en'),/date not recorded.*does not confirm current field access/);
+ assert.match(html,/id="reviewDate"/);
+});
+test('itinerary export retains editorial date and no current access claim',()=>{
+ const w={notice:'draft only',stops:'stops',minutes:'min',evidence:'check',checkTitle:'prep',checkWarning:'not safe',privacy:'local'};
+ const output=model.exportPlan(routes,[ids[0]],'en',[],w,undefined,data.reviewed);
+ assert.match(output,/Editorial content review: 2026-09-15\. This does not confirm current field access\./);
+});

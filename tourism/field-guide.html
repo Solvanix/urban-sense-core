@@ -38,6 +38,7 @@
 @media(prefers-reduced-motion:reduce){#cards.card-rail:not(.list-view){scroll-behavior:auto}}
 }
 
+.notice .review-note{margin-top:10px;padding-top:10px;border-top:1px solid #e7d1ad;font-size:.9rem;font-weight:bold}
 </style>
 </head>
 <body>
@@ -45,7 +46,7 @@
 <header class="wrap topbar"><a href="./index.html" class="wordmark" aria-label="SENSE Routes"><span class="mark" aria-hidden="true">S</span><span>SENSE<small>ROUTES / فلسطين</small></span></a><div class="top-actions"><a class="compact back" href="https://sense133.wordpress.com/" data-t="stories" target="_blank" rel="noopener noreferrer"></a><button id="lang" class="compact" type="button" aria-label="Switch language">English</button></div></header>
 <main id="main" class="wrap">
 <section class="hero"><img class="hero-image" src="media/hero.jpg" alt="" aria-hidden="true"><div class="hero-content"><p class="eyebrow" data-t="eyebrow"></p><h1 data-t="hero"></h1><p data-t="heroDesc"></p><div class="buttons"><a class="button" href="#experiences" data-t="explore"></a><a class="button secondary" href="#itinerary" data-t="planNow"></a><a class="button secondary" href="./experience-passport.html" data-t="passport"></a></div><p class="meta" data-t="photo"></p></div></section>
-<aside class="notice"><strong data-t="noticeTitle"></strong><p data-t="notice"></p></aside>
+<aside class="notice"><strong data-t="noticeTitle"></strong><p data-t="notice"></p><p id="reviewDate" class="review-note"></p></aside>
 <section class="section" id="experiences"><div class="section-head"><div><h2 data-t="experienceTitle"></h2></div><p class="desc" data-t="experienceDesc"></p></div>
 <div class="filters"><label for="duration"><span data-t="timeFilter"></span><select id="duration"><option value="all" data-t="allTimes"></option><option value="short" data-t="short"></option><option value="medium" data-t="medium"></option></select></label><label for="category"><span data-t="category"></span><select id="category"></select></label><button class="button secondary" id="resetFilters" type="button" data-t="resetFilter"></button></div><p id="count" class="result" aria-live="polite"></p><div id="railControls" class="rail-controls no-print" hidden><button id="railPrevious" type="button" aria-controls="cards" data-t="railPrevious"></button><button id="railNext" type="button" aria-controls="cards" data-t="railNext"></button><button id="railList" type="button" aria-controls="cards" aria-pressed="false" data-t="railList"></button></div><div id="cards" class="grid"></div></section>
 <section id="itinerary" class="section"><div class="section-head"><div><h2 data-t="planTitle"></h2></div><p class="desc" data-t="planDesc"></p></div><div class="plan">
@@ -68,9 +69,14 @@ function filter(routes,duration,category){return routes.filter(r=>(duration==='a
 function totals(routes,selected){const ids=new Set(selected);return routes.filter(r=>ids.has(r.id)).reduce((a,r)=>({stops:a.stops+1,minutes:a.minutes+r.minutes}),{stops:0,minutes:0})}
 function orderedRoutes(routes,selected){const map=new Map(routes.map(r=>[r.id,r]));return [...new Set(selected)].map(id=>map.get(id)).filter(Boolean)}
 function isReady(route){return route.accessStatus==='reviewed'&&route.bookingStatus==='operational'}
-function exportPlan(routes,selected,lang,checks,words,journey){
+function reviewNote(date,lang){
+ const valid=typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(Date.parse(date+'T00:00:00Z'))&&new Date(date+'T00:00:00Z').toISOString().slice(0,10)===date;
+ if(lang==='ar')return (valid?'تاريخ مراجعة المحتوى التحريري: '+date+'.':'تاريخ مراجعة المحتوى التحريري غير مسجّل.')+' هذا ليس تحققًا ميدانيًا من إمكانية الوصول حاليًا.';
+ return (valid?'Editorial content review: '+date+'.':'Editorial review date not recorded.')+' This does not confirm current field access.';
+}
+function exportPlan(routes,selected,lang,checks,words,journey,reviewed){
  const chosen=orderedRoutes(routes,selected),t=totals(routes,selected);const title=lang==='ar'?'SENSE Routes — مسودة خطة يوم':'SENSE Routes — draft itinerary';
- let lines=[title,words.notice,'',words.stops+': '+t.stops,words.minutes+': '+t.minutes,''];
+ let lines=[title,words.notice,reviewNote(reviewed,lang),'',words.stops+': '+t.stops,words.minutes+': '+t.minutes,''];
  for(const r of chosen)lines.push(r.title[lang]+' — '+r.minutes+' '+words.minutes,r.status[lang],words.evidence+': '+r.evidence[lang],r.activity[lang],'');
  if(journey){const w=journey.words,a=journey.analysis;lines.push(w.title,w.goal+': '+w[a.goal],w.time+': '+a.limit+' '+w.mins,(a.over?w.over:w.left)+': '+Math.abs(a.remaining)+' '+w.mins,w.value+': '+a.values.map(v=>w[v]).join(' · '),w.editorial,w.limits,'');}lines.push(words.checkTitle+': '+checks.length+'/6',words.checkWarning,words.privacy);return lines.join('\n');
 }
@@ -105,7 +111,7 @@ function journeyAnalysis(routes,selected,goal="balanced",available=240){
  return {goal,limit,used,remaining,over:remaining<0,counts,values:[...values],items,unverified:items.filter(x=>!x.ready).length,suggestion:suggestions[0]??null};
 }
 
-return {normaliseState,parseState,toggle,filter,totals,orderedRoutes,isReady,exportPlan,journeyAnalysis};
+return {normaliseState,parseState,toggle,filter,totals,orderedRoutes,isReady,reviewNote,exportPlan,journeyAnalysis};
 })();
 </script>
 <script>
@@ -214,12 +220,12 @@ function renderPlan(){
 function renderChecks(){const c=$('checklist');c.replaceChildren();for(const q of questions){const label=el('label'),input=el('input');input.type='checkbox';input.checked=state.checks.includes(q.id);input.dataset.check=q.id;input.addEventListener('change',()=>{state.checks=GuideModel.toggle(state.checks,q.id,checkIds);save();renderProgress();$('clear').disabled=state.selected.length===0&&state.checks.length===0});label.append(input,el('span','',q[state.lang]));c.append(label)}renderProgress()}
 function renderProgress(){const n=state.checks.length;$('checkFill').style.width=(n/questions.length*100)+'%';$('checkBar').setAttribute('aria-valuenow',String(n));$('checkCount').textContent=n+' / '+questions.length}
 function renderSources(){const l=$('sourcesList');l.replaceChildren();for(const s of dataset.sources){const li=el('li'),a=el('a','',s.title);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a,el('span','subtle',s.id+' · '+s.verifiedAt));l.append(li)}}
-function render(){translate();categories();renderCards(true);renderPlan();renderChecks();renderSources();updateStorageNotice()}
+function render(){translate();$('reviewDate').textContent=GuideModel.reviewNote(dataset.reviewed,state.lang);categories();renderCards(true);renderPlan();renderChecks();renderSources();updateStorageNotice()}
 $('lang').addEventListener('click',()=>{$('selectionFeedback').hidden=true;state.lang=state.lang==='ar'?'en':'ar';save();render()});
 $('duration').addEventListener('change',e=>{filterState.duration=e.target.value;renderCards(true)});$('category').addEventListener('change',e=>{filterState.category=e.target.value;renderCards(true)});
 $('resetFilters').addEventListener('click',()=>{filterState={duration:'all',category:'all'};categories();renderCards(true)});
 $('clear').addEventListener('click',()=>{$('selectionFeedback').hidden=true;state.selected=[];state.checks=[];save();renderCards();renderPlan();renderChecks();announce(words().changed);const heading=$('itinerary').querySelector('h2');heading.setAttribute('tabindex','-1');heading.focus()});
-$('export').addEventListener('click',()=>{const blob=new Blob([GuideModel.exportPlan(routes,state.selected,state.lang,state.checks,words(),{analysis:GuideModel.journeyAnalysis(routes,state.selected,journeyState.goal,journeyState.available),words:jwords()})],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='SENSE-Routes-itinerary-'+state.lang+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);announce(words().exported)});
+$('export').addEventListener('click',()=>{const blob=new Blob([GuideModel.exportPlan(routes,state.selected,state.lang,state.checks,words(),{analysis:GuideModel.journeyAnalysis(routes,state.selected,journeyState.goal,journeyState.available),words:jwords()},dataset.reviewed)],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='SENSE-Routes-itinerary-'+state.lang+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);announce(words().exported)});
 $('print').addEventListener('click',()=>window.print());
 let previousFilters=null;window.addEventListener('beforeprint',()=>{if(!previousFilters)previousFilters={...filterState};filterState={duration:'all',category:'all'};renderCards();document.querySelectorAll('.route details').forEach(x=>x.open=true)});window.addEventListener('afterprint',()=>{if(previousFilters){filterState=previousFilters;previousFilters=null;categories();renderCards()}});
 render();
