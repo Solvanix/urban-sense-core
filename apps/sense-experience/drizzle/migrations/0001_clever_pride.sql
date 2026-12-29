@@ -27,5 +27,5 @@ CREATE TABLE `sx_reviewer_role_assignment` (
 ALTER TABLE `sx_audit_event` MODIFY COLUMN `event_type` enum('interest_submitted','interest_decided','reviewer_role_assigned','reviewer_role_revoked') NOT NULL;--> statement-breakpoint
 ALTER TABLE `sx_audit_event` MODIFY COLUMN `interest_id` varchar(64);--> statement-breakpoint
 ALTER TABLE `sx_audit_event` ADD `reviewer_identity_id` varchar(64);--> statement-breakpoint
-ALTER TABLE `sx_reviewer_role_assignment` ADD CONSTRAINT `sx_reviewer_role_assignment_reviewer_identity_id_sx_reviewer_identity_id_fk` FOREIGN KEY (`reviewer_identity_id`) REFERENCES `sx_reviewer_identity`(`id`) ON DELETE restrict ON UPDATE cascade;--> statement-breakpoint
+ALTER TABLE `sx_reviewer_role_assignment` ADD CONSTRAINT `sx_reviewer_role_assignment_identity_fk` FOREIGN KEY (`reviewer_identity_id`) REFERENCES `sx_reviewer_identity`(`id`) ON DELETE restrict ON UPDATE cascade;--> statement-breakpoint
 CREATE INDEX `sx_reviewer_role_assignment_identity_state_idx` ON `sx_reviewer_role_assignment` (`reviewer_identity_id`,`state`);

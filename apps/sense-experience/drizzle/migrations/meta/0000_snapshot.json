@@ -141,8 +141,8 @@
         }
       },
       "foreignKeys": {
-        "sx_interest_review_decision_interest_id_sx_provider_interest_id_fk": {
-          "name": "sx_interest_review_decision_interest_id_sx_provider_interest_id_fk",
+        "sx_interest_review_decision_interest_fk": {
+          "name": "sx_interest_review_decision_interest_fk",
           "tableFrom": "sx_interest_review_decision",
           "tableTo": "sx_provider_interest",
           "columnsFrom": [
