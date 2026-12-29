@@ -38,6 +38,9 @@
 - [`shared/ACCESSIBILITY-BASELINE.md`](shared/ACCESSIBILITY-BASELINE.md)
 - [`decision-records/`](decision-records/): قرارات المصدر، الاختبارات، وحدود التطبيقات.
 
+### تصميم التجارب
+- [مخطط تصميم التجربة — MVP محلي](products/EXPERIENCE-DESIGN-PLANNER-MVP-AR.md): تحويل C3 M4 إلى نموذج تخطيط محلي للأنشطة والوصول والسلامة والسوق والاستدامة والميزانية، مع حدود عدم الإرسال والنشر.
+
 ### SENSE Experience
 
 توجد وثائق الجاهزية وبيانات الخدمة والمراجعين ودعوة المزودين في [`sense-experience/`](sense-experience/). وهي تشرح بوضوح لماذا تبقى الخدمة مقفلة أمام البيانات الحقيقية إلى أن تتحقق بوابات التشغيل المستقل.

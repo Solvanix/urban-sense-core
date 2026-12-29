@@ -34,7 +34,7 @@ CREATE TABLE `sx_provider_interest` (
 );
 --> statement-breakpoint
 ALTER TABLE `sx_audit_event` ADD CONSTRAINT `sx_audit_event_interest_id_sx_provider_interest_id_fk` FOREIGN KEY (`interest_id`) REFERENCES `sx_provider_interest`(`id`) ON DELETE restrict ON UPDATE cascade;--> statement-breakpoint
-ALTER TABLE `sx_interest_review_decision` ADD CONSTRAINT `sx_interest_review_decision_interest_id_sx_provider_interest_id_fk` FOREIGN KEY (`interest_id`) REFERENCES `sx_provider_interest`(`id`) ON DELETE restrict ON UPDATE cascade;--> statement-breakpoint
+ALTER TABLE `sx_interest_review_decision` ADD CONSTRAINT `sx_interest_review_decision_interest_fk` FOREIGN KEY (`interest_id`) REFERENCES `sx_provider_interest`(`id`) ON DELETE restrict ON UPDATE cascade;--> statement-breakpoint
 CREATE INDEX `sx_audit_event_interest_idx` ON `sx_audit_event` (`interest_id`);--> statement-breakpoint
 CREATE INDEX `sx_interest_review_decision_interest_idx` ON `sx_interest_review_decision` (`interest_id`);--> statement-breakpoint
 CREATE INDEX `sx_provider_interest_status_created_idx` ON `sx_provider_interest` (`status`,`created_at`);

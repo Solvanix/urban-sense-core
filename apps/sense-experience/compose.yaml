@@ -9,7 +9,9 @@ services:
     volumes:
       - sense_experience_mysql:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      # Probe over TCP: while MySQL initializes an empty volume, its temporary
+      # server answers on the local socket before port 3306 is open.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
       interval: 5s
       timeout: 5s
       retries: 20

@@ -1,4 +1,4 @@
-import { index, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import { foreignKey, index, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 export const providerInterestStatus = ["interest_submitted", "invited_to_onboard", "not_in_current_pilot"] as const;
 export const interestDecisionOutcome = ["invited_to_onboard", "not_in_current_pilot"] as const;
@@ -33,12 +33,17 @@ export const sxProviderInterest = mysqlTable("sx_provider_interest", {
 
 export const sxInterestReviewDecision = mysqlTable("sx_interest_review_decision", {
   id: varchar("id", { length: 64 }).primaryKey(),
-  interestId: varchar("interest_id", { length: 64 }).notNull().references(() => sxProviderInterest.id, { onDelete: "restrict", onUpdate: "cascade" }),
+  interestId: varchar("interest_id", { length: 64 }).notNull(),
   reviewerId: varchar("reviewer_id", { length: 128 }).notNull(),
   outcome: mysqlEnum("outcome", interestDecisionOutcome).notNull(),
   reason: text("reason").notNull(),
   decidedAt: timestamp("decided_at").notNull()
-}, (table) => [index("sx_interest_review_decision_interest_idx").on(table.interestId), uniqueIndex("sx_interest_review_decision_one_per_interest").on(table.interestId)]);
+}, (table) => [
+  index("sx_interest_review_decision_interest_idx").on(table.interestId),
+  uniqueIndex("sx_interest_review_decision_one_per_interest").on(table.interestId),
+  // The generated name would exceed MySQL's 64-character identifier limit.
+  foreignKey({ name: "sx_interest_review_decision_interest_fk", columns: [table.interestId], foreignColumns: [sxProviderInterest.id] }).onDelete("restrict").onUpdate("cascade")
+]);
 
 export const sxProviderClaim = mysqlTable("sx_provider_claim", {
   id: varchar("id", { length: 64 }).primaryKey(),
@@ -90,7 +95,7 @@ export const sxReviewerIdentity = mysqlTable("sx_reviewer_identity", {
 
 export const sxReviewerRoleAssignment = mysqlTable("sx_reviewer_role_assignment", {
   id: varchar("id", { length: 64 }).primaryKey(),
-  reviewerIdentityId: varchar("reviewer_identity_id", { length: 64 }).notNull().references(() => sxReviewerIdentity.id, { onDelete: "restrict", onUpdate: "cascade" }),
+  reviewerIdentityId: varchar("reviewer_identity_id", { length: 64 }).notNull(),
   role: mysqlEnum("role", reviewerRole).notNull(),
   state: mysqlEnum("state", reviewerRoleAssignmentState).notNull(),
   activeKey: varchar("active_key", { length: 64 }).unique(),
@@ -98,4 +103,8 @@ export const sxReviewerRoleAssignment = mysqlTable("sx_reviewer_role_assignment"
   reason: text("reason").notNull(),
   assignedAt: timestamp("assigned_at").notNull(),
   revokedAt: timestamp("revoked_at")
-}, (table) => [index("sx_reviewer_role_assignment_identity_state_idx").on(table.reviewerIdentityId, table.state)]);
+}, (table) => [
+  index("sx_reviewer_role_assignment_identity_state_idx").on(table.reviewerIdentityId, table.state),
+  // The generated name would exceed MySQL's 64-character identifier limit.
+  foreignKey({ name: "sx_reviewer_role_assignment_identity_fk", columns: [table.reviewerIdentityId], foreignColumns: [sxReviewerIdentity.id] }).onDelete("restrict").onUpdate("cascade")
+]);
